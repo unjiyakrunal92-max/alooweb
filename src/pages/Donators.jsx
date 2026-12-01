@@ -28,11 +28,22 @@ import { getAvatarUrl } from '../utils/api';
 // ─────────────────────────────────────────────────────────
 // CONFIGURATION — Edit these values to update the page
 // ─────────────────────────────────────────────────────────
-const DONATION_GOAL = 3000; // ₹3000 goal
+const DONATION_GOAL = 5000; // ₹5000 goal
  
 // MANUALLY ADD / EDIT DONATORS HERE
 // Simply add new player objects whenever a purchase is made!
 export const DONATORS = [
+  {
+    id: 'donator-rishipvt2784',
+    username: '.rishipvt2784',
+    purchases: [
+      { item: 'Crate Keys', amount: 250, date: '2026-12-01' },
+      { item: 'Crate Keys', amount: 150, date: '2026-12-01' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Key Supporter',
+    badgeClass: 'badge-diamond',
+  },
   {
     id: 'donator-suuvo5750',
     username: '.Suuvo5750',
