@@ -34,6 +34,17 @@ const DONATION_GOAL = 5000; // ₹5000 goal
 // Simply add new player objects whenever a purchase is made!
 export const DONATORS = [
   {
+    id: 'donator-thunderplayz',
+    username: 'ThunderPlayz_',
+    purchases: [
+      { item: 'Banana Rank', amount: 59, date: '2026-12-01' },
+      { item: 'Warrior Rank', amount: 149, date: '2026-12-01' },
+    ],
+    tier: 'Supporter',
+    badge: '⚔️ Warrior Supporter',
+    badgeClass: 'badge-silver',
+  },
+  {
     id: 'donator-rishipvt2784',
     username: '.rishipvt2784',
     purchases: [
