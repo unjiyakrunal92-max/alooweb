@@ -155,6 +155,16 @@ export const VOTE_LINKS = [
     url: 'https://minecraft.menu/server-aloo-smp.6968/vote',
     reward: '5k Money + Vote Key',
     badgeColor: '#14b8a6', // Teal
+  },
+  {
+    id: 11,
+    number: '#11',
+    name: 'Vote Link #11',
+    site: 'MineTier',
+    domain: 'minetier.com',
+    url: 'https://minetier.com/server/aloo-smp#vote',
+    reward: '5k Money + Vote Key',
+    badgeColor: '#38bdf8', // Sky cyan
   }
 ];
 

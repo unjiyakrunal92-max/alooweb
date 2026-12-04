@@ -52,6 +52,11 @@ const ROUTE_SEO = {
     description:
       'Browse official AlooSMP Ranks (Banana ₹59, Warrior ₹149, Champion ₹199, Aloo ₹299) and Crate Key bundles (Spawner, Rare, Ultimate, Fortune Keys). Purchase instantly via Discord.',
   },
+  '/hosting': {
+    title: 'AlooSMP × PrimeNodes Hosting | Minecraft & VPS Hosting (Code: ALOO10)',
+    description:
+      'Host lag-free Minecraft & Intel Platinum VPS servers starting at ₹40/month on India & Singapore nodes. Use code ALOO10 for 10% OFF first month + get 1 Spawner Key & 1 Rare Key in AlooSMP!',
+  },
   '/contact': {
     title: 'Contact AlooSMP Staff & Support | Discord Ticket System',
     description:
