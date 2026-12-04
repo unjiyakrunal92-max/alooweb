@@ -17,6 +17,8 @@ import {
   MdWorkspacePremium,
   MdOpenInNew,
   MdLocalFireDepartment,
+  MdDns,
+  MdCardGiftcard,
 } from 'react-icons/md';
 import { fetchPlayers } from '../utils/api';
 import LOGO from '../assets/potato.svg';
@@ -28,6 +30,7 @@ const NAV_LINKS = [
   { id: 'leaderboard', label: 'Leaderboard', icon: <MdLeaderboard />,         path: '/leaderboard', special: null     },
   { id: 'vote',        label: 'Vote',        icon: <MdHowToVote />,        path: '/vote',        special: 'vote' },
   { id: 'donators',    label: 'Donators',    icon: <MdWorkspacePremium />, path: '/donators',     special: null   },
+  { id: 'hosting',     label: 'Hosting',     icon: <MdDns />,              path: '/hosting',      special: 'hosting' },
   { id: 'rules',       label: 'Rules',       icon: <MdRule />,             path: '/rules',       special: null   },
   { id: 'contact',     label: 'Contact',     icon: <MdEmail />,            path: '/contact',     special: null   },
 ];
@@ -39,14 +42,26 @@ const SERVER_IP = 'play.aloosmp.fun';
 // Edit text, link, or set enabled: false to hide
 // ══════════════════════════════════════════════════════════════════
 export const TOP_BAR = {
-  enabled: false, // Set to true to show an active announcement or partner collab
-  badge: 'ANNOUNCEMENT',
-  brandText: 'ALOOSMP',
-  partnerText: '',
-  descText: '',
+  enabled: true, // Set to true to show an active announcement or partner collab
+  badge: 'PRIMENODE',
+  offerText: '10% Discount First Month',
+  rewardPrefix: 'Join Discord:',
+  rewardHighlight: '1 Spawner Key & 1 Rare Key',
+  rewardSuffix: 'in AlooSMP',
+  promoCode: 'ALOO10',
+  endsAt: '2027-03-06T16:21:33+05:30',
   buttonText: 'Join Discord',
-  link: 'https://discord.gg/Ecf6UJq8MR',
+  link: 'https://discord.gg/SDu89h9Sut',
 };
+
+function getTimeRemaining(endsAt) {
+  const diff = Math.max(0, new Date(endsAt).getTime() - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { days, hours, minutes, seconds };
+}
 
 // ══════════════════════════════════════════════════════════════════
 // 📌 NAVBAR & TOP BAR SCROLL BEHAVIOR
@@ -62,6 +77,8 @@ const Navbar = () => {
   const [navVisible, setNavVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [promoCopied, setPromoCopied] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(() => getTimeRemaining(TOP_BAR.endsAt));
   const [drawerAnimating, setDrawerAnimating] = useState(false);
   const lastScrollY = useRef(0);
   const scrollThreshold = useRef(0);
@@ -134,11 +151,27 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [drawerOpen]);
 
+  // Live countdown timer for top promo bar
+  useEffect(() => {
+    if (!TOP_BAR.enabled) return undefined;
+    const timer = setInterval(() => {
+      setTimeLeft(getTimeRemaining(TOP_BAR.endsAt));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   // Copy IP
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(SERVER_IP);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  }, []);
+
+  // Copy Top Bar Promo Code
+  const handleCopyPromo = useCallback(() => {
+    navigator.clipboard.writeText(TOP_BAR.promoCode);
+    setPromoCopied(true);
+    setTimeout(() => setPromoCopied(false), 2200);
   }, []);
 
   // Drawer open with animation
@@ -155,6 +188,7 @@ const Navbar = () => {
     if (special === 'vote') cls += ' nav-vote';
     if (special === 'anarchy') cls += ' nav-anarchy';
     if (special === 'store') cls += ' nav-store';
+    if (special === 'hosting') cls += ' nav-hosting';
     return cls;
   };
 
@@ -164,6 +198,7 @@ const Navbar = () => {
     if (special === 'vote') cls += ' nav-vote';
     if (special === 'anarchy') cls += ' nav-anarchy';
     if (special === 'store') cls += ' nav-store';
+    if (special === 'hosting') cls += ' nav-hosting';
     return cls;
   };
 
@@ -173,26 +208,68 @@ const Navbar = () => {
       <div className={`navbar-outer ${scrolled ? 'navbar-scrolled' : ''} ${navVisible ? '' : 'navbar-hidden'}`}>
         {/* Top Announcement Bar */}
         {TOP_BAR.enabled && (
-          <a
-            href={TOP_BAR.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-announcement-bar"
-            title={TOP_BAR.descText || 'Server Announcement'}
-          >
+          <div className="nav-announcement-bar" role="region" aria-label="PrimeNode Hosting Promotion">
             <div className="nab-inner">
-              <span className="nab-badge">{TOP_BAR.badge}</span>
-              <span className="nab-text">
-                <span className="nab-brand">{TOP_BAR.brandText}</span>
-                <span className="nab-cross">×</span>
-                <span className="nab-partner">{TOP_BAR.partnerText}</span>
-                <span className="nab-desc">{TOP_BAR.descText}</span>
-              </span>
-              <span className="nab-btn">
-                {TOP_BAR.buttonText} <MdOpenInNew className="nab-arrow" />
-              </span>
+              <a
+                href={TOP_BAR.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nab-left-link"
+                title="PrimeNode Game Hosting — Join Discord for 1 Spawner Key & 1 Rare Key in AlooSMP"
+              >
+                <span className="nab-badge">{TOP_BAR.badge}</span>
+                <span className="nab-offer-text">{TOP_BAR.offerText}</span>
+                <span className="nab-reward-text">
+                  <MdCardGiftcard />
+                  <span>
+                    {TOP_BAR.rewardPrefix}{' '}
+                    <strong>{TOP_BAR.rewardHighlight}</strong>{' '}
+                    {TOP_BAR.rewardSuffix}
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={TOP_BAR.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nab-countdown"
+                title="Limited Time Offer — Join PrimeNode Discord"
+              >
+                <span className="nab-cd-unit">
+                  <span className="nab-cd-num">{timeLeft.days}</span>
+                  <span className="nab-cd-label">
+                    {timeLeft.days === 1 ? 'Day' : 'Days'} Left
+                  </span>
+                </span>
+              </a>
+
+              <div className="nab-right-actions">
+                <button
+                  type="button"
+                  className={`nab-code-btn ${promoCopied ? 'copied' : ''}`}
+                  onClick={handleCopyPromo}
+                  title={`Click to copy promo code ${TOP_BAR.promoCode}`}
+                >
+                  {promoCopied ? (
+                    <>
+                      <MdCheckCircle /> COPIED!
+                    </>
+                  ) : (
+                    TOP_BAR.promoCode
+                  )}
+                </button>
+                <a
+                  href={TOP_BAR.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nab-btn"
+                >
+                  {TOP_BAR.buttonText} <MdOpenInNew className="nab-arrow" />
+                </a>
+              </div>
             </div>
-          </a>
+          </div>
         )}
 
         {/* Scroll Progress Bar */}
@@ -229,24 +306,24 @@ const Navbar = () => {
 
           {/* Right actions */}
           <div className="navbar-actions">
-            {/* Live online pill */}
-            {onlineCount !== null && (
-              <div className="navbar-online-pill">
-                <span className="navbar-online-dot" />
-                <MdGroups style={{ fontSize: '14px' }} />
-                {onlineCount} online
-              </div>
-            )}
+            {/* Copy IP with Online Players stacked cleanly below IP */}
+            <div className="navbar-ip-stack">
+              <button
+                className={`navbar-copy-btn ${copied ? 'copied' : ''}`}
+                onClick={handleCopy}
+                title="Copy server IP"
+              >
+                {copied ? <MdCheckCircle /> : <MdContentCopy />}
+                <span className="nav-label">{copied ? 'Copied!' : SERVER_IP}</span>
+              </button>
 
-            {/* Copy IP Button */}
-            <button
-              className={`navbar-copy-btn ${copied ? 'copied' : ''}`}
-              onClick={handleCopy}
-              title="Copy server IP"
-            >
-              {copied ? <MdCheckCircle /> : <MdContentCopy />}
-              <span className="nav-label">{copied ? 'Copied!' : SERVER_IP}</span>
-            </button>
+              {onlineCount !== null && (
+                <div className="navbar-online-sub">
+                  <span className="navbar-online-dot" />
+                  <span>{onlineCount} online</span>
+                </div>
+              )}
+            </div>
 
             {/* Store button */}
             <Link

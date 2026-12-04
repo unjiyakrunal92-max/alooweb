@@ -50,6 +50,7 @@ export const DONATORS = [
     purchases: [
       { item: 'Crate Keys', amount: 250, date: '2026-12-01' },
       { item: 'Crate Keys', amount: 150, date: '2026-12-01' },
+      { item: 'Crate Keys', amount: 450, date: '2026-12-04' },
     ],
     tier: 'Supporter',
     badge: '🗝️ Key Supporter',

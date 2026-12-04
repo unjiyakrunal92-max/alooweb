@@ -14,6 +14,8 @@ import Rules from './pages/Rules';
 import Contact from './pages/Contact';
 import TwoBTwoT from './pages/TwoBTwoT';
 import Store from './pages/Store';
+import HostingPage from './hosting/HostingPage';
+import HostingPopup from './hosting/components/HostingPopup';
 import AnarchyPopup from './components/AnarchyPopup';
 
 function App() {
@@ -35,7 +37,9 @@ function App() {
         <Route path="/2b2t" element={<TwoBTwoT />} />
         <Route path="/store" element={<Store />} />
         <Route path="/ranks" element={<Store />} />
+        <Route path="/hosting/*" element={<HostingPage />} />
       </Routes>
+      <HostingPopup />
       <AnarchyPopup />
       <Analytics />
     </BrowserRouter>

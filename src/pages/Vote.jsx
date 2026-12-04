@@ -4,6 +4,7 @@ import '../styles/Vote.css';
 import Footer from '../components/Footer';
 import voteCharImg from '../assets/vote-character.png';
 import voteProImg from '../assets/vote-pro-character.png';
+import primenodeBannerImg from '../assets/primenode-banner.jpg';
 import {
   MdHowToVote,
   MdOpenInNew,
@@ -21,6 +22,8 @@ import {
   MdBolt,
   MdArrowForward,
   MdCampaign,
+  MdRocketLaunch,
+  MdDns,
 } from 'react-icons/md';
 import { getAvatarUrl } from '../utils/api';
 
@@ -40,12 +43,15 @@ import { getAvatarUrl } from '../utils/api';
 //    - altText: 'Promoter Name / Brand'
 // ══════════════════════════════════════════════════════════════════
 export const ACTIVE_AD = {
-  enabled: false, // Set to true to show your custom ad banner, false to show default "You Can Ad Here"
+  enabled: true, // Set to true to show your custom ad banner, false to show default "You Can Ad Here"
   mediaType: 'image', // 'image' or 'video'
-  mediaSrc: '', // Paste image/gif URL or video URL here (e.g. 'https://i.imgur.com/example.png' or '/banners/ad.gif')
-  link: '', // Promoter's target redirect URL
-  altText: '', // Accessibility / hover title text
+  mediaSrc: primenodeBannerImg, // Sponsor banner asset
+  link: 'https://discord.gg/SDu89h9Sut', // Promoter's target redirect URL
+  altText: 'PrimeNode Game Hosting — Starting ₹20/GB • 10% OFF First Month with Code ALOO10',
   showBadge: true, // Shows small "SPONSORED" badge on the banner
+  partnerName: 'PrimeNode Game Hosting',
+  promoCode: 'ALOO10',
+  offerHeadline: '10% OFF First Month',
 };
 
 // ── VOTE SITES (Supplied by Server Owner) ──
@@ -171,6 +177,7 @@ const VOTE_REWARDS = [
 const Vote = () => {
   // Copy feedback state per link ID
   const [copiedId, setCopiedId] = useState(null);
+  const [promoCopied, setPromoCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [showToast, setShowToast] = useState(false);
 
@@ -212,6 +219,14 @@ const Vote = () => {
     setCopiedId(id);
     triggerToast('Vote link copied to clipboard!');
     setTimeout(() => setCopiedId(null), 2500);
+  };
+
+  const handleCopyPromoCode = () => {
+    if (!ACTIVE_AD.promoCode) return;
+    navigator.clipboard.writeText(ACTIVE_AD.promoCode);
+    setPromoCopied(true);
+    triggerToast(`Code ${ACTIVE_AD.promoCode} copied! 10% OFF your first month!`);
+    setTimeout(() => setPromoCopied(false), 2500);
   };
 
   const handleVoteClick = (id) => {
@@ -291,44 +306,97 @@ const Vote = () => {
 
             {/* ── Advertisement / Promotion Banner ── */}
             {ACTIVE_AD.enabled && ACTIVE_AD.mediaSrc ? (
-              /* ACTIVE SPONSOR BANNER (Custom Image or Video with Promoter Link) */
-              <a
-                href={ACTIVE_AD.link || 'https://discord.gg/Ecf6UJq8MR'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="vote-custom-ad-banner"
-                title={ACTIVE_AD.altText || 'Sponsored Partner Banner'}
-              >
-                {ACTIVE_AD.showBadge && (
-                  <span className="vcab-badge">
-                    <MdCampaign /> SPONSORED
-                  </span>
-                )}
-                <div className="vcab-media-wrap">
-                  {ACTIVE_AD.mediaType === 'video' ? (
-                    <video
-                      src={ACTIVE_AD.mediaSrc}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="vcab-media"
-                    />
-                  ) : (
-                    <img
-                      src={ACTIVE_AD.mediaSrc}
-                      alt={ACTIVE_AD.altText || 'Sponsored Partner Banner'}
-                      className="vcab-media"
-                      loading="lazy"
-                    />
+              /* ACTIVE SPONSOR SPOTLIGHT CARD */
+              <div className="vote-sponsor-card">
+                <Link
+                  to="/hosting"
+                  className="vote-custom-ad-banner"
+                  title="Explore PrimeNodes Minecraft & VPS Hosting Plans"
+                >
+                  {ACTIVE_AD.showBadge && (
+                    <span className="vcab-badge">
+                      <MdCampaign /> SPONSORED PARTNER
+                    </span>
                   )}
+                  <div className="vcab-media-wrap">
+                    {ACTIVE_AD.mediaType === 'video' ? (
+                      <video
+                        src={ACTIVE_AD.mediaSrc}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="vcab-media"
+                      />
+                    ) : (
+                      <img
+                        src={ACTIVE_AD.mediaSrc}
+                        alt={ACTIVE_AD.altText || 'Sponsored Partner Banner'}
+                        className="vcab-media"
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                  <div className="vcab-hover-overlay">
+                    <span className="vcab-hover-btn">
+                      Explore {ACTIVE_AD.partnerName || 'PrimeNodes'} Plans <MdArrowForward />
+                    </span>
+                  </div>
+                </Link>
+
+                {/* Integrated Marketing Strip */}
+                <div className="vs-promo-panel">
+                  <div className="vsp-left">
+                    <div className="vsp-pills">
+                      <span className="vsp-pill highlight">
+                        <MdBolt /> {ACTIVE_AD.offerHeadline}
+                      </span>
+                      <span className="vsp-pill">
+                        <MdDns /> From ₹20/GB • 99.99% Uptime
+                      </span>
+                      <span className="vsp-pill">
+                        <MdRocketLaunch /> DDoS Protection
+                      </span>
+                    </div>
+                    <h3 className="vsp-title">
+                      Host Lag-Free Servers with <span>{ACTIVE_AD.partnerName}</span>
+                    </h3>
+                    <div className="vsp-reward-banner">
+                      <MdCardGiftcard className="vsp-reward-icon" />
+                      <span>
+                        Join Discord of <strong>PrimeNode</strong> to get{' '}
+                        <strong>1 Spawner Key &amp; 1 Rare Key</strong> in{' '}
+                        <strong>AlooSMP</strong>!
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="vsp-actions">
+                    <button
+                      type="button"
+                      className={`vsp-code-btn ${promoCopied ? 'copied' : ''}`}
+                      onClick={handleCopyPromoCode}
+                      title={`Copy promo code ${ACTIVE_AD.promoCode}`}
+                    >
+                      <span className="vsp-code-label">PROMO CODE</span>
+                      <span className="vsp-code-val">
+                        {promoCopied ? <MdCheckCircle /> : <MdContentCopy />}
+                        {promoCopied ? 'COPIED!' : ACTIVE_AD.promoCode}
+                      </span>
+                    </button>
+
+                    <a
+                      href={ACTIVE_AD.link || 'https://discord.gg/SDu89h9Sut'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="vsp-discord-btn"
+                    >
+                      <span>Claim 10% Off</span>
+                      <MdOpenInNew />
+                    </a>
+                  </div>
                 </div>
-                <div className="vcab-hover-overlay">
-                  <span className="vcab-hover-btn">
-                    Visit Sponsor <MdOpenInNew />
-                  </span>
-                </div>
-              </a>
+              </div>
             ) : (
               /* DEFAULT "YOU CAN AD HERE" BANNER */
               <a
