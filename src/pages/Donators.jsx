@@ -39,6 +39,7 @@ export const DONATORS = [
     purchases: [
       { item: 'Banana Rank', amount: 59, date: '2026-12-01' },
       { item: 'Warrior Rank', amount: 149, date: '2026-12-01' },
+      { item: 'Banana Rank', amount: 59, date: '2026-12-05' },
     ],
     tier: 'Supporter',
     badge: '⚔️ Warrior Supporter',
