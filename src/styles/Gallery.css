@@ -1,152 +1,46 @@
-/* =============================================
-   Gallery.css — Server Gallery Section
-   AlooSMP — Ocean View Background Theme
-   ============================================= */
+/* ============================================================
+   Gallery.css — Dark Slate Showcase Carousel (Pure CSS)
+   ============================================================ */
 
 .gallery-section {
-  width: 100%;
-  padding: 88px 24px;
-  position: relative;
-  overflow: hidden;
-  /* Background wallpaper with dark blue overlay for perfect contrast & fit */
-  background-image: 
-    linear-gradient(180deg, rgba(6, 10, 20, 0.85) 0%, rgba(8, 14, 26, 0.75) 50%, rgba(6, 10, 20, 0.9) 100%),
-    url('https://c4.wallpaperflare.com/wallpaper/948/782/354/minecraft-minecraft-dungeons-ocean-view-minecraft-dungeons-hidden-depths-4k-hd-wallpaper-preview.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  border-top: 1px solid rgba(26, 111, 255, 0.2);
-  border-bottom: 1px solid rgba(26, 111, 255, 0.2);
+  padding: 78px 0;
+  background: transparent;
+  border-bottom: 1px solid var(--smp-border-subtle);
 }
 
-/* Subtle glowing accent lines at top and bottom */
-.gallery-section::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--theme-main), #22d3ee, var(--theme-main), transparent);
-  z-index: 2;
-}
-
-.gallery-section::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(26, 111, 255, 0.3), transparent);
-  z-index: 2;
-}
-
-/* ── Header ── */
-.gallery-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 40px;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  z-index: 3;
-}
-
-.gallery-header-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: rgba(26, 111, 255, 0.15);
-  border: 1px solid rgba(26, 111, 255, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  color: var(--theme-main);
-  flex-shrink: 0;
-  box-shadow: 0 0 20px rgba(26, 111, 255, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.gallery-title {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: 900;
-  color: #ffffff;
-  text-transform: uppercase;
-  line-height: 1;
-  margin-bottom: 6px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  letter-spacing: -0.5px;
-}
-
-.gallery-subtitle {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  color: #7aaaff;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* ── Device Frame (Glassmorphism Frame) ── */
 .gallery-device {
-  max-width: 1100px;
-  margin: 0 auto;
-  background: rgba(10, 20, 36, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(26, 111, 255, 0.3);
-  border-radius: 24px;
-  padding: 10px;
-  box-shadow: 
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(26, 111, 255, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  position: relative;
-  z-index: 3;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gallery-device:hover {
-  border-color: rgba(26, 111, 255, 0.48);
-  box-shadow: 
-    0 24px 64px rgba(0, 0, 0, 0.7),
-    0 0 32px rgba(26, 111, 255, 0.32),
-    0 0 50px rgba(34, 211, 238, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-
-/* ── Slider Viewport ── */
-.gallery-viewport {
-  border-radius: 16px;
   overflow: hidden;
+  padding: 10px;
+  background: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-viewport {
   position: relative;
-  aspect-ratio: 16/8;
-  background: #060a14;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
+  width: 100%;
+  background: #080b10;
   cursor: grab;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
 }
 
 .gallery-viewport:active {
   cursor: grabbing;
 }
 
-/* ── Slides Track ── */
 .gallery-track {
   display: flex;
   height: 100%;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Single Slide ── */
 .gallery-slide {
   min-width: 100%;
   height: 100%;
-  position: relative;
-  flex-shrink: 0;
 }
 
 .gallery-slide img {
@@ -156,234 +50,65 @@
   display: block;
 }
 
-/* Placeholder when no image */
-.gallery-slide-placeholder {
-  width: 100%;
-  height: 100%;
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  border-radius: 999px;
+  background: rgba(11, 14, 20, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.gallery-arrow:hover {
+  background: #1873d3;
+  border-color: #38bdf8;
+  transform: translateY(-50%);
+}
+
+.gallery-arrow.prev { left: 14px; }
+.gallery-arrow.next { right: 14px; }
+
+.gallery-overlay-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 18px 14px;
+  background: linear-gradient(180deg, transparent, rgba(8, 11, 16, 0.85));
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 12px;
-  background: linear-gradient(135deg, rgba(13, 26, 46, 0.9) 0%, rgba(10, 32, 64, 0.9) 50%, rgba(13, 26, 46, 0.9) 100%);
+  z-index: 3;
 }
 
-.gallery-slide-placeholder svg {
-  font-size: 56px;
-  color: rgba(26, 111, 255, 0.4);
-}
-
-.gallery-slide-placeholder span {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-/* ── Gradient overlays ── */
-.gallery-slide::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 40%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, transparent 30%);
-  pointer-events: none;
-}
-
-/* ── Location Label (bottom left) ── */
-.gallery-location {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: rgba(6, 10, 20, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(26, 111, 255, 0.3);
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.gallery-location svg {
-  font-size: 14px;
-  color: var(--theme-main);
-}
-
-/* ── Ambient Button (bottom center) ── */
-.gallery-ambient {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(6, 10, 20, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(26, 111, 255, 0.3);
-  border-radius: 999px;
-  padding: 7px 18px;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.gallery-ambient:hover {
-  background: rgba(26, 111, 255, 0.4);
-  border-color: rgba(26, 111, 255, 0.6);
-  box-shadow: 0 0 16px rgba(26, 111, 255, 0.3);
-}
-
-.gallery-ambient-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-green);
-  box-shadow: 0 0 6px var(--accent-green);
-  animation: ambientPulse 2s ease-in-out infinite;
-}
-
-@keyframes ambientPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.85); }
-}
-
-/* ── Dot Navigation (bottom right area) ── */
 .gallery-dots {
-  position: absolute;
-  bottom: 18px;
-  right: 16px;
-  z-index: 10;
   display: flex;
   align-items: center;
   gap: 7px;
 }
 
 .gallery-dot {
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.35);
   border: none;
+  background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
   padding: 0;
-  transition: all 0.3s ease;
-  width: 7px;
+  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .gallery-dot.active {
-  background: var(--theme-main);
-  width: 22px;
-  box-shadow: 0 0 8px var(--theme-main);
+  width: 24px;
+  background: #38bdf8;
 }
 
-/* ── Arrow Buttons ── */
-.gallery-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(6, 10, 20, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(26, 111, 255, 0.3);
-  color: #fff;
-  font-size: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.gallery-arrow:hover {
-  background: rgba(26, 111, 255, 0.5);
-  border-color: rgba(26, 111, 255, 0.7);
-  transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 0 16px rgba(26, 111, 255, 0.4);
-}
-
-.gallery-arrow.prev { left: 14px; }
-.gallery-arrow.next { right: 14px; }
-
-/* ── RESPONSIVE STYLING FOR MOBILE ── */
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .gallery-section {
-    background-attachment: scroll; /* Fixes mobile background jitter */
+    padding: 56px 0;
   }
-}
-
-@media (max-width: 768px) {
-  .gallery-section {
-    padding: 60px 16px;
-    background-attachment: scroll;
-  }
-  .gallery-header {
-    margin-bottom: 24px;
-    gap: 12px;
-  }
-  .gallery-header-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
-    border-radius: 14px;
-  }
-  .gallery-device {
-    border-radius: 18px;
-    padding: 6px;
-  }
-  .gallery-viewport {
-    aspect-ratio: 16/9;
-    border-radius: 12px;
-  }
-  .gallery-ambient {
-    display: none;
-  }
-  .gallery-location {
-    bottom: 12px;
-    left: 12px;
-    font-size: 10px;
-    padding: 4px 10px;
-  }
-  .gallery-dots {
-    bottom: 14px;
-    right: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .gallery-section {
-    padding: 48px 12px;
-  }
-  .gallery-viewport {
-    aspect-ratio: 16/10;
-  }
-  .gallery-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-  }
-  .gallery-arrow.prev { left: 8px; }
-  .gallery-arrow.next { right: 8px; }
 }

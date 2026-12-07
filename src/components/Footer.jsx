@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Footer.css';
 import {
@@ -18,14 +17,12 @@ import {
   MdCameraAlt,
   MdLocalFireDepartment,
 } from 'react-icons/md';
-
 import LOGO from '../assets/potato.svg';
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-inner">
-
         {/* ── Brand Column ── */}
         <div className="footer-brand">
           <div className="footer-logo-row">
@@ -38,9 +35,8 @@ const Footer = () => {
           </div>
 
           <p className="footer-brand-desc">
-            India's most exciting Hardcore Survival SMP.
-            Custom economy, clan wars, and live leaderboards.
-            One life — make it count.
+            India&apos;s premier 24/7 Minecraft Survival SMP &amp; 2b2t India Anarchy network. Java
+            &amp; Bedrock cross-play with live leaderboards and zero whitelist.
           </p>
 
           <div className="footer-ip-pill">
@@ -48,7 +44,6 @@ const Footer = () => {
             <span>play.aloosmp.fun</span>
           </div>
 
-          {/* Socials */}
           <div className="footer-socials">
             <a
               href="https://discord.gg/Ecf6UJq8MR"
@@ -97,7 +92,8 @@ const Footer = () => {
             <li><Link to="/maps"><MdChevronRight /><MdMap /> Maps</Link></li>
             <li><Link to="/leaderboard"><MdChevronRight /><MdLeaderboard /> Leaderboard</Link></li>
             <li><Link to="/vote"><MdChevronRight /><MdHowToVote /> Vote</Link></li>
-            <li><Link to="/"><MdChevronRight /><MdStorefront /> Features</Link></li>
+            <li><Link to="/store"><MdChevronRight /><MdStorefront /> Store &amp; Ranks</Link></li>
+            <li><Link to="/hosting"><MdChevronRight /><MdDns /> Hosting</Link></li>
           </ul>
         </div>
 
@@ -106,10 +102,10 @@ const Footer = () => {
           <p className="footer-col-title">Server</p>
           <ul className="footer-links">
             <li><Link to="/2b2t-india"><MdChevronRight /><MdLocalFireDepartment /> 2b2t India Anarchy</Link></li>
-            <li><Link to="/"><MdChevronRight /><MdDns /> How to Join</Link></li>
+            <li><a href="/#join"><MdChevronRight /><MdDns /> How to Join</a></li>
             <li><Link to="/rules"><MdChevronRight /><MdRule /> Rules</Link></li>
-            <li><Link to="/"><MdChevronRight /><MdHowToVote /> FAQ</Link></li>
-            <li><Link to="/"><MdChevronRight /><MdFavorite /> Patrons</Link></li>
+            <li><a href="/#faq"><MdChevronRight /><MdHowToVote /> FAQ</a></li>
+            <li><Link to="/donators"><MdChevronRight /><MdFavorite /> Donators</Link></li>
             <li><Link to="/contact"><MdChevronRight /><MdEmail /> Contact</Link></li>
           </ul>
         </div>
@@ -120,38 +116,37 @@ const Footer = () => {
 
           <div className="footer-status-badge">
             <span className="footer-status-dot" />
-            Online
+            Online 24/7
           </div>
 
           <ul className="footer-links">
-            <li><a href="#"><MdChevronRight /> Java 1.21+</a></li>
-            <li><a href="#"><MdChevronRight /> Bedrock Support</a></li>
-            <li><a href="#"><MdChevronRight /> India Hosted</a></li>
-            <li><a href="#"><MdChevronRight /> 99.9% Uptime</a></li>
-            <li><a href="https://discord.gg/Ecf6UJq8MR" target="_blank" rel="noopener noreferrer">
-              <MdChevronRight /> Support Ticket
-            </a></li>
+            <li><a href="/#about-server"><MdChevronRight /> Bedrock Port 19132 (Main)</a></li>
+            <li><a href="/#about-server"><MdChevronRight /> Java Port 19140</a></li>
+            <li><a href="/#about-server"><MdChevronRight /> India Hosted</a></li>
+            <li><a href="/#about-server"><MdChevronRight /> 99.9% Uptime</a></li>
+            <li>
+              <a href="https://discord.gg/Ecf6UJq8MR" target="_blank" rel="noopener noreferrer">
+                <MdChevronRight /> Support Ticket
+              </a>
+            </li>
           </ul>
         </div>
-
       </div>
 
       {/* ── Bottom Bar ── */}
       <div className="footer-bottom">
         <p className="footer-copy">
-          © 2025 <span>AlooSMP</span> · Not affiliated with Mojang or Microsoft ·
-          Made with ❤️ in India
+          © 2026 <span>AlooSMP</span> · Not affiliated with Mojang or Microsoft · Made in India
         </p>
         <ul className="footer-bottom-links">
           <li><Link to="/rules">Rules</Link></li>
           <li><Link to="/vote">Vote</Link></li>
+          <li><Link to="/hosting">Hosting</Link></li>
           <li><Link to="/contact">Contact</Link></li>
-          <li><a href="#">Privacy</a></li>
         </ul>
       </div>
-
     </footer>
   );
 };
 
-export default Footer;  
+export default Footer;

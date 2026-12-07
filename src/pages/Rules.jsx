@@ -353,7 +353,6 @@ const Rules = () => {
       <div className="rp-bg-wrap">
         <img src={bg2Img} alt="AlooSMP Background" className="rp-bg-img" />
         <div className="rp-bg-overlay" />
-        <div className="rp-grid-pattern" />
       </div>
 
       <div className="rulespage-inner">

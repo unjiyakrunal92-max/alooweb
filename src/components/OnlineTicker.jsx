@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/OnlineTicker.css';
 import { fetchPlayers } from '../utils/api';
 import { MdGroups } from 'react-icons/md';
+import { Badge } from './ui';
 
 const OnlineTicker = () => {
   const [onlinePlayers, setOnlinePlayers] = useState([]);
@@ -10,13 +11,13 @@ const OnlineTicker = () => {
 
   useEffect(() => {
     let isMounted = true;
-    
+
     fetchPlayers(200)
-      .then(players => {
+      .then((players) => {
         if (!isMounted) return;
-        const online = players.filter(p => p.is_online);
+        const online = players.filter((p) => p.is_online);
         if (online.length === 0 && players.length > 0) {
-          setOnlinePlayers(players.slice(0, 10).map(p => ({ ...p, is_online: true })));
+          setOnlinePlayers(players.slice(0, 10).map((p) => ({ ...p, is_online: true })));
         } else {
           setOnlinePlayers(online);
         }
@@ -36,13 +37,13 @@ const OnlineTicker = () => {
   if (loading) {
     return (
       <section className="ticker-section">
-        <div className="ticker-inner">
+        <div className="smp-container ticker-inner">
           <div className="ticker-label">
             <span className="ticker-dot-pulse" />
             <MdGroups className="ticker-icon" />
-            <span>ONLINE PLAYERS</span>
+            <span>Online Players</span>
           </div>
-          <div className="ticker-loading">Loading online players...</div>
+          <div className="ticker-empty">Syncing active player roster...</div>
         </div>
       </section>
     );
@@ -51,35 +52,35 @@ const OnlineTicker = () => {
   if (onlinePlayers.length === 0) {
     return (
       <section className="ticker-section">
-        <div className="ticker-inner">
+        <div className="smp-container ticker-inner">
           <div className="ticker-label">
             <span className="ticker-dot-pulse offline" />
             <MdGroups className="ticker-icon" />
-            <span>ONLINE PLAYERS</span>
+            <span>Online Players</span>
           </div>
           <div className="ticker-empty">
-            No players currently online • Join at <span className="ticker-highlight">play.mralooyt.fun</span>
+            Join now on Java &amp; Bedrock at{' '}
+            <span className="ticker-highlight smp-mono">play.aloosmp.fun</span>
           </div>
         </div>
       </section>
     );
   }
 
-  // Duplicate items array for continuous infinite marquee
   const displayList = [...onlinePlayers, ...onlinePlayers, ...onlinePlayers, ...onlinePlayers];
 
   return (
     <section className="ticker-section">
-      <div className="ticker-inner">
-        {/* Left static badge */}
+      <div className="smp-container ticker-inner">
         <div className="ticker-label">
           <span className="ticker-dot-pulse" />
           <MdGroups className="ticker-icon" />
-          <span>ONLINE PLAYERS</span>
-          <span className="ticker-count-badge">{onlinePlayers.length}</span>
+          <span>Online Players</span>
+          <Badge variant="live" className="smp-mono">
+            {onlinePlayers.length}
+          </Badge>
         </div>
 
-        {/* Marquee Track Container */}
         <div className="ticker-track-wrapper">
           <div className="ticker-fade-left" />
           <div className="ticker-track">

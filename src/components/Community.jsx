@@ -1,54 +1,46 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/Community.css';
-import {
-  MdBlock,
-  MdBolt,
-  MdGroups,
-  MdBugReport,
-  MdTag,
-} from 'react-icons/md';
+import { MdBlock, MdBolt, MdGroups, MdBugReport, MdTag, MdRule } from 'react-icons/md';
 import { RiDiscordFill } from 'react-icons/ri';
+import { Card, CardContent, Badge, Button } from './ui';
 
-// ── Server Rules ──
 const RULES = [
   {
     id: 'griefing',
     icon: <MdBlock />,
-    color: 'green',
+    tone: 'live',
     title: 'No Griefing',
-    desc: 'Do not destroy or alter other players\' builds without their explicit permission.',
+    desc: 'Do not destroy or alter other players\' Survival builds without explicit permission.',
   },
   {
     id: 'cheating',
     icon: <MdBolt />,
-    color: 'yellow',
+    tone: 'gold',
     title: 'No Cheating / Hacking',
-    desc: 'Use of modded clients, X-Ray, or any third-party software that gives an unfair advantage is strictly prohibited.',
+    desc: 'Unfair hacked clients, X-Ray, or automation macros are strictly prohibited on Survival.',
   },
   {
     id: 'respect',
     icon: <MdGroups />,
-    color: 'lavender',
+    tone: 'blue',
     title: 'Respect All Players',
     desc: 'Harassment, hate speech, bullying, or extreme toxicity will not be tolerated in chat or voice.',
   },
   {
     id: 'exploits',
     icon: <MdBugReport />,
-    color: 'pink',
+    tone: 'anarchy',
     title: 'No Exploits',
-    desc: 'Do not use duping glitches or server bugs to gain items or money. Report bugs to the staff.',
+    desc: 'Never abuse duping glitches or server bugs for unfair gain — report issues to staff.',
   },
 ];
 
 const Community = () => {
   const [memberCount, setMemberCount] = useState(0);
-  
-  // We keep the "real" base number, and a "display" number that wiggles
   const [baseOnline, setBaseOnline] = useState(0);
   const [displayOnline, setDisplayOnline] = useState(0);
 
-  // 1. Fetch REAL data every 60 seconds
   useEffect(() => {
     const fetchDiscordStats = async () => {
       try {
@@ -56,151 +48,140 @@ const Community = () => {
           'https://discord.com/api/v10/invites/Ecf6UJq8MR?with_counts=true'
         );
         const data = await response.json();
-        
+
         if (data && data.approximate_member_count) {
           setMemberCount(data.approximate_member_count);
           setBaseOnline(data.approximate_presence_count);
-          setDisplayOnline(data.approximate_presence_count); // Sync it up
+          setDisplayOnline(data.approximate_presence_count);
         }
       } catch (error) {
         console.error('Failed to fetch Discord stats:', error);
-        setMemberCount(540); 
+        setMemberCount(540);
         setBaseOnline(96);
         setDisplayOnline(96);
       }
     };
 
     fetchDiscordStats();
-    
     const interval = setInterval(fetchDiscordStats, 60000);
     return () => clearInterval(interval);
   }, []);
 
-  // 2. Add fake "Live" fluctuation every 4 seconds to make it look active
   useEffect(() => {
-    if (baseOnline === 0) return; // Wait until we have real data
+    if (baseOnline === 0) return undefined;
 
     const wiggleInterval = setInterval(() => {
       setDisplayOnline((prev) => {
-        // Randomly add 1, subtract 1, or stay the same (-1, 0, or 1)
-        const randomChange = Math.floor(Math.random() * 3) - 1;
-        const newNumber = prev + randomChange;
-
-        // Make sure it doesn't drift too far from the real number (+/- 3 max)
-        if (Math.abs(newNumber - baseOnline) > 3) {
-          return baseOnline; 
-        }
-        return newNumber;
+        const delta = Math.floor(Math.random() * 3) - 1;
+        const next = prev + delta;
+        return Math.abs(next - baseOnline) > 3 ? baseOnline : next;
       });
-    }, 4000); // Wiggles every 4 seconds
+    }, 4000);
 
     return () => clearInterval(wiggleInterval);
   }, [baseOnline]);
 
   return (
     <>
-      {/* ══════════ RULES SECTION ══════════ */}
+      {/* ══════════ SERVER CODE SECTION ══════════ */}
       <section className="rules-section" id="rules">
-        <div className="rules-inner">
-
-          <div className="rules-header">
-            <h2 className="rules-title">
+        <div className="smp-container">
+          <div className="smp-section-header">
+            <Badge variant="outline">
+              <MdRule /> Fair Play Guidelines
+            </Badge>
+            <h2 className="smp-section-title">
               The <span>Server</span> Code
             </h2>
-            <p className="rules-subtitle">
-              Breaking these laws will lead to the ban-hammer.
+            <p className="smp-section-subtitle">
+              Respect the core Survival rules so everyone enjoys clean, competitive gameplay. Looking
+              for 0 rules? Try <span className="smp-mono">/server 2b2t</span>.
             </p>
           </div>
 
           <div className="rules-grid">
-            {RULES.map(({ id, icon, color, title, desc }) => (
-              <div className={`rule-card ${color}`} key={id}>
-                <div className="rule-icon">{icon}</div>
-                <h3 className="rule-card-title">{title}</h3>
-                <p className="rule-card-desc">{desc}</p>
-              </div>
+            {RULES.map(({ id, icon, tone, title, desc }) => (
+              <Card interactive key={id} className={`rule-card tone-${tone}`}>
+                <CardContent className="rule-card-inner">
+                  <div className={`rule-icon tone-${tone}`}>{icon}</div>
+                  <h3 className="rule-card-title">{title}</h3>
+                  <p className="rule-card-desc">{desc}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
 
-          <div className="rules-banner">
-            <p className="rules-banner-text">
-              By playing on <span>AlooSMP</span>, you agree to these rules.
-            </p>
-            <p className="rules-banner-sub">
-              Enforced by the AlooSMP Staff Team
-            </p>
+          <div className="rules-footer-note">
+            <span>
+              Enforced by the AlooSMP Staff Team •{' '}
+              <Link to="/rules">Read full server rules →</Link>
+            </span>
           </div>
-
         </div>
       </section>
 
-      {/* ══════════ DISCORD SECTION ══════════ */}
+      {/* ══════════ DISCORD COMMUNITY SECTION ══════════ */}
       <section className="discord-section" id="community">
-        <div className="discord-inner">
-
-          {/* Left — Content */}
+        <div className="smp-container discord-grid">
           <div className="discord-content">
-            <div className="discord-eyebrow">
-              <span className="discord-eyebrow-line" />
-              Join the Community
-            </div>
-
+            <Badge variant="blue">
+              <RiDiscordFill /> Join the Community
+            </Badge>
             <h2 className="discord-title">
-              Get Involved on
-              <span className="discord-title-accent">Discord</span>
+              Get Involved on <span>Discord</span>
             </h2>
-
             <p className="discord-desc">
-              Join our growing community for daily events, server
-              announcements, and community trades. Your adventure
-              starts here.
+              Join our growing Discord for daily events, giveaways, patch notes, market trades, and
+              24/7 ticket support with the AlooSMP community.
             </p>
-
-            <a
-              href="https://discord.gg/Ecf6UJq8MR"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="discord-btn"
-            >
-              <RiDiscordFill />
-              Join our Discord
-            </a>
+            <div className="discord-actions">
+              <Button variant="discord" size="lg" asChild>
+                <a
+                  href="https://discord.gg/Ecf6UJq8MR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <RiDiscordFill /> Join our Discord
+                </a>
+              </Button>
+            </div>
           </div>
 
-          {/* Right — Live Status Card */}
-          <div className="discord-card">
-            <div className="discord-card-label">
-              <MdTag style={{ verticalAlign: 'middle', marginRight: '4px' }} />
-              Live Community Status
-            </div>
+          <Card className="discord-status-card">
+            <CardContent className="discord-status-inner">
+              <div className="discord-status-head">
+                <span className="discord-status-tag">
+                  <MdTag /> Live Discord Status
+                </span>
+                <Badge variant="live">Active</Badge>
+              </div>
 
-            {/* Online count */}
-            <div className="discord-online-block">
-              <span className="discord-online-dot" />
-              <div>
-                <div className="discord-online-num">
-                  {/* Shows the wiggling display number */}
-                  {displayOnline > 0 ? displayOnline.toLocaleString() : '...'}
+              <div className="discord-online-block">
+                <span className="discord-online-dot" />
+                <div>
+                  <div className="discord-online-num smp-mono">
+                    {displayOnline > 0 ? displayOnline.toLocaleString() : '...'}
+                  </div>
+                  <div className="discord-online-label">Online Members Now</div>
                 </div>
-                <div className="discord-online-label">Online Members</div>
               </div>
-            </div>
 
-            {/* Member avatars */}
-            <div className="discord-members-row">
-              <div className="discord-avatars">
-                <div className="discord-avatar a1">AK</div>
-                <div className="discord-avatar a2">SR</div>
-                <div className="discord-avatar a3">MV</div>
-                <div className="discord-avatar-more">+</div>
+              <div className="discord-members-row">
+                <div className="discord-avatars" aria-hidden="true">
+                  <div className="discord-avatar">KP</div>
+                  <div className="discord-avatar">AS</div>
+                  <div className="discord-avatar">MP</div>
+                  <div className="discord-avatar more">+</div>
+                </div>
+                <p className="discord-members-text">
+                  <strong className="smp-mono">
+                    {memberCount > 0 ? memberCount.toLocaleString() : '...'}
+                  </strong>{' '}
+                  total members in the AlooSMP community
+                </p>
               </div>
-              <p className="discord-members-text">
-                <strong>{memberCount > 0 ? memberCount.toLocaleString() : '...'} members</strong><br />
-                already in the server
-              </p>
-            </div>
-          </div>
-
+            </CardContent>
+          </Card>
         </div>
       </section>
     </>

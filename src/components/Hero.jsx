@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Hero.css';
 import {
@@ -10,29 +10,39 @@ import {
   MdPersonPin,
   MdPlayArrow,
   MdLeaderboard,
-  MdTerminal,
   MdDesktopWindows,
   MdPhoneAndroid,
   MdPublic,
   MdEmojiEvents,
   MdSatelliteAlt,
   MdHowToVote,
+  MdLocalFireDepartment,
 } from 'react-icons/md';
 import { fetchPlayers, fetchServerInfo } from '../utils/api';
 import CountUp from './CountUp';
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  Badge,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from './ui';
 
-// ── Server Info ──
-const JAVA_IP      = 'play.aloosmp.fun';
-const BEDROCK_IP   = 'play.aloosmp.fun';
+const JAVA_IP = 'play.aloosmp.fun';
+const JAVA_PORT = '19140';
+const BEDROCK_IP = 'play.aloosmp.fun';
 const BEDROCK_PORT = '19132';
-const MAX_PLAYERS  = 100; // shown as "X / 100" — change if your server slots differ
+const ANARCHY_CMD = '/server 2b2t';
+const MAX_PLAYERS = 100;
 
 const Hero = () => {
-  const [copied, setCopied] = useState(false);
-  const [tab, setTab]       = useState('java'); // 'java' | 'bedrock'
-
-  // ── Live server data ──
-  const [onlineCount, setOnlineCount]   = useState(null);
+  const [copiedMode, setCopiedMode] = useState(null);
+  const [onlineCount, setOnlineCount] = useState(null);
   const [totalPlayers, setTotalPlayers] = useState(null);
   const [serverOnline, setServerOnline] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
@@ -40,249 +50,243 @@ const Hero = () => {
   useEffect(() => {
     let cancelled = false;
 
-    Promise.allSettled([
-      fetchPlayers(200),
-      fetchServerInfo(),
-    ])
+    Promise.allSettled([fetchPlayers(200), fetchServerInfo()])
       .then(([playersResult, serverResult]) => {
         if (cancelled) return;
 
-        // ── Players ──
         if (playersResult.status === 'fulfilled') {
           const players = playersResult.value;
-          const online = players.filter(p => p.is_online).length;
-          setOnlineCount(online);
+          setOnlineCount(players.filter((p) => p.is_online).length);
           setTotalPlayers(players.length);
         } else {
-          console.error('[Hero] fetchPlayers failed:', playersResult.reason);
           setOnlineCount(0);
           setTotalPlayers(0);
         }
 
-        // ── Server status ──
         if (serverResult.status === 'fulfilled') {
-          const server = serverResult.value;
-          // fetchServerInfo always injects online:true on success, online:false on failure
-          setServerOnline(server.online === true);
+          setServerOnline(serverResult.value.online === true);
         } else {
-          console.error('[Hero] fetchServerInfo failed:', serverResult.reason);
           setServerOnline(false);
         }
       })
-      .finally(() => { if (!cancelled) setStatsLoading(false); });
+      .finally(() => {
+        if (!cancelled) setStatsLoading(false);
+      });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const currentIP   = tab === 'java' ? JAVA_IP : BEDROCK_IP;
-  const currentPort = tab === 'bedrock' ? BEDROCK_PORT : null;
-
-  const handleCopy = () => {
-    const text = tab === 'bedrock'
-      ? `${BEDROCK_IP}:${BEDROCK_PORT}`
-      : JAVA_IP;
+  const handleCopy = (text, mode) => {
     navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setCopiedMode(mode);
+    setTimeout(() => setCopiedMode(null), 2200);
   };
 
   return (
     <section className="hero-section">
+      <div className="hero-spotlight hero-spotlight-a" aria-hidden="true" />
+      <div className="hero-spotlight hero-spotlight-b" aria-hidden="true" />
 
-      {/* Top Right Floating Corner Badge */}
-      <div className="hero-corner-dev-pill">
-        <span className="dev-pill-icon">⚡</span>
-        <div className="dev-pill-content">
-          <span className="dev-pill-title">Website Created by <strong>Krunal Patel</strong></span>
-          <span className="dev-pill-sub">AlooSMP Co-Owner & Dev • Discord: <strong>ITZ_KRUNAL</strong></span>
-        </div>
-      </div>
-
-      {/* Animated background */}
-      <div className="hero-grid-bg" />
-      <div className="hero-glow-1" />
-      <div className="hero-glow-2" />
-
-      <div className="hero-inner">
-
-        {/* ════ LEFT — Main Content ════ */}
+      <div className="smp-container hero-inner">
+        {/* ════ LEFT COLUMN ════ */}
         <div className="hero-content">
-          {/* Season badge */}
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span className="hero-badge-text">
-              <MdWhatshot style={{ fontSize: '14px', marginRight: '4px', verticalAlign: 'middle' }} />
-              Season 5 is Live
-            </span>
-          </div>
+          <Badge variant="blue" className="hero-season-badge">
+            <MdWhatshot />
+            Season 5 is Live • Cross-Play Enabled
+          </Badge>
 
-          {/* Title */}
           <h1 className="hero-title">
-            Welcome to
-            <span className="hero-title-accent">AlooSMP</span>
-            <span className="hero-title-outline">Survival.</span>
+            Play Survival &amp;{' '}
+            <span className="hero-title-accent">2b2t India</span> Without Limits.
           </h1>
 
-          {/* Subtitle */}
           <p className="hero-subtitle">
-            India's premier 24/7 public Minecraft SMP & 2b2t India Anarchy network. Full cross-play support
-            for Java &amp; Bedrock (Port 19132), custom economy, crates, clan wars, and
-            live leaderboards. Free to join — no whitelist required!
+            India&apos;s 24/7 public Minecraft network with full Java, Bedrock (Port 19132) &amp;
+            PojavLauncher support. Cracked and premium players welcome with zero whitelist.
           </p>
 
-          {/* Java / Bedrock tabs */}
-          <div className="hero-ip-tabs">
-            <button
-              className={`ip-tab-btn ${tab === 'java' ? 'active' : ''}`}
-              onClick={() => setTab('java')}
-            >
-              <MdDesktopWindows />
-              Java
-            </button>
-            <button
-              className={`ip-tab-btn ${tab === 'bedrock' ? 'active' : ''}`}
-              onClick={() => setTab('bedrock')}
-            >
-              <MdPhoneAndroid />
-              Bedrock
-            </button>
+          {/* Interactive @shadcn/tabs Quick-Connect Widget */}
+          <div className="hero-connect-panel">
+            <Tabs defaultValue="bedrock">
+              <TabsList aria-label="Minecraft Edition Connection">
+                <TabsTrigger value="bedrock">
+                  <MdPhoneAndroid /> Bedrock / PE (Main)
+                </TabsTrigger>
+                <TabsTrigger value="java">
+                  <MdDesktopWindows /> Java Edition
+                </TabsTrigger>
+                <TabsTrigger value="anarchy">
+                  <MdLocalFireDepartment /> 2b2t India
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="bedrock">
+                <div className="hero-ip-card">
+                  <div className="hero-ip-meta">
+                    <span className="hero-ip-label">Main Server · Bedrock / PE / Pojav (Recommended)</span>
+                    <div className="hero-ip-row">
+                      <code className="hero-ip-code smp-mono">{BEDROCK_IP}</code>
+                      <span className="hero-port-chip smp-mono">
+                        <MdStorage /> Port {BEDROCK_PORT}
+                      </span>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant={copiedMode === 'bedrock' ? 'secondary' : 'primary'}
+                    size="md"
+                    onClick={() => handleCopy(`${BEDROCK_IP}:${BEDROCK_PORT}`, 'bedrock')}
+                  >
+                    {copiedMode === 'bedrock' ? <MdCheckCircle /> : <MdContentCopy />}
+                    {copiedMode === 'bedrock' ? 'Copied!' : 'Copy IP'}
+                  </Button>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="java">
+                <div className="hero-ip-card">
+                  <div className="hero-ip-meta">
+                    <span className="hero-ip-label">Java Server Address</span>
+                    <div className="hero-ip-row">
+                      <code className="hero-ip-code smp-mono">{JAVA_IP}</code>
+                      <span className="hero-port-chip smp-mono">
+                        <MdStorage /> Port {JAVA_PORT}
+                      </span>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant={copiedMode === 'java' ? 'secondary' : 'primary'}
+                    size="md"
+                    onClick={() => handleCopy(`${JAVA_IP}:${JAVA_PORT}`, 'java')}
+                  >
+                    {copiedMode === 'java' ? <MdCheckCircle /> : <MdContentCopy />}
+                    {copiedMode === 'java' ? 'Copied!' : 'Copy IP'}
+                  </Button>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="anarchy">
+                <div className="hero-ip-card">
+                  <div className="hero-ip-meta">
+                    <span className="hero-ip-label">In-Game Anarchy Switch Command</span>
+                    <div className="hero-ip-row">
+                      <code className="hero-ip-code smp-mono">{ANARCHY_CMD}</code>
+                      <span className="hero-port-chip smp-mono">{JAVA_IP}</span>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant={copiedMode === 'anarchy' ? 'secondary' : 'primary'}
+                    size="md"
+                    onClick={() => handleCopy(ANARCHY_CMD, 'anarchy')}
+                  >
+                    {copiedMode === 'anarchy' ? <MdCheckCircle /> : <MdContentCopy />}
+                    {copiedMode === 'anarchy' ? 'Copied!' : 'Copy Cmd'}
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
           </div>
 
-          {/* IP Copy Box */}
-          <div className="hero-ip-box">
-            <div className="ip-box-icon">
-              <MdTerminal />
-            </div>
-            <div className="ip-box-text">
-              {currentIP}
-              {currentPort && (
-                <span className="ip-box-port">
-                  <MdStorage style={{ fontSize: '11px', verticalAlign: 'middle', marginRight: '3px' }} />
-                  Port: {currentPort}
-                </span>
-              )}
-            </div>
-            <button
-              className={`ip-copy-btn ${copied ? 'copied' : ''}`}
-              onClick={handleCopy}
-            >
-              {copied ? <MdCheckCircle /> : <MdContentCopy />}
-              {copied ? 'Copied!' : 'Copy IP'}
-            </button>
-          </div>
-
-          {/* CTA Buttons */}
+          {/* Primary CTAs */}
           <div className="hero-actions">
-            <a href="#join" className="btn-hero-primary">
-              <MdPlayArrow />
-              How to Join
-            </a>
-            <Link to="/vote" className="btn-hero-vote">
-              <MdHowToVote />
-              Vote for Server
-            </Link>
-            <Link to="/leaderboard" className="btn-hero-secondary">
-              <MdLeaderboard />
-              Leaderboard
-            </Link>
+            <Button variant="primary" size="lg" asChild>
+              <a href="#join">
+                <MdPlayArrow /> How to Join
+              </a>
+            </Button>
+            <Button variant="gold" size="lg" asChild>
+              <Link to="/vote">
+                <MdHowToVote /> Vote for Keys
+              </Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link to="/leaderboard">
+                <MdLeaderboard /> Leaderboard
+              </Link>
+            </Button>
           </div>
-
         </div>
 
-        {/* ════ RIGHT — Live Stats Card ════ */}
-        <div className="hero-card">
-
-          <div className="hero-card-title">
-            Live Server Stats
-          </div>
-
-          {/* Online status — live from API, animated entrance */}
-          <div className="hero-stat-row stat-anim" style={{ animationDelay: '0.05s' }}>
-            <div className="stat-row-label">
-              <div className="stat-row-icon"><MdSatelliteAlt /></div>
-              Server Status
-            </div>
-            {statsLoading ? (
-              <span className="stat-row-value">...</span>
-            ) : (
-              <span className={`online-badge ${!serverOnline ? 'offline' : ''}`}>
-                <span className={`online-dot ${!serverOnline ? 'offline' : ''}`} />
-                {serverOnline ? 'Online' : 'Offline'}
-              </span>
-            )}
-          </div>
-
-          {/* Players online — live from API, animated */}
-          <div className="hero-stat-row stat-anim" style={{ animationDelay: '0.15s' }}>
-            <div className="stat-row-label">
-              <div className="stat-row-icon"><MdGroups /></div>
-              Players Online
-            </div>
-            <span className="stat-row-value green">
-              {statsLoading ? '...' : (
-                <>
-                  <CountUp value={onlineCount} format={false} /> / {MAX_PLAYERS}
-                </>
+        {/* ════ RIGHT COLUMN — Live Telemetry Card ════ */}
+        <Card className="hero-telemetry-card">
+          <CardHeader className="hero-telemetry-header">
+            <div className="hero-telemetry-top">
+              <CardTitle>Live Server Status</CardTitle>
+              {statsLoading ? (
+                <Badge variant="default">Checking...</Badge>
+              ) : (
+                <Badge variant={serverOnline ? 'live' : 'default'}>
+                  <span className={`hero-live-dot ${serverOnline ? '' : 'offline'}`} />
+                  {serverOnline ? 'Online' : 'Offline'}
+                </Badge>
               )}
-            </span>
-          </div>
-
-          {/* Total players — live from API, animated */}
-          <div className="hero-stat-row stat-anim" style={{ animationDelay: '0.25s' }}>
-            <div className="stat-row-label">
-              <div className="stat-row-icon"><MdPersonPin /></div>
-              Total Players
             </div>
-            <span className="stat-row-value blue">
-              {statsLoading ? '...' : (
-                <CountUp value={totalPlayers} suffix="+" />
-              )}
-            </span>
-          </div>
+          </CardHeader>
 
-          {/* Season */}
-          <div className="hero-stat-row stat-anim" style={{ animationDelay: '0.35s' }}>
-            <div className="stat-row-label">
-              <div className="stat-row-icon"><MdEmojiEvents /></div>
-              Current Season
+          <CardContent className="hero-telemetry-body">
+            <div className="hero-stat-list">
+              <div className="hero-stat-row">
+                <span className="hero-stat-label">
+                  <MdGroups /> Players Online
+                </span>
+                <span className="hero-stat-value live smp-mono">
+                  {statsLoading ? '...' : (
+                    <>
+                      <CountUp value={onlineCount} format={false} /> / {MAX_PLAYERS}
+                    </>
+                  )}
+                </span>
+              </div>
+
+              <div className="hero-stat-row">
+                <span className="hero-stat-label">
+                  <MdPersonPin /> Total Players
+                </span>
+                <span className="hero-stat-value accent smp-mono">
+                  {statsLoading ? '...' : <CountUp value={totalPlayers} suffix="+" />}
+                </span>
+              </div>
+
+              <div className="hero-stat-row">
+                <span className="hero-stat-label">
+                  <MdEmojiEvents /> Active Season
+                </span>
+                <span className="hero-stat-value">Season 5</span>
+              </div>
+
+              <div className="hero-stat-row">
+                <span className="hero-stat-label">
+                  <MdSatelliteAlt /> Network Node
+                </span>
+                <span className="hero-stat-value">Mumbai, India</span>
+              </div>
             </div>
-            <span className="stat-row-value">Season 5</span>
-          </div>
 
-          <div className="hero-card-divider" />
-
-          {/* Version tags */}
-          <div className="stat-anim" style={{ animationDelay: '0.45s' }}>
-            <div className="hero-card-title" style={{ paddingBottom: '12px', marginBottom: '12px' }}>
-              Supported Versions
+            <div className="hero-platform-badges">
+              <Badge variant="live">
+                <MdPhoneAndroid /> Bedrock {BEDROCK_PORT} (Main)
+              </Badge>
+              <Badge variant="outline">
+                <MdDesktopWindows /> Java {JAVA_PORT}
+              </Badge>
+              <Badge variant="blue">
+                <MdPublic /> 1.16 – 26.x
+              </Badge>
             </div>
-            <div className="hero-version-row">
-              <span className="version-tag">
-                <MdDesktopWindows /> Java 1.21+
-              </span>
-              <span className="version-tag bedrock">
-                <MdPhoneAndroid /> Bedrock
-              </span>
-              <span className="version-tag">
-                <MdPublic /> India Hosted
-              </span>
-            </div>
-          </div>
 
-          {/* Developer / Co-Owner Credit Badge */}
-          <div className="hero-dev-card stat-anim" style={{ animationDelay: '0.55s' }}>
-            <div className="dev-card-left">
-              <div className="dev-card-badge">DEV</div>
+            <div className="hero-dev-strip">
+              <span className="hero-dev-tag">DEV</span>
+              <div className="hero-dev-copy">
+                <strong>Website by Krunal Patel</strong>
+                <span>AlooSMP Co-Owner &amp; Dev • Discord: ITZ_KRUNAL</span>
+              </div>
             </div>
-            <div className="dev-card-info">
-              <div className="dev-card-by">Website Created by <span>Krunal Patel</span></div>
-              <div className="dev-card-role">AlooSMP Co-Owner & Dev</div>
-              <div className="dev-card-discord">Discord: <span>ITZ_KRUNAL</span></div>
-            </div>
-          </div>
-
-        </div>
-
+          </CardContent>
+        </Card>
       </div>
     </section>
   );

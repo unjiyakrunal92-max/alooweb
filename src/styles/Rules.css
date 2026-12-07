@@ -45,15 +45,6 @@
     linear-gradient(180deg, rgba(6, 10, 20, 0.62) 0%, rgba(8, 14, 28, 0.54) 50%, rgba(5, 9, 18, 0.78) 100%);
 }
 
-.rp-grid-pattern {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
 .rulespage-inner {
   max-width: 1040px;
   margin: 0 auto;

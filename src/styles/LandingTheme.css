@@ -1,0 +1,109 @@
+/* ============================================================
+   LandingTheme.css — MASTER.md Design System Tokens
+   Obsidian Command & Royal Cobalt (100% Pure CSS, Zero Tailwind)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+.landing-root {
+  --smp-bg-base: #0b0e14;
+  --smp-bg-elevated: #111622;
+  --smp-surface-card: #151b28;
+  --smp-surface-hover: #1b2334;
+  --smp-border-subtle: rgba(255, 255, 255, 0.08);
+  --smp-border-strong: rgba(255, 255, 255, 0.14);
+  --smp-border-accent: rgba(24, 115, 211, 0.45);
+
+  --smp-brand-primary: #1873d3;
+  --smp-brand-bright: #2589ff;
+  --smp-brand-sky: #38bdf8;
+  --smp-status-live: #22c55e;
+  --smp-accent-gold: #f59e0b;
+  --smp-accent-anarchy: #ff6b1a;
+
+  --smp-text-primary: #f8fafc;
+  --smp-text-secondary: #94a3b8;
+  --smp-text-muted: #64748b;
+
+  --smp-font-display: 'Space Grotesk', sans-serif;
+  --smp-font-body: 'Plus Jakarta Sans', sans-serif;
+  --smp-font-mono: 'JetBrains Mono', monospace;
+
+  --smp-radius-sm: 8px;
+  --smp-radius-md: 12px;
+  --smp-radius-lg: 16px;
+  --smp-radius-xl: 20px;
+
+  background-color: transparent;
+  color: var(--smp-text-primary);
+  font-family: var(--smp-font-body);
+  width: 100%;
+  overflow-x: clip;
+  position: relative;
+  z-index: 1;
+}
+
+.landing-root h1,
+.landing-root h2,
+.landing-root h3,
+.landing-root h4 {
+  font-family: var(--smp-font-display);
+  color: var(--smp-text-primary);
+  letter-spacing: -0.025em;
+}
+
+.landing-root p {
+  font-family: var(--smp-font-body);
+}
+
+.smp-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.smp-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+
+.smp-section-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--smp-text-primary);
+  margin: 0;
+}
+
+.smp-section-title span {
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.smp-section-subtitle {
+  max-width: 600px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--smp-text-secondary);
+  margin: 0;
+}
+
+.smp-mono {
+  font-family: var(--smp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .smp-container {
+    padding: 0 16px;
+  }
+  .smp-section-header {
+    margin-bottom: 32px;
+  }
+}

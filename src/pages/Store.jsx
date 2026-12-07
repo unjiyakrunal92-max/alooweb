@@ -1,15 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import '../styles/LandingTheme.css';
 import '../styles/Store.css';
-import bgImg from '../assets/bg.jpg';
 import Footer from '../components/Footer';
 import {
   MdStorefront,
   MdCheckCircle,
-  MdKey,
-  MdDiamond,
-  MdAutoAwesome,
-  MdWorkspacePremium,
-  MdFavorite,
   MdOpenInNew,
   MdBolt,
   MdLocalOffer,
@@ -28,182 +25,91 @@ import {
   MdWbSunny,
   MdStar,
   MdPublic,
+  MdAutoAwesome,
+  MdWorkspacePremium,
+  MdFavorite,
+  MdHelpOutline,
+  MdTableChart,
+  MdDiamond,
 } from 'react-icons/md';
-import {
-  GiBanana,
-  GiCrossedSwords,
-  GiCrown,
-  GiPotato,
-  GiKey,
-  GiLockedChest,
-  GiSparkles,
-  GiDiamondTrophy,
-  GiCoins,
-} from 'react-icons/gi';
 import { RiDiscordFill } from 'react-icons/ri';
+import {
+  DISCORD_INVITE,
+  RANKS,
+  CRATE_KEYS,
+  RANK_COMPARE_ROWS,
+  GLOBAL_BENEFITS,
+  STORE_FAQS,
+} from '../data/storeData';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from '../components/ui';
+import {
+  PixelBanana,
+  PixelSword,
+  PixelCrown,
+  PixelStarCrown,
+  PixelKey,
+  PixelGem,
+  PixelChest,
+  PixelSpark,
+  PixelCoin,
+} from '../components/ui/PixelIcons';
 
-const DISCORD_INVITE = 'https://discord.gg/Ecf6UJq8MR';
+gsap.registerPlugin(ScrollTrigger);
 
-const RANKS = [
-  {
-    id: 'banana',
-    icon: <GiBanana />,
-    name: 'Banana Rank',
-    price: 59,
-    tag: '🍌 Banana',
-    money: '$50,000',
-    shards: 'None',
-    accent: '#facc15',
-    featured: false,
-    perks: [
-      { text: '/nick', icon: <MdEdit />, inherited: false },
-      { text: '/feed', icon: <MdRestaurant />, inherited: false },
-      { text: '/disposal', icon: <MdDeleteOutline />, inherited: false },
-      { text: '3 Homes', icon: <MdHome />, inherited: false },
-      { text: 'Banana Rank Kit', icon: <MdCardGiftcard />, inherited: false },
-    ],
-  },
-  {
-    id: 'warrior',
-    icon: <GiCrossedSwords />,
-    name: 'Warrior Rank',
-    price: 149,
-    tag: '⚔️ Warrior',
-    money: '$500,000',
-    shards: '200',
-    accent: '#fb7185',
-    featured: false,
-    perks: [
-      { text: 'Includes all Banana Rank perks', icon: <MdCheckCircle />, inherited: true },
-      { text: '/heal', icon: <MdHealing />, inherited: false },
-      { text: '/craft', icon: <MdBuild />, inherited: false },
-      { text: '/fly (1h everyday)', icon: <MdFlightTakeoff />, inherited: false },
-      { text: '10 Homes', icon: <MdHome />, inherited: false },
-      { text: 'Warrior Rank Kit', icon: <MdCardGiftcard />, inherited: false },
-    ],
-  },
-  {
-    id: 'champion',
-    icon: <GiCrown />,
-    name: 'Champion Rank',
-    price: 199,
-    tag: '👑 Champion',
-    money: '$1,500,000',
-    shards: '500',
-    accent: '#38bdf8',
-    featured: false,
-    perks: [
-      { text: 'Includes all Warrior Rank perks', icon: <MdCheckCircle />, inherited: true },
-      { text: '/near', icon: <MdRadar />, inherited: false },
-      { text: '/enderchest', icon: <MdInventory2 />, inherited: false },
-      { text: '/ptime', icon: <MdWbSunny />, inherited: false },
-      { text: '/fly (3h everyday)', icon: <MdFlightTakeoff />, inherited: false },
-      { text: 'Champion Rank Kit', icon: <MdCardGiftcard />, inherited: false },
-    ],
-  },
-  {
-    id: 'aloo',
-    icon: <GiPotato />,
-    name: 'Aloo Rank',
-    price: 299,
-    tag: '🌟 Aloo',
-    money: '$3,000,000',
-    shards: '1,000',
-    accent: '#ffd700',
-    featured: true,
-    perks: [
-      { text: 'Includes all Champion Rank perks', icon: <MdCheckCircle />, inherited: true },
-      { text: '/fly (unlimited)', icon: <MdFlightTakeoff />, inherited: false },
-      { text: 'Access to All Rank Commands', icon: <MdAutoAwesome />, inherited: false },
-      { text: 'Unlimited Homes', icon: <MdHome />, inherited: false },
-      { text: 'Exclusive Server Benefits', icon: <MdStar />, inherited: false },
-      { text: 'Aloo Rank Kit', icon: <MdCardGiftcard />, inherited: false },
-    ],
-  },
-];
+const RANK_ICON_MAP = {
+  banana: <PixelBanana />,
+  sword: <PixelSword />,
+  crown: <PixelCrown />,
+  starcrown: <PixelStarCrown />,
+};
 
-const CRATE_KEYS = [
-  {
-    id: 'crate',
-    icon: <GiKey />,
-    name: 'Spawner Keys',
-    sub: 'Great starter crate rewards',
-    accent: '#4ade80',
-    bundles: [
-      { count: 2,  price: 55 },
-      { count: 4,  price: 100 },
-      { count: 8,  price: 190 },
-      { count: 12, price: 275 },
-      { count: 16, price: 360 },
-    ],
-  },
-  {
-    id: 'rare',
-    icon: <MdDiamond />,
-    name: 'Rare Keys',
-    sub: 'Upgraded gear & crate loot',
-    accent: '#38bdf8',
-    bundles: [
-      { count: 2,  price: 65 },
-      { count: 4,  price: 120 },
-      { count: 8,  price: 230 },
-      { count: 12, price: 335 },
-      { count: 16, price: 440 },
-    ],
-  },
-  {
-    id: 'ultimate',
-    icon: <GiLockedChest />,
-    name: 'Ultimate Keys',
-    sub: 'High-tier weapons & armor',
-    accent: '#fb7185',
-    bundles: [
-      { count: 2,  price: 80 },
-      { count: 4,  price: 150 },
-      { count: 8,  price: 290 },
-      { count: 12, price: 425 },
-      { count: 16, price: 560 },
-    ],
-  },
-  {
-    id: 'fortune',
-    icon: <GiSparkles />,
-    name: 'Fortune Keys',
-    sub: 'Best jackpots & vouchers',
-    accent: '#facc15',
-    bundles: [
-      { count: 2,  price: 85 },
-      { count: 4,  price: 160 },
-      { count: 8,  price: 310 },
-      { count: 12, price: 455 },
-      { count: 16, price: 600 },
-    ],
-  },
-];
+const KEY_ICON_MAP = {
+  key: <PixelKey />,
+  gem: <PixelGem />,
+  chest: <PixelChest />,
+  spark: <PixelSpark />,
+};
 
-const GLOBAL_BENEFITS = [
-  {
-    icon: <MdPublic />,
-    color: '#38bdf8',
-    title: 'Spawn Recognition',
-    desc: 'Your customized Ranked Player NPC will be showcased right at the spawn!',
-  },
-  {
-    icon: <RiDiscordFill />,
-    color: '#818cf8',
-    title: 'Discord Perks',
-    desc: 'Get the exclusive VIP Role automatically assigned in our Discord server.',
-  },
-  {
-    icon: <GiDiamondTrophy />,
-    color: '#ffd700',
-    title: 'Hall of Fame',
-    desc: 'Features your name on the Aloo SMP Official Website rank leaderboards.',
-  },
-];
+const PERK_ICON_MAP = {
+  check: <MdCheckCircle />,
+  edit: <MdEdit />,
+  feed: <MdRestaurant />,
+  disposal: <MdDeleteOutline />,
+  home: <MdHome />,
+  kit: <MdCardGiftcard />,
+  heal: <MdHealing />,
+  craft: <MdBuild />,
+  fly: <MdFlightTakeoff />,
+  near: <MdRadar />,
+  echest: <MdInventory2 />,
+  ptime: <MdWbSunny />,
+  auto: <MdAutoAwesome />,
+  star: <MdStar />,
+};
+
+const BENEFIT_ICON_MAP = {
+  spawn: <MdPublic />,
+  discord: <RiDiscordFill />,
+  hof: <PixelStarCrown />,
+};
 
 const Store = () => {
-  const [activeTab, setActiveTab] = useState('all'); // 'all' | 'ranks' | 'keys'
+  const [activeTab, setActiveTab] = useState('all');
   const [selectedBundles, setSelectedBundles] = useState({
     crate: 0,
     rare: 0,
@@ -212,284 +118,530 @@ const Store = () => {
   });
 
   const pageRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const keyCtaRefs = useRef({});
+  const isFirstTabSwitch = useRef(true);
 
-  // Curved left-to-right scroll reveal observer
   useEffect(() => {
-    const root = pageRef.current;
-    if (!root) return;
-    const elements = Array.from(root.querySelectorAll('.store-reveal-curve'));
-    if (elements.length === 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
+    const ctx = gsap.context(() => {
+      if (progressBarRef.current) {
+        gsap.to(progressBarRef.current, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pageRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+          },
+        });
+      }
+
+      const heroTl = gsap.timeline({
+        defaults: { ease: 'power3.out', force3D: true },
+      });
+
+      heroTl
+        .from('.store-hero-badges > *', {
+          y: 12,
+          opacity: 0,
+          duration: 0.36,
+          stagger: 0.05,
+          clearProps: 'transform,opacity',
+        })
+        .from(
+          ['.store-title', '.store-sub', '.store-pixel-showcase', '.store-tabs-wrap'],
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.44,
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.22',
+        );
+
+      gsap.to('.store-pixel-float', {
+        y: -5,
+        duration: 2.4,
+        stagger: { each: 0.22, from: 'center' },
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        force3D: true,
+      });
+
+      gsap.utils.toArray('.store-sec-header').forEach((header) => {
+        gsap.from(header, {
+          y: 18,
+          opacity: 0,
+          duration: 0.44,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      });
+
+      if (document.querySelector('.ranks-grid')) {
+        gsap.from('.rank-card', {
+          y: 24,
+          scale: 0.98,
+          opacity: 0.25,
+          duration: 0.48,
+          stagger: 0.06,
+          ease: 'power3.out',
+          force3D: true,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.ranks-grid',
+            start: 'top 96%',
+            once: true,
+          },
+        });
+      }
+
+      if (document.querySelector('.keys-grid')) {
+        gsap.from('.key-card', {
+          y: 24,
+          scale: 0.98,
+          opacity: 0.25,
+          duration: 0.46,
+          stagger: 0.06,
+          ease: 'power3.out',
+          force3D: true,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.keys-grid',
+            start: 'top 96%',
+            once: true,
+          },
+        });
+      }
+
+      gsap.utils
+        .toArray(['.store-compare-card', '.global-perks-card', '.store-faq-card'])
+        .forEach((block) => {
+          gsap.from(block, {
+            y: 20,
+            opacity: 0.25,
+            duration: 0.44,
+            ease: 'power2.out',
+            force3D: true,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: block,
+              start: 'top 97%',
+              once: true,
+            },
+          });
+        });
+
+      ScrollTrigger.refresh();
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (isFirstTabSwitch.current) {
+      isFirstTabSwitch.current = false;
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !pageRef.current) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
+    const targets = pageRef.current.querySelectorAll('.rank-card, .key-card');
+    if (!targets.length) return;
+
+    gsap.fromTo(
+      targets,
+      { y: 18, scale: 0.98, opacity: 0 },
+      {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.34,
+        stagger: 0.045,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity',
       },
-      { threshold: 0.05, rootMargin: '0px 0px -15px 0px' }
     );
-
-    elements.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
-        el.classList.add('is-visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
   }, [activeTab]);
 
+  const handleSelectBundle = (tierId, bIdx) => {
+    setSelectedBundles((prev) => ({ ...prev, [tierId]: bIdx }));
+    const btn = keyCtaRefs.current[tierId];
+    if (btn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(
+        btn,
+        { scale: 0.96 },
+        { scale: 1, duration: 0.3, ease: 'back.out(2)', force3D: true, clearProps: 'transform' },
+      );
+    }
+  };
+
   return (
-    <div className="store-page" ref={pageRef}>
-      {/* Background */}
-      <div className="store-bg-wrap">
-        <img src={bgImg} alt="AlooSMP Store Background" className="store-bg-img" />
-        <div className="store-bg-overlay" />
-        <div className="store-grid-pattern" />
+    <div className="landing-root store-page" ref={pageRef}>
+      {/* Smooth Scrubbed Top Scroll Progress Bar */}
+      <div className="store-scroll-track" aria-hidden="true">
+        <div className="store-scroll-bar" ref={progressBarRef} />
       </div>
 
+      <div className="store-ambient-bg" aria-hidden="true" />
+
       <div className="store-container">
-        {/* ════════ HEADER ════════ */}
-        <div className="store-header store-reveal-curve" style={{ '--reveal-delay': '0ms' }}>
-          <div className="store-tag">
-            <MdStorefront /> AlooSMP Official Store
+        {/* ════════ HERO HEADER ════════ */}
+        <header className="store-header">
+          <div className="store-hero-badges">
+            <Badge variant="gold">
+              <MdStorefront /> AlooSMP Official Store
+            </Badge>
+            <Badge variant="blue">
+              <RiDiscordFill /> Instant Discord Ticket Delivery
+            </Badge>
+            <Badge variant="live">
+              <PixelCoin /> Java 19140 · Bedrock 19132
+            </Badge>
           </div>
+
           <h1 className="store-title">
             Ranks &amp; <span>Crate Keys</span>
           </h1>
+
           <p className="store-sub">
-            Unlock powerful perks, starting cash, shards, and rare crate keys on <strong>AlooSMP</strong>. Clicking purchase takes you straight to our <strong>Discord</strong> to complete your order!
+            Unlock flight, extra homes, starting cash, shards, and crate keys on{' '}
+            <strong>AlooSMP</strong>. Clicking any purchase button opens our official{' '}
+            <strong>Discord</strong> to complete your order safely.
           </p>
 
-          <div className="store-tabs">
-            {[
-              { id: 'all',   label: 'All Items',   icon: <MdAutoAwesome /> },
-              { id: 'ranks', label: 'Ranks',       icon: <MdWorkspacePremium /> },
-              { id: 'keys',  label: 'Crate Keys',  icon: <MdKey /> },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={`store-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            ))}
+          {/* Pixel Icon Showcase Strip */}
+          <div className="store-pixel-showcase" aria-hidden="true">
+            <span className="sps-chip yellow store-pixel-float">
+              <PixelBanana /> Banana
+            </span>
+            <span className="sps-chip rose store-pixel-float">
+              <PixelSword /> Warrior
+            </span>
+            <span className="sps-chip sky store-pixel-float">
+              <PixelCrown /> Champion
+            </span>
+            <span className="sps-chip gold store-pixel-float">
+              <PixelStarCrown /> Aloo VIP
+            </span>
+            <span className="sps-chip emerald store-pixel-float">
+              <PixelKey /> Crates
+            </span>
           </div>
-        </div>
+
+          <div className="store-tabs-wrap">
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
+              <TabsList className="store-tabs-list">
+                <TabsTrigger value="all">
+                  <MdAutoAwesome /> All Items
+                </TabsTrigger>
+                <TabsTrigger value="ranks">
+                  <MdWorkspacePremium /> Server Ranks ({RANKS.length})
+                </TabsTrigger>
+                <TabsTrigger value="keys">
+                  <PixelKey /> Crate Keys ({CRATE_KEYS.length})
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
+        </header>
 
         {/* ════════ SERVER RANKS SECTION ════════ */}
         {(activeTab === 'all' || activeTab === 'ranks') && (
           <section className="store-section">
-            <div className="store-sec-header store-reveal-curve">
+            <div className="store-sec-header">
               <div>
-                <div className="store-sec-tag">
-                  <MdWorkspacePremium /> Monthly VIP Tiers
-                </div>
+                <Badge variant="gold" className="store-sec-badge">
+                  <PixelCrown /> Monthly VIP Tiers
+                </Badge>
                 <h2 className="store-sec-title">
                   Server <span>Ranks</span>
                 </h2>
               </div>
               <div className="store-sec-note">
-                <RiDiscordFill style={{ color: '#818cf8', fontSize: '18px' }} />
-                Instant ticket delivery on Discord
+                <RiDiscordFill className="note-discord-ico" />
+                <span>Fast manual &amp; ticket activation on Discord</span>
               </div>
             </div>
 
             <div className="ranks-grid">
-              {RANKS.map((rank, idx) => (
-                <div
+              {RANKS.map((rank) => (
+                <Card
                   key={rank.id}
-                  className={`rank-card ${rank.featured ? 'featured' : ''} store-reveal-curve`}
-                  style={{ '--rank-accent': rank.accent, '--reveal-delay': `${idx * 90}ms` }}
+                  interactive
+                  className={`rank-card ${rank.featured ? 'featured' : ''}`}
+                  style={{ '--rank-accent': rank.accent }}
                 >
-                  <div className="rank-card-glow" />
+                  <div className="rank-top-beam" aria-hidden="true" />
                   {rank.featured && (
-                    <span className="rank-popular-ribbon">
-                      <GiSparkles /> Top Rank
-                    </span>
+                    <Badge variant="gold" className="rank-popular-ribbon">
+                      <PixelSpark /> Best Value
+                    </Badge>
                   )}
 
-                  <div className="rank-header">
-                    <div className="rank-icon-badge">{rank.icon}</div>
-                    <h3 className="rank-name">{rank.name}</h3>
+                  <CardHeader className="rank-header">
+                    <div className="rank-icon-badge">{RANK_ICON_MAP[rank.iconKey]}</div>
+                    <CardTitle className="rank-name">{rank.name}</CardTitle>
                     <div className="rank-price-row">
-                      <span className="rank-price">₹{rank.price}</span>
+                      <span className="rank-price smp-mono">₹{rank.price}</span>
                       <span className="rank-period">/ month</span>
                     </div>
-                  </div>
+                  </CardHeader>
 
-                  <div className="rank-meta-box">
-                    <div className="rank-meta-row">
-                      <span className="rank-meta-lbl">
-                        <MdLocalOffer className="meta-ico tag" /> Chat Tag
-                      </span>
-                      <span className="rank-meta-val tag-pill">{rank.tag}</span>
+                  <CardContent className="rank-body">
+                    <div className="rank-meta-box">
+                      <div className="rank-meta-row">
+                        <span className="rank-meta-lbl">
+                          <MdLocalOffer className="meta-ico tag" /> Chat Tag
+                        </span>
+                        <span className="rank-meta-val tag-pill">{rank.tag}</span>
+                      </div>
+                      <div className="rank-meta-row">
+                        <span className="rank-meta-lbl">
+                          <MdAttachMoney className="meta-ico money" /> Starting Cash
+                        </span>
+                        <span className="rank-meta-val money smp-mono">{rank.money}</span>
+                      </div>
+                      <div className="rank-meta-row">
+                        <span className="rank-meta-lbl">
+                          <MdAcUnit className="meta-ico shards" /> Shards
+                        </span>
+                        <span className="rank-meta-val shards smp-mono">{rank.shards}</span>
+                      </div>
                     </div>
-                    <div className="rank-meta-row">
-                      <span className="rank-meta-lbl">
-                        <MdAttachMoney className="meta-ico money" /> Starting Money
-                      </span>
-                      <span className="rank-meta-val money">{rank.money}</span>
-                    </div>
-                    <div className="rank-meta-row">
-                      <span className="rank-meta-lbl">
-                        <MdAcUnit className="meta-ico shards" /> Shards
-                      </span>
-                      <span className="rank-meta-val shards">{rank.shards}</span>
-                    </div>
-                  </div>
 
-                  <div className="rank-perks-title">
-                    <GiSparkles /> Perks Included
-                  </div>
-                  <ul className="rank-perks-list">
-                    {rank.perks.map((perk, i) => (
-                      <li
-                        key={i}
-                        className={`rank-perk-item ${perk.inherited ? 'inherited' : ''}`}
-                      >
-                        <span className="rank-perk-icon">{perk.icon}</span>
-                        <span>{perk.text}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <div className="rank-perks-title">
+                      <PixelSpark /> Perks Included
+                    </div>
+                    <ul className="rank-perks-list">
+                      {rank.perks.map((perk) => (
+                        <li
+                          key={perk.text}
+                          className={`rank-perk-item ${perk.inherited ? 'inherited' : ''}`}
+                        >
+                          <span className="rank-perk-icon">{PERK_ICON_MAP[perk.iconKey]}</span>
+                          <span>{perk.text}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                  <a
-                    href={DISCORD_INVITE}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rank-buy-btn"
-                  >
-                    <RiDiscordFill style={{ fontSize: '18px' }} />
-                    Buy {rank.name} — ₹{rank.price}
-                    <MdOpenInNew />
-                  </a>
-                </div>
+                    <Button
+                      asChild
+                      variant={rank.featured ? 'gold' : 'primary'}
+                      className="rank-buy-btn"
+                    >
+                      <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
+                        <RiDiscordFill />
+                        Buy {rank.name} — ₹{rank.price}
+                        <MdOpenInNew />
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
               ))}
             </div>
 
-            {/* Extra Rank Benefits Banner */}
-            <div className="global-perks-card store-reveal-curve" style={{ '--reveal-delay': '80ms' }}>
-              <div className="global-perks-head">
-                <h3>
-                  <MdDiamond /> Extra Rank Benefits
-                </h3>
-                <span className="store-sec-note">
-                  <MdBolt style={{ color: '#ffd700' }} /> Included with ALL ranked players
-                </span>
-              </div>
-
-              <div className="global-perks-grid">
-                {GLOBAL_BENEFITS.map((b) => (
-                  <div
-                    className="global-perk-item"
-                    key={b.title}
-                    style={{ '--gp-color': b.color }}
-                  >
-                    <div className="gp-icon-box">{b.icon}</div>
-                    <div>
-                      <div className="gp-title">{b.title}</div>
-                      <p className="gp-desc">{b.desc}</p>
-                    </div>
+            {/* Side-by-Side Rank Comparison Matrix */}
+            <Card className="store-compare-card">
+              <CardHeader className="scc-header">
+                <div className="scc-title-row">
+                  <MdTableChart className="scc-icon" />
+                  <div>
+                    <CardTitle>Compare Rank Tiers Side-by-Side</CardTitle>
+                    <CardDescription>
+                      Every higher rank inherits all perks from the tiers below it.
+                    </CardDescription>
                   </div>
-                ))}
-              </div>
+                </div>
+              </CardHeader>
+              <CardContent className="scc-body">
+                <div className="scc-table-scroll">
+                  <table className="scc-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        {RANKS.map((r) => (
+                          <th key={r.id} style={{ color: r.accent }}>
+                            <span className="scc-th-inner">
+                              {RANK_ICON_MAP[r.iconKey]} {r.name.replace(' Rank', '')}
+                            </span>
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {RANK_COMPARE_ROWS.map((row) => (
+                        <tr key={row.label}>
+                          <td className="scc-row-label">{row.label}</td>
+                          {row.values.map((val, idx) => (
+                            <td key={RANKS[idx].id} className="smp-mono">
+                              {val}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
 
-              <div className="global-perks-footer">
-                <MdFavorite style={{ color: '#ff6b7d', fontSize: '18px', flexShrink: 0 }} />
-                <span>
-                  Every purchase directly helps us pay for hosting, maintain the server, and bring exciting new updates to <strong>AlooSMP</strong>. Thank you for supporting us!
-                </span>
-              </div>
-            </div>
+            {/* Global Benefits Card */}
+            <Card className="global-perks-card">
+              <CardHeader className="gpc-header">
+                <div className="gpc-title-wrap">
+                  <MdDiamond className="gpc-title-ico" />
+                  <div>
+                    <CardTitle>Included With Every Rank</CardTitle>
+                    <CardDescription>
+                      Recognition across Spawn, Discord, and the AlooSMP Website
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="gold">
+                  <MdBolt /> All Tiers
+                </Badge>
+              </CardHeader>
+              <CardContent className="gpc-body">
+                <div className="global-perks-grid">
+                  {GLOBAL_BENEFITS.map((b) => (
+                    <div
+                      className="global-perk-item"
+                      key={b.title}
+                      style={{ '--gp-color': b.color }}
+                    >
+                      <div className="gp-icon-box">{BENEFIT_ICON_MAP[b.iconKey]}</div>
+                      <div>
+                        <div className="gp-title">{b.title}</div>
+                        <p className="gp-desc">{b.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="global-perks-footer">
+                  <MdFavorite className="gpf-heart" />
+                  <span>
+                    Every purchase directly funds <strong>AlooSMP</strong> hosting, DDoS protection,
+                    and custom updates. Thank you for supporting the community!
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
           </section>
         )}
 
         {/* ════════ CRATE KEYS SECTION ════════ */}
         {(activeTab === 'all' || activeTab === 'keys') && (
           <section className="store-section">
-            <div className="store-sec-header store-reveal-curve">
+            <div className="store-sec-header">
               <div>
-                <div className="store-sec-tag">
-                  <GiCoins /> ExcellentCrates Bundles
-                </div>
+                <Badge variant="blue" className="store-sec-badge">
+                  <PixelKey /> ExcellentCrates Bundles
+                </Badge>
                 <h2 className="store-sec-title">
                   Crate <span>Keys</span>
                 </h2>
               </div>
               <div className="store-sec-note">
-                Select a bundle size &amp; purchase on Discord
+                <span>Pick a key bundle size &amp; purchase via Discord</span>
               </div>
             </div>
 
             <div className="keys-grid">
-              {CRATE_KEYS.map((keyTier, idx) => {
+              {CRATE_KEYS.map((keyTier) => {
                 const activeBundleIdx = selectedBundles[keyTier.id] || 0;
                 const activeBundle = keyTier.bundles[activeBundleIdx];
 
                 return (
-                  <div
+                  <Card
                     key={keyTier.id}
-                    className="key-card store-reveal-curve"
-                    style={{ '--key-accent': keyTier.accent, '--reveal-delay': `${idx * 90}ms` }}
+                    interactive
+                    className="key-card"
+                    style={{ '--key-accent': keyTier.accent }}
                   >
-                    <div className="key-card-glow" />
-                    <div className="key-header">
-                      <div className="key-icon-box">{keyTier.icon}</div>
+                    <div className="key-top-beam" aria-hidden="true" />
+                    <CardHeader className="key-header">
+                      <div className="key-icon-box">{KEY_ICON_MAP[keyTier.iconKey]}</div>
                       <div>
-                        <h3 className="key-title">{keyTier.name}</h3>
-                        <p className="key-sub">{keyTier.sub}</p>
+                        <CardTitle className="key-title">{keyTier.name}</CardTitle>
+                        <CardDescription className="key-sub">{keyTier.sub}</CardDescription>
                       </div>
-                    </div>
+                    </CardHeader>
 
-                    <div className="key-bundles-list">
-                      {keyTier.bundles.map((bundle, bIdx) => (
-                        <button
-                          key={bundle.count}
-                          type="button"
-                          className={`key-bundle-row ${activeBundleIdx === bIdx ? 'selected' : ''}`}
-                          onClick={() =>
-                            setSelectedBundles((prev) => ({ ...prev, [keyTier.id]: bIdx }))
-                          }
-                        >
-                          <span className="bundle-qty">
-                            <GiKey className="bundle-key-ico" /> {bundle.count} Keys
-                          </span>
-                          <span className="bundle-price">₹{bundle.price}</span>
-                        </button>
-                      ))}
-                    </div>
+                    <CardContent className="key-body">
+                      <div className="key-bundles-list">
+                        {keyTier.bundles.map((bundle, bIdx) => (
+                          <button
+                            key={bundle.count}
+                            type="button"
+                            className={`key-bundle-row ${activeBundleIdx === bIdx ? 'selected' : ''}`}
+                            onClick={() => handleSelectBundle(keyTier.id, bIdx)}
+                          >
+                            <span className="bundle-qty">
+                              <PixelKey className="bundle-key-ico" /> {bundle.count} Keys
+                            </span>
+                            <span className="bundle-price smp-mono">₹{bundle.price}</span>
+                          </button>
+                        ))}
+                      </div>
 
-                    <a
-                      href={DISCORD_INVITE}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="key-buy-btn"
-                    >
-                      <RiDiscordFill style={{ fontSize: '17px' }} />
-                      Buy {activeBundle.count} Keys — ₹{activeBundle.price}
-                      <MdOpenInNew />
-                    </a>
-                  </div>
+                      <div
+                        ref={(el) => {
+                          keyCtaRefs.current[keyTier.id] = el;
+                        }}
+                      >
+                        <Button asChild variant="primary" className="key-buy-btn">
+                          <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
+                            <RiDiscordFill />
+                            Buy {activeBundle.count} Keys — ₹{activeBundle.price}
+                            <MdOpenInNew />
+                          </a>
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
                 );
               })}
             </div>
           </section>
         )}
+
+        {/* ════════ STORE FAQ (Radix Accordion) ════════ */}
+        <Card className="store-faq-card">
+          <CardHeader className="sfc-header">
+            <div className="scc-title-row">
+              <MdHelpOutline className="scc-icon" />
+              <div>
+                <CardTitle>Store Questions &amp; Delivery Info</CardTitle>
+                <CardDescription>Everything you need to know before ordering</CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="sfc-body">
+            <Accordion type="single" collapsible defaultValue="delivery">
+              {STORE_FAQS.map((faq) => (
+                <AccordionItem key={faq.id} value={faq.id}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent>{faq.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </CardContent>
+        </Card>
       </div>
 
       <Footer />

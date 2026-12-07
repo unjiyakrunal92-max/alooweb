@@ -1,92 +1,152 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { MdClose, MdCardGiftcard, MdArrowForward } from 'react-icons/md';
+import { gsap } from 'gsap';
+import { MdClose, MdCardGiftcard, MdArrowForward, MdBolt } from 'react-icons/md';
 import { HOSTING_ASSETS, PRIMENODES_LINKS } from '../data/hostingData';
 import '../styles/HostingPopup.css';
 
-const AUTO_CLOSE_MS = 5000;
+const AUTO_CLOSE_SEC = 5;
 
 const HostingPopup = () => {
   const [visible, setVisible] = useState(false);
-  const [closing, setClosing] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(5);
+  const [secondsLeft, setSecondsLeft] = useState(AUTO_CLOSE_SEC);
 
   const navigate = useNavigate();
   const location = useLocation();
-  const closeTimerRef = useRef(null);
-  const tickIntervalRef = useRef(null);
-  const remainingRef = useRef(AUTO_CLOSE_MS);
-  const startedAtRef = useRef(null);
+  const wrapRef = useRef(null);
+  const cardRef = useRef(null);
+  const progressRef = useRef(null);
+  const countdownTweenRef = useRef(null);
+  const isClosingRef = useRef(false);
 
-  const clearTimers = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (tickIntervalRef.current) clearInterval(tickIntervalRef.current);
-  };
+  const closePopup = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
 
-  const closePopup = () => {
-    clearTimers();
-    setClosing(true);
-    setTimeout(() => {
+    if (countdownTweenRef.current) {
+      countdownTweenRef.current.kill();
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !wrapRef.current || !cardRef.current) {
       setVisible(false);
-    }, 280);
-  };
+      return;
+    }
 
-  const startCountdown = (ms) => {
-    clearTimers();
-    startedAtRef.current = Date.now();
-    closeTimerRef.current = setTimeout(() => {
-      closePopup();
-    }, ms);
+    const tl = gsap.timeline({
+      onComplete: () => setVisible(false),
+    });
 
-    tickIntervalRef.current = setInterval(() => {
-      const elapsed = Date.now() - (startedAtRef.current || Date.now());
-      const leftMs = Math.max(0, ms - elapsed);
-      setSecondsLeft(Math.max(1, Math.ceil(leftMs / 1000)));
-    }, 200);
-  };
+    tl.to(cardRef.current, {
+      y: 12,
+      scale: 0.95,
+      opacity: 0,
+      duration: 0.22,
+      ease: 'power2.in',
+      force3D: true,
+    }).to(
+      wrapRef.current,
+      {
+        opacity: 0,
+        duration: 0.18,
+        ease: 'power2.out',
+      },
+      '-=0.12',
+    );
+  }, []);
 
   useEffect(() => {
-    // Skip if website opened directly on /hosting
     if (window.location.pathname.startsWith('/hosting')) {
       return undefined;
     }
 
     const entranceTimer = setTimeout(() => {
-      remainingRef.current = AUTO_CLOSE_MS;
+      isClosingRef.current = false;
+      setSecondsLeft(AUTO_CLOSE_SEC);
       setVisible(true);
-      setSecondsLeft(5);
-      startCountdown(AUTO_CLOSE_MS);
-    }, 450);
+    }, 550);
 
-    return () => {
-      clearTimeout(entranceTimer);
-      clearTimers();
-    };
+    return () => clearTimeout(entranceTimer);
   }, []);
 
-  // Auto-hide if user navigates into /hosting while popup is open
+  useEffect(() => {
+    if (!visible) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ctx = gsap.context(() => {
+      if (!reduceMotion && wrapRef.current && cardRef.current) {
+        gsap.fromTo(
+          wrapRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.24, ease: 'power2.out' },
+        );
+        gsap.fromTo(
+          cardRef.current,
+          { y: 20, scale: 0.94, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.38,
+            ease: 'power3.out',
+            force3D: true,
+            clearProps: 'transform',
+          },
+        );
+      }
+
+      if (progressRef.current) {
+        countdownTweenRef.current = gsap.fromTo(
+          progressRef.current,
+          { scaleX: 1 },
+          {
+            scaleX: 0,
+            duration: AUTO_CLOSE_SEC,
+            ease: 'none',
+            force3D: true,
+            onUpdate: () => {
+              if (!countdownTweenRef.current) return;
+              const remaining = Math.max(
+                1,
+                Math.ceil(AUTO_CLOSE_SEC * (1 - countdownTweenRef.current.progress())),
+              );
+              setSecondsLeft(remaining);
+            },
+            onComplete: closePopup,
+          },
+        );
+      }
+    }, wrapRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, [visible, closePopup]);
+
   useEffect(() => {
     if (visible && location.pathname.startsWith('/hosting')) {
       closePopup();
     }
-  }, [location.pathname, visible]);
+  }, [location.pathname, visible, closePopup]);
 
   const handleMouseEnter = () => {
-    setIsPaused(true);
-    const elapsed = Date.now() - (startedAtRef.current || Date.now());
-    remainingRef.current = Math.max(800, remainingRef.current - elapsed);
-    clearTimers();
+    if (countdownTweenRef.current) {
+      countdownTweenRef.current.pause();
+    }
   };
 
   const handleMouseLeave = () => {
-    setIsPaused(false);
-    startCountdown(remainingRef.current);
+    if (countdownTweenRef.current) {
+      countdownTweenRef.current.play();
+    }
   };
 
   const handleCardClick = (e) => {
     e.stopPropagation();
-    clearTimers();
+    if (countdownTweenRef.current) {
+      countdownTweenRef.current.kill();
+    }
     setVisible(false);
     navigate('/hosting');
   };
@@ -100,11 +160,13 @@ const HostingPopup = () => {
 
   return (
     <aside
-      className={`ht-popup-wrap ${closing ? 'closing' : ''}`}
+      ref={wrapRef}
+      className="ht-popup-wrap"
       onClick={handleCloseClick}
       aria-label="PrimeNodes Hosting Reward Notification"
     >
       <div
+        ref={cardRef}
         className="ht-popup-card"
         role="button"
         tabIndex={0}
@@ -112,13 +174,14 @@ const HostingPopup = () => {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            handleCardClick();
+            handleCardClick(e);
           }
         }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Top Close Option */}
+        <div className="ht-popup-beam" aria-hidden="true" />
+
         <button
           type="button"
           className="ht-popup-close"
@@ -129,7 +192,6 @@ const HostingPopup = () => {
           <MdClose />
         </button>
 
-        {/* PrimeNodes Theme Header */}
         <div className="ht-popup-top">
           <div className="ht-popup-brand">
             <img src={HOSTING_ASSETS.logoSvg} alt="PrimeNodes" />
@@ -137,11 +199,13 @@ const HostingPopup = () => {
               Prime<strong>Nodes</strong>
             </span>
           </div>
+          <span className="ht-popup-partner-pill">
+            <MdBolt /> From ₹20/GB
+          </span>
           <span className="ht-popup-timer-tag">{secondsLeft}s</span>
         </div>
 
-        {/* Interactive Body */}
-        <h4 className="ht-popup-title">Join PrimeNode &amp; Claim Rewards</h4>
+        <h4 className="ht-popup-title">Join PrimeNode &amp; Claim Free Crate Keys</h4>
 
         <div className="ht-popup-reward">
           <MdCardGiftcard className="ht-popup-reward-ic" />
@@ -157,12 +221,8 @@ const HostingPopup = () => {
           </span>
         </div>
 
-        {/* 5-Second Auto-Close Progress Track */}
         <div className="ht-popup-progress-track">
-          <div
-            className="ht-popup-progress-fill"
-            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-          />
+          <div ref={progressRef} className="ht-popup-progress-fill" />
         </div>
       </div>
     </aside>

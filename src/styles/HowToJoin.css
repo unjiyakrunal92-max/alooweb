@@ -1,283 +1,134 @@
-/* =============================================
-   HowToJoin.css — Join Steps Section
-   AlooSMP — Blue Theme
-   ============================================= */
+/* ============================================================
+   HowToJoin.css — 4-Step Onboarding & IP Copy Banner (Pure CSS)
+   ============================================================ */
 
 .join-section {
-  width: 100%;
-  background: var(--theme-dark);
-  padding: 90px 24px;
-  position: relative;
-  overflow: hidden;
+  padding: 78px 0;
+  background: rgba(12, 17, 28, 0.52);
+  border-bottom: 1px solid var(--smp-border-subtle);
 }
 
-.join-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 80% 50%, rgba(26,111,255,0.07) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-.join-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-/* ── Header ── */
-.join-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.join-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(26,111,255,0.1);
-  border: 1px solid rgba(26,111,255,0.25);
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--theme-main);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 18px;
-}
-
-.join-tag svg { font-size: 14px; }
-
-.join-title {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 4vw, 42px);
-  font-weight: 900;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.join-title span { color: var(--theme-main); }
-
-.join-desc {
-  font-family: var(--font-body);
-  font-size: 16px;
-  color: #4a6fa0;
-  max-width: 480px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
-
-/* ── Steps Grid ── */
-.join-steps {
+.join-steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  position: relative;
-  margin-bottom: 52px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-/* connecting dashed line between steps */
-.join-steps::before {
-  content: '';
-  position: absolute;
-  top: 36px;
-  left: calc(12.5% + 8px);
-  right: calc(12.5% + 8px);
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(26,111,255,0.3) 0px,
-    rgba(26,111,255,0.3) 8px,
-    transparent 8px,
-    transparent 16px
-  );
-  z-index: 0;
-}
-
-/* ── Single Step ── */
-.join-step {
+.join-step-inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0 16px;
-  position: relative;
-  z-index: 1;
+  gap: 12px;
+  padding: 22px;
 }
 
-/* ── Step Number Circle ── */
-.step-circle {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #0d1a2e;
-  border: 3px solid rgba(26,111,255,0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  position: relative;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.join-step:hover .step-circle {
-  border-color: var(--theme-main);
-  background: rgba(26,111,255,0.12);
-}
-
-.step-circle-icon {
-  font-size: 28px;
-  color: var(--theme-main);
-  transition: transform 0.25s ease;
-}
-
-.join-step:hover .step-circle-icon {
-  transform: scale(1.15);
-}
-
-.step-num-badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--theme-main);
-  border: 2px solid var(--theme-dark);
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 900;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.step-title {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 900;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 10px;
-}
-
-.step-desc {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: #4a6fa0;
-  line-height: 1.65;
-}
-
-.step-desc strong {
-  color: var(--theme-main);
-  font-weight: 700;
-}
-
-/* ── Join CTA Box ── */
-.join-cta-box {
-  background: #0d1a2e;
-  border: 2px solid rgba(26,111,255,0.15);
-  border-radius: 20px;
-  padding: 36px 40px;
+.join-step-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 10px;
+}
+
+.join-step-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(24, 115, 211, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.join-step-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #60a5fa;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 115, 211, 0.12);
+}
+
+.join-step-title {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.join-step-desc {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--smp-text-secondary);
+}
+
+.join-step-desc strong {
+  color: #f8fafc;
+}
+
+/* CTA Banner */
+.join-cta-box {
+  margin-top: 24px;
+  background: linear-gradient(135deg, rgba(24, 115, 211, 0.14) 0%, #131926 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.join-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
   flex-wrap: wrap;
 }
-  
-.join-cta-label {
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 800;
-  color: #4a6fa0;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 8px;
-}
 
-.join-cta-ip {
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.5vw, 26px);
-  font-weight: 900;
-  color: #ffffff;
-}
-
-.join-cta-ip span { color: var(--theme-main); }
-
-.join-cta-right {
+.join-cta-left {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.join-cta-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--smp-text-secondary);
+}
+
+.join-cta-ip-row {
+  display: flex;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.btn-join-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background: var(--theme-main);
+.join-cta-ip {
+  font-size: 22px;
+  font-weight: 700;
   color: #ffffff;
-  border: 3px solid #000;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 4px 4px 0 #000;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.btn-join-primary:hover {
-  transform: translate(-2px,-2px);
-  box-shadow: 6px 6px 0 #000;
-}
-
-.btn-join-secondary {
-  display: inline-flex;
+.join-cta-actions {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid rgba(255,255,255,0.15);
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.btn-join-secondary:hover {
-  border-color: var(--theme-main);
-  color: var(--theme-main);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 860px) {
-  .join-steps {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+@media (max-width: 1024px) {
+  .join-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .join-steps::before { display: none; }
 }
 
-@media (max-width: 560px) {
-  .join-section { padding: 60px 16px; }
-  .join-steps   { grid-template-columns: 1fr; gap: 28px; }
-  .join-cta-box { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+@media (max-width: 640px) {
+  .join-section {
+    padding: 56px 0;
+  }
+  .join-steps-grid {
+    grid-template-columns: 1fr;
+  }
 }
-

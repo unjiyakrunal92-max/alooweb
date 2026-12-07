@@ -63,7 +63,6 @@ const TwoBTwoT = () => {
   return (
     <div className="tb-page">
       <div className="tb-bg-ambient" />
-      <div className="tb-grid-overlay" />
 
       {/* Subtle Floating Embers */}
       <div className="tb-embers" aria-hidden="true">

@@ -1,20 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import '../styles/ServerStats.css';
-import {
-  MdPeople,
-  MdPublic,
-  MdEmojiEvents,
-  MdBolt,
-} from 'react-icons/md';
+import { MdPeople, MdPublic, MdEmojiEvents, MdBolt } from 'react-icons/md';
 import { fetchPlayers } from '../utils/api';
+import { Card } from './ui';
 
 const ServerStats = () => {
   const [onlineCount, setOnlineCount] = useState(38);
 
   useEffect(() => {
     fetchPlayers(200)
-      .then(players => {
-        const count = players.filter(p => p.is_online).length;
+      .then((players) => {
+        const count = players.filter((p) => p.is_online).length;
         if (count > 0) setOnlineCount(count);
       })
       .catch(() => {});
@@ -27,15 +23,15 @@ const ServerStats = () => {
       number: onlineCount.toString(),
       suffix: '/ 100',
       label: 'Players Online',
-      color: 'green',
+      tone: 'live',
     },
     {
       id: 'total',
       icon: <MdPublic />,
       number: '1,240',
       suffix: '+',
-      label: 'Total Players',
-      color: 'blue',
+      label: 'Registered Players',
+      tone: 'blue',
     },
     {
       id: 'season',
@@ -43,34 +39,32 @@ const ServerStats = () => {
       number: 'S5',
       suffix: '',
       label: 'Current Season',
-      color: 'white',
+      tone: 'gold',
     },
     {
       id: 'uptime',
       icon: <MdBolt />,
       number: '99.9',
       suffix: '%',
-      label: 'Uptime',
-      color: 'blue',
+      label: 'Network Uptime',
+      tone: 'blue',
     },
   ];
 
   return (
-    <section className="stats-section">
-      <div className="stats-inner">
-        {STATS.map(({ id, icon, number, suffix, label, color }) => (
-          <div className="stat-card" key={id}>
-            <div className="stat-icon">{icon}</div>
-            <div className={`stat-number ${color}`}>
-              {number}
-              {suffix && (
-                <span style={{ fontSize: '0.55em', opacity: 0.7, marginLeft: '2px' }}>
-                  {suffix}
-                </span>
-              )}
+    <section className="stats-section" aria-label="Server Telemetry Metrics">
+      <div className="smp-container stats-grid">
+        {STATS.map(({ id, icon, number, suffix, label, tone }) => (
+          <Card interactive className={`stat-card tone-${tone}`} key={id}>
+            <div className="stat-icon-box">{icon}</div>
+            <div className="stat-meta">
+              <div className={`stat-number tone-${tone} smp-mono`}>
+                {number}
+                {suffix && <span className="stat-suffix">{suffix}</span>}
+              </div>
+              <div className="stat-label">{label}</div>
             </div>
-            <div className="stat-label">{label}</div>
-          </div>
+          </Card>
         ))}
       </div>
     </section>

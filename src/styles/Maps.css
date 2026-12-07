@@ -277,16 +277,6 @@
   position: relative;
 }
 
-.maps-placeholder::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(26,111,255,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26,111,255,0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
 .maps-placeholder-icon {
   width: 72px;
   height: 72px;

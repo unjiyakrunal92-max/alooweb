@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import '../styles/HowToJoin.css'
+import { useState } from 'react';
+import '../styles/HowToJoin.css';
 import {
   MdDownload,
   MdDns,
@@ -7,110 +7,126 @@ import {
   MdEmojiEvents,
   MdRocketLaunch,
   MdPlayArrow,
-  MdHelpOutline,
-  MdExpandMore,
-  MdDesktopWindows,
-  MdPhoneAndroid,
-  MdSecurity,
-  MdPeople,
-
-  MdPayment,
-  MdBugReport,
+  MdContentCopy,
+  MdCheckCircle,
 } from 'react-icons/md';
 import { RiDiscordFill } from 'react-icons/ri';
+import { Card, CardContent, Badge, Button } from './ui';
 
-// ── Steps ──
 const STEPS = [
   {
     id: 1,
     icon: <MdDownload />,
-    title: 'Get Minecraft',
-    desc: 'Purchase and install Minecraft Java or Bedrock Edition. Java requires version 1.21+.',
+    title: 'Launch Minecraft',
+    desc: 'Open Minecraft Java Edition (1.16 – 26.x), Bedrock Edition, MCPE, or PojavLauncher.',
   },
   {
     id: 2,
     icon: <MdDns />,
-    title: 'Add Server',
-    desc: (<>Go to Multiplayer → Add Server. Enter IP: <strong>play.aloosmp.fun</strong> Bedrock port: <strong>19132</strong></>),
+    title: 'Enter Server IP',
+    desc: (
+      <>
+        Add server <strong className="smp-mono">play.aloosmp.fun</strong> — Bedrock Port{' '}
+        <strong className="smp-mono">19132</strong> (Main) · Java Port{' '}
+        <strong className="smp-mono">19140</strong>.
+      </>
+    ),
   },
   {
     id: 3,
     icon: <MdMenuBook />,
-    title: 'Read The Rules',
-    desc: 'Join our Discord and read the server rules carefully. Violations result in permanent bans.',
+    title: 'Follow Server Code',
+    desc: 'Read our fair-play guidelines on Survival, or switch to zero-rules anarchy with /server 2b2t.',
   },
   {
     id: 4,
     icon: <MdEmojiEvents />,
-    title: 'Survive & Thrive',
-    desc: 'Connect and begin your journey. Build, trade, fight and become a legend on AlooSMP.',
+    title: 'Build & Conquer',
+    desc: 'Claim land, trade on the Auction House, vote for free keys, and climb live leaderboards.',
   },
 ];
 
-// ── FAQ Data ──
+export const HowToJoin = () => {
+  const [copied, setCopied] = useState(false);
 
+  const handleCopy = () => {
+    navigator.clipboard.writeText('play.aloosmp.fun');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
-// ══════════════════════════════════════════
-//   HOW TO JOIN
-// ══════════════════════════════════════════
-export const HowToJoin = () => (
-  <section className="join-section" id="join">
-    <div className="join-inner">
-
-      <div className="join-header">
-        <div className="join-tag">
-          <MdRocketLaunch />
-          Getting Started
-        </div>
-        <h2 className="join-title">
-          How to <span>Join</span>
-        </h2>
-        <p className="join-desc">
-          Four simple steps to start your AlooSMP adventure.
-          Java and Bedrock both welcome.
-        </p>
-      </div>
-
-      <div className="join-steps">
-        {STEPS.map(({ id, icon, title, desc }) => (
-          <div className="join-step" key={id}>
-            <div className="step-circle">
-              <div className="step-circle-icon">{icon}</div>
-              <span className="step-num-badge">{id}</span>
-            </div>
-            <h3 className="step-title">{title}</h3>
-            <p className="step-desc">{desc}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* CTA Box */}
-      <div className="join-cta-box">
-        <div className="join-cta-left">
-          <p className="join-cta-label">Server IP (Java &amp; Bedrock)</p>
-          <p className="join-cta-ip">
-            <span>play</span>.aloosmp.fun
+  return (
+    <section className="join-section" id="join">
+      <div className="smp-container">
+        <div className="smp-section-header">
+          <Badge variant="blue">
+            <MdRocketLaunch /> Getting Started
+          </Badge>
+          <h2 className="smp-section-title">
+            How to <span>Join</span> AlooSMP
+          </h2>
+          <p className="smp-section-subtitle">
+            Four quick steps to start playing. Both Java and Bedrock players connect to the same
+            world seamlessly.
           </p>
         </div>
-        <div className="join-cta-right">
-          <a href="#about-server" className="btn-join-primary">
-            <MdPlayArrow />
-            View Server Specs
-          </a>
-          <a
-            href="https://discord.gg/Ecf6UJq8MR"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-join-secondary"
-          >
-            <RiDiscordFill />
-            Join Discord
-          </a>
-        </div>
-      </div>
 
-    </div>
-  </section>
-);
+        <div className="join-steps-grid">
+          {STEPS.map(({ id, icon, title, desc }) => (
+            <Card interactive className="join-step-card" key={id}>
+              <CardContent className="join-step-inner">
+                <div className="join-step-top">
+                  <div className="join-step-icon">{icon}</div>
+                  <span className="join-step-num smp-mono">0{id}</span>
+                </div>
+                <h3 className="join-step-title">{title}</h3>
+                <p className="join-step-desc">{desc}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <Card className="join-cta-box">
+          <CardContent className="join-cta-inner">
+            <div className="join-cta-left">
+              <span className="join-cta-label">
+                Server IP (Bedrock Port 19132 Main • Java Port 19140)
+              </span>
+              <div className="join-cta-ip-row">
+                <code className="join-cta-ip smp-mono">play.aloosmp.fun</code>
+                <Button
+                  type="button"
+                  variant={copied ? 'secondary' : 'outline'}
+                  size="sm"
+                  onClick={handleCopy}
+                >
+                  {copied ? <MdCheckCircle /> : <MdContentCopy />}
+                  {copied ? 'Copied!' : 'Copy IP'}
+                </Button>
+              </div>
+            </div>
+
+            <div className="join-cta-actions">
+              <Button variant="primary" size="md" asChild>
+                <a href="#about-server">
+                  <MdPlayArrow /> View Server Specs
+                </a>
+              </Button>
+              <Button variant="discord" size="md" asChild>
+                <a
+                  href="https://discord.gg/Ecf6UJq8MR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <RiDiscordFill /> Join Discord
+                </a>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+};
 
 export default HowToJoin;

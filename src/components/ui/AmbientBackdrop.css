@@ -1,0 +1,135 @@
+/* ============================================================
+   AmbientBackdrop.css — Seamless Changing GSAP Mesh Gradient
+   Zero hard edges, zero grid lines, 60fps GPU-composited
+   ============================================================ */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse 100% 80% at 50% 0%, #0d1629 0%, #060911 65%, #04060c 100%);
+}
+
+.ab-mesh {
+  position: absolute;
+  width: 68vmax;
+  height: 68vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ab-mesh-1 {
+  top: -22vmax;
+  left: -14vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(37, 137, 255, 0.28) 0%,
+    rgba(24, 115, 211, 0.12) 45%,
+    transparent 100%
+  );
+}
+
+.ab-mesh-2 {
+  top: -8vmax;
+  right: -18vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(99, 102, 241, 0.1) 48%,
+    transparent 100%
+  );
+}
+
+.ab-mesh-3 {
+  bottom: -24vmax;
+  left: 16vw;
+  background: radial-gradient(
+    closest-side,
+    rgba(99, 102, 241, 0.22) 0%,
+    rgba(24, 115, 211, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+.ab-mesh-4 {
+  bottom: -16vmax;
+  right: 8vw;
+  width: 54vmax;
+  height: 54vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(16, 185, 129, 0.12) 0%,
+    rgba(56, 189, 248, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+/* VIP Accent (Vote, Store/Ranks, Donators) */
+.ambient-vip .ab-mesh-1 {
+  background: radial-gradient(
+    closest-side,
+    rgba(251, 191, 36, 0.24) 0%,
+    rgba(245, 158, 11, 0.09) 46%,
+    transparent 100%
+  );
+}
+
+.ambient-vip .ab-mesh-2 {
+  background: radial-gradient(
+    closest-side,
+    rgba(37, 137, 255, 0.24) 0%,
+    rgba(56, 189, 248, 0.09) 48%,
+    transparent 100%
+  );
+}
+
+.ambient-vip .ab-mesh-3 {
+  background: radial-gradient(
+    closest-side,
+    rgba(129, 140, 248, 0.22) 0%,
+    rgba(251, 191, 36, 0.06) 50%,
+    transparent 100%
+  );
+}
+
+/* Anarchy Accent (2b2t India) */
+.ambient-anarchy .ab-mesh-1 {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 107, 26, 0.26) 0%,
+    rgba(255, 59, 48, 0.1) 48%,
+    transparent 100%
+  );
+}
+
+.ambient-anarchy .ab-mesh-2 {
+  background: radial-gradient(
+    closest-side,
+    rgba(168, 85, 247, 0.2) 0%,
+    rgba(255, 107, 26, 0.07) 50%,
+    transparent 100%
+  );
+}
+
+.ambient-anarchy .ab-mesh-3 {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 59, 48, 0.18) 0%,
+    transparent 100%
+  );
+}
+
+.ab-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ab-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 90% at 50% 45%, transparent 45%, rgba(4, 6, 12, 0.58) 100%);
+}

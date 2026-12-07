@@ -1,4 +1,3 @@
-import React from 'react';
 import '../styles/Features.css';
 import {
   MdStar,
@@ -9,93 +8,90 @@ import {
   MdMap,
   MdBolt,
 } from 'react-icons/md';
+import { Card, CardContent, Badge } from './ui';
 
-// ── Features Data ──
 const FEATURES = [
   {
-    id: 'hardcore',
+    id: 'survival-anarchy',
     icon: <MdShield />,
-    iconColor: 'red',
-    tag: 'Core Gameplay',
-    title: 'Hardcore Survival',
-    desc: 'One life. No respawns. Every decision matters — die once and your journey on AlooSMP ends permanently.',
+    badgeVariant: 'anarchy',
+    tag: 'Dual Realms',
+    title: 'Survival SMP & 2b2t India',
+    desc: 'Play protected Survival with friends or jump into raw zero-rules 2b2t India anarchy anytime via /server 2b2t.',
   },
   {
     id: 'economy',
     icon: <MdStorefront />,
-    iconColor: 'green',
+    badgeVariant: 'live',
     tag: 'Economy',
-    title: 'Custom Economy',
-    desc: 'A fully player-driven marketplace. Buy, sell, and trade resources. Open your own shop and dominate the market.',
+    title: 'Player Economy & AH',
+    desc: 'A fully player-driven marketplace with AxAuctions, chest shops, trading, and balanced server GUI shops.',
   },
   {
     id: 'clans',
     icon: <MdGroups />,
-    iconColor: '',
+    badgeVariant: 'blue',
     tag: 'Social',
-    title: 'Clan Wars',
-    desc: 'Form powerful clans, claim territory, and launch seasonal wars against rival factions across the map.',
+    title: 'Clan Wars & Claims',
+    desc: 'Protect builds with GriefPrevention claims, form rival factions, and battle across seasonal events.',
   },
   {
     id: 'leaderboard',
     icon: <MdTrendingUp />,
-    iconColor: 'green',
+    badgeVariant: 'live',
     tag: 'Competitive',
-    title: 'Live Leaderboards',
-    desc: 'Real-time kill counts, wealth rankings, and survival streaks. Climb the charts and earn your legend.',
+    title: 'Live Web Leaderboards',
+    desc: 'Real-time kill counts, wealth rankings, and playtime synced directly to your online AlooSMP player profile.',
   },
   {
     id: 'events',
     icon: <MdStar />,
-    iconColor: '',
+    badgeVariant: 'gold',
     tag: 'Events',
-    title: 'Season Events',
-    desc: 'Exclusive seasonal events, limited-time challenges and special rewards only available during each season.',
+    title: 'Crates & Season Drops',
+    desc: 'Claim daily vote keys, rare crate vouchers, ChatGames prizes, and limited-time seasonal challenges.',
   },
   {
     id: 'performance',
     icon: <MdBolt />,
-    iconColor: '',
+    badgeVariant: 'blue',
     tag: 'Performance',
-    title: 'India Hosted',
-    desc: 'Mumbai-based servers with ultra-low ping across India. Smooth, lag-free gameplay every single session.',
+    title: 'Low-Ping India Host',
+    desc: 'Mumbai-hosted high-clock servers engineered for smooth cross-play TPS on Java, Bedrock, and PojavLauncher.',
   },
 ];
 
 const Features = () => {
   return (
     <section className="features-section" id="features">
-      <div className="features-inner">
-
-        {/* ── Header ── */}
-        <div className="features-header">
-          <div className="features-tag">
-            <MdMap />
-            What We Offer
-          </div>
-          <h2 className="features-title">
-            Built for <span>Warriors</span>
+      <div className="smp-container">
+        <div className="smp-section-header">
+          <Badge variant="blue">
+            <MdMap /> What We Offer
+          </Badge>
+          <h2 className="smp-section-title">
+            Built for <span>Survivors</span> &amp; Raiders
           </h2>
-          <p className="features-subtitle">
-            Everything you need for the ultimate survival experience.
-            Custom-built from the ground up for AlooSMP.
+          <p className="smp-section-subtitle">
+            Everything you need for an unforgettable multiplayer adventure — custom-crafted for the
+            AlooSMP community.
           </p>
         </div>
 
-        {/* ── Grid ── */}
         <div className="features-grid">
-          {FEATURES.map(({ id, icon, iconColor, tag, title, desc }) => (
-            <div className="feature-card" key={id}>
-              <div className={`feature-icon-wrap ${iconColor}`}>
-                {icon}
-              </div>
-              <span className="feature-card-tag">{tag}</span>
-              <h3 className="feature-card-title">{title}</h3>
-              <p className="feature-card-desc">{desc}</p>
-            </div>
+          {FEATURES.map(({ id, icon, badgeVariant, tag, title, desc }) => (
+            <Card interactive className="feature-card" key={id}>
+              <CardContent className="feature-card-inner">
+                <div className="feature-card-top">
+                  <div className={`feature-icon-wrap tone-${badgeVariant}`}>{icon}</div>
+                  <Badge variant={badgeVariant}>{tag}</Badge>
+                </div>
+                <h3 className="feature-card-title">{title}</h3>
+                <p className="feature-card-desc">{desc}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
-
       </div>
     </section>
   );

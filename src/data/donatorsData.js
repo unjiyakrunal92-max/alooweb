@@ -1,0 +1,129 @@
+export const DONATION_GOAL = 5000;
+
+export const DONATORS = [
+  {
+    id: 'donator-thunderplayz',
+    username: 'ThunderPlayz_',
+    purchases: [
+      { item: 'Banana Rank', amount: 59, date: '2026-12-01' },
+      { item: 'Warrior Rank', amount: 149, date: '2026-12-01' },
+      { item: 'Banana Rank', amount: 59, date: '2026-12-05' },
+    ],
+    tier: 'Supporter',
+    badge: '⚔️ Warrior Supporter',
+    badgeClass: 'badge-silver',
+  },
+  {
+    id: 'donator-rishipvt2784',
+    username: '.rishipvt2784',
+    purchases: [
+      { item: 'Crate Keys', amount: 250, date: '2026-12-01' },
+      { item: 'Crate Keys', amount: 150, date: '2026-12-01' },
+      { item: 'Crate Keys', amount: 450, date: '2026-12-04' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Key Supporter',
+    badgeClass: 'badge-diamond',
+  },
+  {
+    id: 'donator-suuvo5750',
+    username: '.Suuvo5750',
+    purchases: [
+      { item: 'Aloo Rank', amount: 299, date: '2026-11-24' },
+      { item: 'Crate Keys (16x)', amount: 360, date: '2026-11-28' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '👑 Aloo Rank',
+    badgeClass: 'badge-gold',
+  },
+  {
+    id: 'donator-musfikar07',
+    username: 'musfikar07',
+    purchases: [
+      { item: 'Ultimate Crate Keys (8x)', amount: 290, date: '2026-11-28' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Ultimate Keys',
+    badgeClass: 'badge-diamond',
+  },
+  {
+    id: 'donator-ajstars',
+    username: 'AJStars',
+    purchases: [
+      { item: 'Aloo Rank', amount: 299, date: '2026-10-30' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '👑 Aloo Rank',
+    badgeClass: 'badge-gold',
+  },
+  {
+    id: 'donator-not-dip-patel',
+    username: 'NOT_DIP_PATEL',
+    purchases: [
+      { item: 'Aloo Rank', amount: 299, date: '2026-10-30' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '👑 Aloo Rank',
+    badgeClass: 'badge-gold',
+  },
+  {
+    id: 'donator-2',
+    username: 'Mr_ANKIT_322',
+    purchases: [
+      { item: 'Aloo Rank', amount: 300, date: '2026-08-19' },
+      { item: 'Banana Rank', amount: 59, date: '2026-08-12' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '🥈 Top Donator',
+    badgeClass: 'badge-gold',
+  },
+  {
+    id: 'donator-1',
+    username: 'rayyan',
+    purchases: [
+      { item: 'Spawner Key', amount: 520, date: '2026-08-27' },
+      { item: 'Ultimate Key', amount: 160, date: '2026-09-21' },
+    ],
+    tier: 'Supporter',
+    badge: '🥇 Supporter',
+    badgeClass: 'badge-diamond',
+  },
+  {
+    id: 'donator-3',
+    username: 'Shorekeeper12',
+    purchases: [
+      { item: 'Spawner Key', amount: 180, date: '2026-08-01' },
+    ],
+    tier: 'Supporter',
+    badge: 'Supporter',
+    badgeClass: 'badge-silver',
+  },
+  {
+    id: 'donator-4',
+    username: '.Devendra_422',
+    purchases: [
+      { item: 'Banana Rank', amount: 59, date: '2026-08-01' },
+      { item: 'Warrior Rank', amount: 149, date: '2026-09-19' },
+    ],
+    tier: 'Supporter',
+    badge: 'Supporter',
+    badgeClass: 'badge-silver',
+  },
+  {
+    id: 'donator-5',
+    username: '.GamesBond5411',
+    purchases: [
+      { item: 'Warrior Rank', amount: 149, date: '2026-09-20' },
+    ],
+    tier: 'Supporter',
+    badge: 'Supporter',
+    badgeClass: 'badge-silver',
+  },
+];
+
+export const GOAL_MILESTONES = [
+  { pct: 25, iconKey: 'dns', title: 'Host Active', desc: 'Core 24/7 low-ping upkeep' },
+  { pct: 50, iconKey: 'bolt', title: 'Plugin Upgrades', desc: 'New custom crates & features' },
+  { pct: 75, iconKey: 'party', title: 'Drop Party Event', desc: 'Server-wide key giveaways' },
+  { pct: 100, iconKey: 'rocket', title: 'Mega Boost', desc: 'Next-tier CPU & RAM upgrade' },
+];
