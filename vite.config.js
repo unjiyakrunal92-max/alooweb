@@ -7,7 +7,7 @@ export default defineConfig({
     proxy: {
       // 1. Leaderboard / Players / Server API Proxy
       '/api/proxy': {
-        target: 'http://in2.primenodes.in:19145',
+        target: 'http://slu1.mxcraft.fun:19145',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/proxy/, '/api'),
         configure: (proxy, options) => {
