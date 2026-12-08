@@ -2,6 +2,17 @@ export const DONATION_GOAL = 5000;
 
 export const DONATORS = [
   {
+    id: 'donator-p-e-r-i-n',
+    username: 'P_E_R_I_N',
+    purchases: [
+      { item: 'Spawner Keys (4x)', amount: 100, date: '2026-12-08' },
+      { item: 'Banana Rank', amount: 59, date: '2026-12-08' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Key Supporter',
+    badgeClass: 'badge-diamond',
+  },
+  {
     id: 'donator-itz-vikash',
     username: 'Itz_Vikash',
     purchases: [
