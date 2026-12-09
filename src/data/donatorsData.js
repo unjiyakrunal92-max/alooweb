@@ -2,6 +2,16 @@ export const DONATION_GOAL = 5000;
 
 export const DONATORS = [
   {
+    id: 'donator-amitt',
+    username: 'amitt',
+    purchases: [
+      { item: 'Crate Keys (4x)', amount: 100, date: '2026-12-09' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Key Supporter',
+    badgeClass: 'badge-diamond',
+  },
+  {
     id: 'donator-p-e-r-i-n',
     username: 'P_E_R_I_N',
     purchases: [
