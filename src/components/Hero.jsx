@@ -16,7 +16,6 @@ import {
   MdEmojiEvents,
   MdSatelliteAlt,
   MdHowToVote,
-  MdLocalFireDepartment,
 } from 'react-icons/md';
 import { fetchPlayers, fetchServerInfo } from '../utils/api';
 import CountUp from './CountUp';
@@ -37,7 +36,6 @@ const JAVA_IP = 'play.aloosmp.fun';
 const JAVA_PORT = '19140';
 const BEDROCK_IP = 'play.aloosmp.fun';
 const BEDROCK_PORT = '19132';
-const ANARCHY_CMD = '/server 2b2t';
 const MAX_PLAYERS = 100;
 
 const Hero = () => {
@@ -98,8 +96,8 @@ const Hero = () => {
           </Badge>
 
           <h1 className="hero-title">
-            Play Survival &amp;{' '}
-            <span className="hero-title-accent">2b2t India</span> Without Limits.
+            Play Survival{' '}
+            <span className="hero-title-accent">AlooSMP</span> Without Limits.
           </h1>
 
           <p className="hero-subtitle">
@@ -116,9 +114,6 @@ const Hero = () => {
                 </TabsTrigger>
                 <TabsTrigger value="java">
                   <MdDesktopWindows /> Java Edition
-                </TabsTrigger>
-                <TabsTrigger value="anarchy">
-                  <MdLocalFireDepartment /> 2b2t India
                 </TabsTrigger>
               </TabsList>
 
@@ -167,27 +162,6 @@ const Hero = () => {
                   </Button>
                 </div>
               </TabsContent>
-
-              <TabsContent value="anarchy">
-                <div className="hero-ip-card">
-                  <div className="hero-ip-meta">
-                    <span className="hero-ip-label">In-Game Anarchy Switch Command</span>
-                    <div className="hero-ip-row">
-                      <code className="hero-ip-code smp-mono">{ANARCHY_CMD}</code>
-                      <span className="hero-port-chip smp-mono">{JAVA_IP}</span>
-                    </div>
-                  </div>
-                  <Button
-                    type="button"
-                    variant={copiedMode === 'anarchy' ? 'secondary' : 'primary'}
-                    size="md"
-                    onClick={() => handleCopy(ANARCHY_CMD, 'anarchy')}
-                  >
-                    {copiedMode === 'anarchy' ? <MdCheckCircle /> : <MdContentCopy />}
-                    {copiedMode === 'anarchy' ? 'Copied!' : 'Copy Cmd'}
-                  </Button>
-                </div>
-              </TabsContent>
             </Tabs>
           </div>
 
@@ -215,7 +189,7 @@ const Hero = () => {
         <Card className="hero-telemetry-card">
           <CardHeader className="hero-telemetry-header">
             <div className="hero-telemetry-top">
-              <CardTitle>Live Server Status</CardTitle>
+              <CardTitle as="h2">Live Server Status</CardTitle>
               {statsLoading ? (
                 <Badge variant="default">Checking...</Badge>
               ) : (

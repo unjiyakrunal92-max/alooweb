@@ -820,7 +820,7 @@ const Vote = () => {
               </CardHeader>
               <CardContent className="vsc-lb-body">
                 <p className="vsc-card-text">
-                  Track Net Worth, Player Kills, and Playtime across Survival SMP and Anarchy.
+                  Track Net Worth, Player Kills, and Playtime across Survival SMP.
                 </p>
                 <Button asChild variant="primary" size="sm" className="vsc-full-btn">
                   <Link to="/leaderboard">

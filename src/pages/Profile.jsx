@@ -87,6 +87,7 @@ const Profile = () => {
   });
 
   const pageRef = useRef(null);
+  const progressBarRef = useRef(null);
   const soundEnabledRef = useRef(soundEnabled);
 
   useEffect(() => {
@@ -147,7 +148,22 @@ const Profile = () => {
     if (loading || !player || !pageRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
+    const cleanupFns = [];
+
     const ctx = gsap.context(() => {
+      if (progressBarRef.current) {
+        gsap.to(progressBarRef.current, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pageRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+          },
+        });
+      }
+
       const openTl = gsap.timeline({
         defaults: { ease: 'power3.out', force3D: true },
         onStart: () => playProfileOpen(soundEnabledRef.current),
@@ -163,28 +179,62 @@ const Profile = () => {
         .from(
           '.profile-hero-card',
           {
-            y: 22,
-            scale: 0.97,
+            y: 24,
+            scale: 0.96,
             opacity: 0,
-            duration: 0.5,
+            duration: 0.52,
             clearProps: 'transform,opacity',
           },
           '-=0.16',
         )
         .from(
-          ['.profile-avatar-wrap', '.profile-identity', '.profile-body-stage'],
+          '.profile-avatar-wrap',
           {
-            y: 16,
+            scale: 0.84,
+            y: 14,
             opacity: 0,
-            duration: 0.42,
-            stagger: 0.07,
+            duration: 0.45,
+            ease: 'back.out(1.7)',
             clearProps: 'transform,opacity',
           },
-          '-=0.28',
+          '-=0.3',
+        )
+        .from(
+          ['.profile-identity > *'],
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.38,
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.32',
+        )
+        .from(
+          '.profile-body-stage',
+          {
+            y: 28,
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.54,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          '-=0.36',
         );
 
       gsap.to('.profile-body-img', {
-        y: -6,
+        y: -7,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        force3D: true,
+      });
+
+      gsap.to('.profile-body-halo', {
+        scale: 1.12,
+        opacity: 0.95,
         duration: 2.8,
         repeat: -1,
         yoyo: true,
@@ -193,16 +243,20 @@ const Profile = () => {
       });
 
       const bigCards = gsap.utils.toArray('.profile-big-card');
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
       bigCards.forEach((cardEl, idx) => {
+        const indicator = cardEl.querySelector('.ui-progress-indicator');
+
         gsap.fromTo(
           cardEl,
-          { y: 38, scale: 1.05, opacity: 0.25 },
+          { y: 42, scale: 1.06, opacity: 0.25 },
           {
             y: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.55,
-            delay: idx * 0.08,
+            duration: 0.58,
+            delay: idx * 0.09,
             ease: 'power3.out',
             force3D: true,
             immediateRender: false,
@@ -219,6 +273,49 @@ const Profile = () => {
             },
           },
         );
+
+        if (indicator) {
+          gsap.from(indicator, {
+            scaleX: 0,
+            transformOrigin: 'left center',
+            duration: 0.72,
+            delay: 0.14 + idx * 0.09,
+            ease: 'power2.out',
+            force3D: true,
+            immediateRender: false,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.profile-spotlight-grid',
+              start: 'top 92%',
+              once: true,
+            },
+          });
+        }
+
+        if (isFinePointer) {
+          const rxTo = gsap.quickTo(cardEl, 'rotateX', { duration: 0.3, ease: 'power2.out' });
+          const ryTo = gsap.quickTo(cardEl, 'rotateY', { duration: 0.3, ease: 'power2.out' });
+
+          const onMove = (ev) => {
+            const rect = cardEl.getBoundingClientRect();
+            const px = (ev.clientX - rect.left) / rect.width - 0.5;
+            const py = (ev.clientY - rect.top) / rect.height - 0.5;
+            rxTo(-py * 5.5);
+            ryTo(px * 5.5);
+          };
+
+          const onLeave = () => {
+            rxTo(0);
+            ryTo(0);
+          };
+
+          cardEl.addEventListener('pointermove', onMove);
+          cardEl.addEventListener('pointerleave', onLeave);
+          cleanupFns.push(() => {
+            cardEl.removeEventListener('pointermove', onMove);
+            cardEl.removeEventListener('pointerleave', onLeave);
+          });
+        }
       });
 
       const secondaryCards = gsap.utils.toArray('.profile-stat-card');
@@ -260,7 +357,10 @@ const Profile = () => {
       ScrollTrigger.refresh();
     }, pageRef);
 
-    return () => ctx.revert();
+    return () => {
+      cleanupFns.forEach((fn) => fn());
+      ctx.revert();
+    };
   }, [loading, player]);
 
   const handleToggleSound = () => {
@@ -387,6 +487,9 @@ const Profile = () => {
 
   return (
     <div ref={pageRef} className="landing-root profile-page">
+      <div className="profile-scroll-track" aria-hidden="true">
+        <div className="profile-scroll-bar" ref={progressBarRef} />
+      </div>
       <div className="profile-inner">
         {/* ════════ TOP ACTION BAR ════════ */}
         <div className="profile-topbar">

@@ -12,12 +12,12 @@ import { Card, CardContent, Badge } from './ui';
 
 const FEATURES = [
   {
-    id: 'survival-anarchy',
+    id: 'survival-smp',
     icon: <MdShield />,
-    badgeVariant: 'anarchy',
-    tag: 'Dual Realms',
-    title: 'Survival SMP & 2b2t India',
-    desc: 'Play protected Survival with friends or jump into raw zero-rules 2b2t India anarchy anytime via /server 2b2t.',
+    badgeVariant: 'live',
+    tag: 'Survival SMP',
+    title: 'Protected Survival SMP',
+    desc: 'Build, trade, and team up with friends in a grief-protected Survival world with custom terrain and active staff.',
   },
   {
     id: 'economy',

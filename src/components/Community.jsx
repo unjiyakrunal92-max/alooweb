@@ -94,8 +94,7 @@ const Community = () => {
               The <span>Server</span> Code
             </h2>
             <p className="smp-section-subtitle">
-              Respect the core Survival rules so everyone enjoys clean, competitive gameplay. Looking
-              for 0 rules? Try <span className="smp-mono">/server 2b2t</span>.
+              Respect the core Survival rules so everyone enjoys clean, fair, and competitive gameplay.
             </p>
           </div>
 

@@ -114,6 +114,8 @@ const Gallery = () => {
                   <button
                     key={slide.id}
                     type="button"
+                    role="tab"
+                    aria-selected={i === current}
                     className={`gallery-dot ${i === current ? 'active' : ''}`}
                     onClick={() => setCurrent(i)}
                     aria-label={`View ${slide.location}`}

@@ -3,8 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://site.aloosmp.fun
+Host: https://www.aloosmp.fun
 
 # Sitemaps
-Sitemap: https://site.aloosmp.fun/sitemap.xml
-Sitemap: https://aloosmp.fun/sitemap.xml
+Sitemap: https://www.aloosmp.fun/sitemap.xml

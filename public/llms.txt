@@ -1,0 +1,19 @@
+# AlooSMP Official Website
+
+> India's 24/7 public Survival Minecraft SMP network supporting Bedrock Edition (Port 19132) and Java Edition (Port 19140) on `play.aloosmp.fun`.
+
+## Server Connection
+- Server IP: `play.aloosmp.fun`
+- Bedrock / PE / Pojav Port (Main): `19132`
+- Java Edition Port: `19140`
+- Versions: `1.16 – 26.x` (Cracked & Premium, No Whitelist)
+
+## Key Pages
+- [Home](https://www.aloosmp.fun/): Server overview, live player count, connection guide, and FAQ.
+- [Vote](https://www.aloosmp.fun/vote): 11 verified voting sites for daily Crate Keys and in-game money.
+- [Ranks & Store](https://www.aloosmp.fun/store): Monthly VIP Ranks (`Banana`, `Warrior`, `Champion`, `Aloo`) and Crate Key bundles.
+- [Leaderboard](https://www.aloosmp.fun/leaderboard): Live Season 5 player rankings by Net Worth, Kills, and Playtime.
+- [Donators](https://www.aloosmp.fun/donators): Official Wall of Fame and monthly server funding goal.
+- [Hosting](https://www.aloosmp.fun/hosting): Partnered PrimeNodes Minecraft & VPS hosting plans.
+- [Rules](https://www.aloosmp.fun/rules): Fair-play Survival guidelines.
+- [Contact](https://www.aloosmp.fun/contact): Discord ticket support and staff contacts.

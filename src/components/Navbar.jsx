@@ -16,7 +16,6 @@ import {
   MdCheckCircle,
   MdWorkspacePremium,
   MdOpenInNew,
-  MdLocalFireDepartment,
   MdDns,
   MdCardGiftcard,
 } from 'react-icons/md';
@@ -25,7 +24,6 @@ import LOGO from '../assets/potato.svg';
 
 const NAV_LINKS = [
   { id: 'home',        label: 'Home',        icon: <MdHome />,             path: '/',            special: null   },
-  { id: '2b2t',        label: '2b2t India',  icon: <MdLocalFireDepartment />, path: '/2b2t-india', special: 'anarchy' },
   { id: 'ranks',       label: 'Ranks',       icon: <MdDiamond />,             path: '/store',      special: 'store'   },
   { id: 'leaderboard', label: 'Leaderboard', icon: <MdLeaderboard />,         path: '/leaderboard', special: null     },
   { id: 'vote',        label: 'Vote',        icon: <MdHowToVote />,        path: '/vote',        special: 'vote' },

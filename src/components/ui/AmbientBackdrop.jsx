@@ -7,9 +7,6 @@ const THEME_PRESETS = {
   vip: {
     particleColors: ['rgba(251, 191, 36, 0.5)', 'rgba(56, 189, 248, 0.42)', 'rgba(129, 140, 248, 0.36)'],
   },
-  anarchy: {
-    particleColors: ['rgba(255, 107, 26, 0.5)', 'rgba(255, 59, 48, 0.4)', 'rgba(251, 191, 36, 0.32)'],
-  },
   default: {
     particleColors: ['rgba(56, 189, 248, 0.45)', 'rgba(37, 137, 255, 0.4)', 'rgba(129, 140, 248, 0.32)'],
   },
@@ -25,7 +22,6 @@ function getThemeKey(pathname) {
   ) {
     return 'vip';
   }
-  if (pathname.startsWith('/2b2t')) return 'anarchy';
   return 'default';
 }
 

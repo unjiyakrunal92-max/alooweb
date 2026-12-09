@@ -369,7 +369,7 @@ const Rules = () => {
           </p>
         </div>
 
-        {/* ════════ NOTICE + ANARCHY LINK ════════ */}
+        {/* ════════ NOTICE ════════ */}
         <div className="rp-banners-grid rp-reveal-curve" style={{ '--reveal-delay': '60ms' }}>
           <div className="rp-warning">
             <div className="rp-warning-icon">
@@ -382,18 +382,6 @@ const Rules = () => {
               </p>
             </div>
           </div>
-
-          <Link to="/2b2t-india" className="rp-anarchy-callout">
-            <div className="rp-anarchy-icon">
-              <MdLocalFireDepartment />
-            </div>
-            <div className="rp-anarchy-body">
-              <div className="rp-anarchy-title">Looking for 0 Rules? Play 2b2t India!</div>
-              <p className="rp-anarchy-text">
-                Our 2b2t India realm allows hacking, griefing, and pure anarchy. Click to view &rarr;
-              </p>
-            </div>
-          </Link>
         </div>
 
         {/* ════════ INTERACTIVE PROGRESS & SEARCH TOOLBAR ════════ */}

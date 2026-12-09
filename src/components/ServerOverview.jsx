@@ -17,7 +17,6 @@ import {
   MdStars,
   MdOpenInNew,
   MdVerified,
-  MdLocalFireDepartment,
 } from 'react-icons/md';
 import { RiDiscordFill } from 'react-icons/ri';
 import {
@@ -122,14 +121,6 @@ const SERVER_PILLARS = [
     badge: 'Community',
     variant: 'blue',
   },
-  {
-    icon: <MdLocalFireDepartment />,
-    title: '2b2t India Anarchy',
-    description: 'Lawless anarchy with zero rules — switch anytime using /server 2b2t.',
-    badge: 'Anarchy',
-    variant: 'anarchy',
-    to: '/2b2t-india',
-  },
 ];
 
 const DIRECTORY_LINKS = [
@@ -158,8 +149,7 @@ export const ServerOverview = () => {
             About <span>AlooSMP</span> Network
           </h2>
           <p className="smp-section-subtitle">
-            24/7 public Java &amp; Bedrock Survival SMP + 2b2t India Anarchy hosted on low-ping
-            Indian hardware.
+            24/7 public Bedrock &amp; Java Survival SMP hosted on low-ping Indian hardware.
           </p>
         </div>
 

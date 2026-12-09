@@ -36,7 +36,7 @@ const STEPS = [
     id: 3,
     icon: <MdMenuBook />,
     title: 'Follow Server Code',
-    desc: 'Read our fair-play guidelines on Survival, or switch to zero-rules anarchy with /server 2b2t.',
+    desc: 'Read our fair-play guidelines on Survival SMP so everyone enjoys a clean, balanced world.',
   },
   {
     id: 4,

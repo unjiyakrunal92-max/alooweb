@@ -3,19 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 const ROUTE_SEO = {
   '/': {
-    title: 'Aloo SMP | 2b2t India Minecraft Anarchy & Survival Server (play.aloosmp.fun)',
+    title: 'AlooSMP | India\'s 24/7 Survival Minecraft Server (play.aloosmp.fun)',
     description:
-      'Welcome to AlooSMP (Aloo SMP), home of 2b2t India — India\'s premier 24/7 public Minecraft Anarchy & Survival SMP network! Cross-play for Java & Bedrock (Port 19132), cracked & premium, pure anarchy with no rules, custom economy & lag-free PvP. Server IP: play.aloosmp.fun',
-  },
-  '/2b2t-india': {
-    title: '2b2t India | Official Minecraft Anarchy Server by AlooSMP (play.aloosmp.fun)',
-    description:
-      'Join 2b2t India, India\'s premier public Minecraft Anarchy server by AlooSMP! Pure anarchy with no rules, griefing & hacking allowed, Java & Bedrock crossplay (Port 19132), cracked & premium. Connect: play.aloosmp.fun or switch with /server 2b2t.',
-  },
-  '/2b2t': {
-    title: '2b2t India | Official Minecraft Anarchy Server by AlooSMP (play.aloosmp.fun)',
-    description:
-      'Join 2b2t India, India\'s premier public Minecraft Anarchy server by AlooSMP! Pure anarchy with no rules, griefing & hacking allowed, Java & Bedrock crossplay (Port 19132), cracked & premium. Connect: play.aloosmp.fun or switch with /server 2b2t.',
+      'Welcome to AlooSMP — India\'s premier 24/7 public Minecraft Survival SMP network! Cross-play for Bedrock (Port 19132) & Java (Port 19140), cracked & premium, custom economy & lag-free PvP. Server IP: play.aloosmp.fun',
   },
   '/vote': {
     title: 'Vote for AlooSMP | Free Daily In-Game Rewards, Keys & Currency',
@@ -106,6 +96,16 @@ export const SEOHead = () => {
       if (twDesc) {
         twDesc.setAttribute('content', routeInfo.description);
       }
+    }
+
+    const canonicalUrl = `https://www.aloosmp.fun${location.pathname === '/' ? '/' : location.pathname}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', canonicalUrl);
+    }
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) {
+      ogUrlEl.setAttribute('href', canonicalUrl);
     }
   }, [location.pathname]);
 

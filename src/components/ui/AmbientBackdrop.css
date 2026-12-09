@@ -95,33 +95,6 @@
   );
 }
 
-/* Anarchy Accent (2b2t India) */
-.ambient-anarchy .ab-mesh-1 {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 107, 26, 0.26) 0%,
-    rgba(255, 59, 48, 0.1) 48%,
-    transparent 100%
-  );
-}
-
-.ambient-anarchy .ab-mesh-2 {
-  background: radial-gradient(
-    closest-side,
-    rgba(168, 85, 247, 0.2) 0%,
-    rgba(255, 107, 26, 0.07) 50%,
-    transparent 100%
-  );
-}
-
-.ambient-anarchy .ab-mesh-3 {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 59, 48, 0.18) 0%,
-    transparent 100%
-  );
-}
-
 .ab-canvas {
   position: absolute;
   inset: 0;

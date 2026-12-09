@@ -15,7 +15,6 @@ import {
   MdOndemandVideo,
   MdTag,
   MdCameraAlt,
-  MdLocalFireDepartment,
 } from 'react-icons/md';
 import LOGO from '../assets/potato.svg';
 
@@ -35,7 +34,7 @@ const Footer = () => {
           </div>
 
           <p className="footer-brand-desc">
-            India&apos;s premier 24/7 Minecraft Survival SMP &amp; 2b2t India Anarchy network. Java
+            India&apos;s premier 24/7 Minecraft Survival SMP network. Java
             &amp; Bedrock cross-play with live leaderboards and zero whitelist.
           </p>
 
@@ -101,7 +100,6 @@ const Footer = () => {
         <div className="footer-col">
           <p className="footer-col-title">Server</p>
           <ul className="footer-links">
-            <li><Link to="/2b2t-india"><MdChevronRight /><MdLocalFireDepartment /> 2b2t India Anarchy</Link></li>
             <li><a href="/#join"><MdChevronRight /><MdDns /> How to Join</a></li>
             <li><Link to="/rules"><MdChevronRight /><MdRule /> Rules</Link></li>
             <li><a href="/#faq"><MdChevronRight /><MdHowToVote /> FAQ</a></li>

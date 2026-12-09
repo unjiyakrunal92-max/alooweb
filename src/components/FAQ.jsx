@@ -51,7 +51,7 @@ const FAQS = [
     icon: <MdStore />,
     question: 'What gameplay features and plugins are on AlooSMP?',
     answer:
-      'AlooSMP offers custom player shops (EconomyShopGUI), a live auction house (AxAuctions), legendary crates (ExcellentCrates), balanced PvP combat (DeluxeCombat & PvPManager), bounties (DonutBounty), and 2b2t India Anarchy (/server 2b2t).',
+      'AlooSMP offers custom player shops (EconomyShopGUI), a live auction house (AxAuctions), legendary crates (ExcellentCrates), balanced PvP combat (DeluxeCombat & PvPManager), and bounties (DonutBounty).',
   },
   {
     id: 'land-claim',
