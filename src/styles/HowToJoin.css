@@ -52,15 +52,16 @@
 
 .join-step-title {
   margin: 2px 0 0;
-  font-size: 17px;
+  font-size: var(--smp-text-h3);
+  line-height: var(--smp-leading-snug);
   font-weight: 700;
   color: #f8fafc;
 }
 
 .join-step-desc {
   margin: 0;
-  font-size: 13.8px;
-  line-height: 1.6;
+  font-size: var(--smp-text-sm);
+  line-height: var(--smp-leading-normal);
   color: var(--smp-text-secondary);
 }
 

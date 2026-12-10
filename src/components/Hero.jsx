@@ -6,7 +6,6 @@ import {
   MdCheckCircle,
   MdStorage,
   MdGroups,
-  MdWhatshot,
   MdPersonPin,
   MdPlayArrow,
   MdLeaderboard,
@@ -90,19 +89,19 @@ const Hero = () => {
       <div className="smp-container hero-inner">
         {/* ════ LEFT COLUMN ════ */}
         <div className="hero-content">
-          <Badge variant="blue" className="hero-season-badge">
-            <MdWhatshot />
-            Season 5 is Live • Cross-Play Enabled
-          </Badge>
+          <div className="hero-status-line">
+            <span className={`hero-live-dot ${serverOnline === false ? 'offline' : ''}`} />
+            <span>Season 5 — India&apos;s 24/7 Survival &amp; Cross-Play SMP</span>
+          </div>
 
           <h1 className="hero-title">
-            Play Survival{' '}
-            <span className="hero-title-accent">AlooSMP</span> Without Limits.
+            Survival Minecraft, built for India.
           </h1>
 
           <p className="hero-subtitle">
-            India&apos;s 24/7 public Minecraft network with full Java, Bedrock (Port 19132) &amp;
-            PojavLauncher support. Cracked and premium players welcome with zero whitelist.
+            Play 24/7 on <strong className="smp-mono hero-inline-ip">play.aloosmp.fun</strong> across
+            Bedrock (Port 19132), Java (Port 19140), and PojavLauncher. Cracked and premium accounts
+            welcome with zero whitelist.
           </p>
 
           {/* Interactive @shadcn/tabs Quick-Connect Widget */}

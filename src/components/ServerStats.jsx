@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import '../styles/ServerStats.css';
 import { MdPeople, MdPublic, MdEmojiEvents, MdBolt } from 'react-icons/md';
 import { fetchPlayers } from '../utils/api';
-import { Card } from './ui';
 
 const ServerStats = () => {
   const [onlineCount, setOnlineCount] = useState(38);
@@ -53,19 +52,21 @@ const ServerStats = () => {
 
   return (
     <section className="stats-section" aria-label="Server Telemetry Metrics">
-      <div className="smp-container stats-grid">
-        {STATS.map(({ id, icon, number, suffix, label, tone }) => (
-          <Card interactive className={`stat-card tone-${tone}`} key={id}>
-            <div className="stat-icon-box">{icon}</div>
-            <div className="stat-meta">
-              <div className={`stat-number tone-${tone} smp-mono`}>
-                {number}
-                {suffix && <span className="stat-suffix">{suffix}</span>}
+      <div className="smp-container">
+        <div className="stats-strip">
+          {STATS.map(({ id, icon, number, suffix, label, tone }) => (
+            <div className={`stat-cell tone-${tone}`} key={id}>
+              <div className="stat-icon-box">{icon}</div>
+              <div className="stat-meta">
+                <div className={`stat-number tone-${tone} smp-mono`}>
+                  {number}
+                  {suffix && <span className="stat-suffix">{suffix}</span>}
+                </div>
+                <div className="stat-label">{label}</div>
               </div>
-              <div className="stat-label">{label}</div>
             </div>
-          </Card>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

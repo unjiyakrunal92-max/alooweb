@@ -19,10 +19,10 @@
   align-items: center;
   gap: 8px;
   font-family: var(--smp-font-display);
-  font-size: 12px;
+  font-size: var(--smp-text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--smp-tracking-ui);
   color: #e2e8f0;
   flex-shrink: 0;
 }
@@ -46,7 +46,7 @@
 }
 
 .ticker-empty {
-  font-size: 13.5px;
+  font-size: var(--smp-text-sm);
   color: var(--smp-text-secondary);
 }
 

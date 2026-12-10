@@ -50,25 +50,39 @@
   min-width: 0;
 }
 
-.hero-title {
-  margin: 0;
-  font-size: clamp(2.35rem, 4.7vw, 3.85rem);
-  font-weight: 700;
-  line-height: 1.07;
-  color: #f8fafc;
+.hero-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(17, 22, 34, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: var(--smp-text-xs);
+  font-weight: 600;
+  color: #cbd5e1;
 }
 
-.hero-title-accent {
-  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.hero-inline-ip {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: var(--smp-text-hero);
+  font-weight: 700;
+  line-height: var(--smp-leading-tight);
+  letter-spacing: var(--smp-tracking-hero);
+  color: #f8fafc;
 }
 
 .hero-subtitle {
   margin: 0;
-  max-width: 560px;
-  font-size: 16.5px;
-  line-height: 1.65;
+  max-width: 54ch;
+  font-size: var(--smp-text-lg);
+  line-height: var(--smp-leading-relaxed);
   color: var(--smp-text-secondary);
 }
 
@@ -101,10 +115,10 @@
 }
 
 .hero-ip-label {
-  font-size: 11px;
+  font-size: var(--smp-text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--smp-tracking-ui);
   color: var(--smp-text-muted);
 }
 
@@ -116,7 +130,7 @@
 }
 
 .hero-ip-code {
-  font-size: 17px;
+  font-size: var(--smp-text-lg);
   font-weight: 700;
   color: #ffffff;
 }
@@ -130,7 +144,7 @@
   background: rgba(24, 115, 211, 0.16);
   border: 1px solid rgba(56, 189, 248, 0.3);
   color: #7dd3fc;
-  font-size: 12px;
+  font-size: var(--smp-text-xs);
   font-weight: 600;
 }
 
@@ -142,11 +156,12 @@
   margin-top: 4px;
 }
 
-/* Telemetry Card (Right) */
+/* Telemetry Command Panel (Right) */
 .hero-telemetry-card {
-  background: linear-gradient(160deg, #161d2c 0%, #101521 100%);
+  background: linear-gradient(165deg, rgba(22, 29, 44, 0.96) 0%, rgba(13, 18, 29, 0.98) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 40px rgba(24, 115, 211, 0.1);
+  border-top: 2px solid #38bdf8;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
 }
 
 .hero-telemetry-header {

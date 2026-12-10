@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/LandingTheme.css';
 import Hero from '../components/Hero';
 import ServerStats from '../components/ServerStats';
@@ -12,8 +11,6 @@ import HowToJoin from '../components/HowToJoin';
 import { FAQ } from '../components/FAQ';
 import Community from '../components/Community';
 import Footer from '../components/Footer';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
   const homeRef = useRef(null);
@@ -27,72 +24,33 @@ const Home = () => {
       });
 
       heroTl
-        .from('.hero-season-badge', {
-          y: 12,
+        .from('.hero-status-line', {
+          y: 10,
           opacity: 0,
-          duration: 0.35,
+          duration: 0.32,
           clearProps: 'transform,opacity',
         })
         .from(
-          ['.hero-title', '.hero-subtitle', '.hero-connect-panel', '.hero-cta-row'],
+          ['.hero-title', '.hero-subtitle', '.hero-connect-panel', '.hero-actions'],
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.38,
+            stagger: 0.055,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.18',
+        )
+        .from(
+          '.hero-telemetry-card',
           {
             y: 16,
             opacity: 0,
             duration: 0.42,
-            stagger: 0.06,
             clearProps: 'transform,opacity',
           },
-          '-=0.2',
-        )
-        .from(
-          '.hero-visual',
-          {
-            y: 20,
-            scale: 0.97,
-            opacity: 0,
-            duration: 0.48,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.35',
+          '-=0.3',
         );
-
-      gsap.to('.hero-telemetry-card', {
-        y: -5,
-        duration: 2.9,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        force3D: true,
-      });
-
-      const scrollSections = [
-        '.stats-grid .stat-card',
-        '.overview-specs-grid .overview-card',
-        '.features-grid .ui-card',
-        '.join-steps-grid .ui-card',
-        '.rules-grid .ui-card',
-      ];
-
-      scrollSections.forEach((selector) => {
-        const els = gsap.utils.toArray(selector);
-        if (!els.length) return;
-        gsap.from(els, {
-          y: 20,
-          duration: 0.42,
-          stagger: 0.05,
-          ease: 'power2.out',
-          force3D: true,
-          immediateRender: false,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: els[0].parentElement || els[0],
-            start: 'top 96%',
-            once: true,
-          },
-        });
-      });
-
-      ScrollTrigger.refresh();
     }, homeRef);
 
     return () => ctx.revert();

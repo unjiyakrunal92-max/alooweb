@@ -57,22 +57,23 @@
 
 .rule-card-title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--smp-text-h3);
+  line-height: var(--smp-leading-snug);
   font-weight: 700;
   color: #f8fafc;
 }
 
 .rule-card-desc {
   margin: 0;
-  font-size: 13.8px;
-  line-height: 1.55;
+  font-size: var(--smp-text-sm);
+  line-height: var(--smp-leading-normal);
   color: var(--smp-text-secondary);
 }
 
 .rules-footer-note {
   margin-top: 22px;
   text-align: center;
-  font-size: 13.5px;
+  font-size: var(--smp-text-sm);
   color: var(--smp-text-secondary);
 }
 
