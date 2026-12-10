@@ -1,0 +1,260 @@
+/* ============================================================
+   RecentDonations.css — Last 3 Donations Strip
+   Matches AlooSMP Obsidian & Royal Cobalt Design System
+   ============================================================ */
+
+.recent-donations-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recent-donations-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
+.recent-donations-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.recent-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+  flex-shrink: 0;
+}
+
+.recent-donations-title {
+  margin: 0;
+  font-family: var(--smp-font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.recent-donations-sub {
+  margin: 0;
+  font-size: var(--smp-text-sm, 13.5px);
+  color: var(--smp-text-secondary, #a3b3c9);
+  line-height: 1.5;
+}
+
+.recent-donations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recent-donation-card {
+  background: #0c121e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.recent-donation-card.is-latest {
+  border-top: 2px solid #22c55e;
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.06) 0%, #0c121e 42%);
+}
+
+.recent-donation-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.32);
+  background-color: #101829;
+}
+
+.recent-donation-card.is-latest:hover {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.recent-donation-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recent-donation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recent-player-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.recent-player-link:focus-visible,
+.recent-profile-action:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.recent-player-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #151b28;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.recent-player-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-player-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 150ms ease;
+}
+
+.recent-player-link:hover .recent-player-name {
+  color: #38bdf8;
+}
+
+.recent-donation-date {
+  font-size: 12px;
+  color: var(--smp-text-muted, #8899b2);
+}
+
+.recent-donation-amount-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.recent-latest-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.recent-donation-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-donation-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.recent-donation-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.recent-item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recent-item-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.recent-profile-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.recent-profile-action:hover {
+  color: #f8fafc;
+  background: rgba(24, 115, 211, 0.22);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .recent-donations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .recent-donations-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recent-donation-body {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-donation-card,
+  .recent-player-name,
+  .recent-profile-action {
+    transition: none;
+  }
+
+  .recent-donation-card:hover {
+    transform: none;
+  }
+}

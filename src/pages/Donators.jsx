@@ -30,7 +30,9 @@ import {
   DONATION_GOAL,
   DONATORS,
   GOAL_MILESTONES,
+  getRecentDonations,
 } from '../data/donatorsData';
+import RecentDonations from '../components/RecentDonations';
 import {
   Badge,
   Button,
@@ -39,7 +41,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Progress,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -83,6 +84,8 @@ const Donators = () => {
 
   const pageRef = useRef(null);
   const progressBarRef = useRef(null);
+  const goalMeterRef = useRef(null);
+  const bgGridRef = useRef(null);
   const tableBodyRef = useRef(null);
   const isFirstFilterRender = useRef(true);
 
@@ -95,6 +98,7 @@ const Donators = () => {
 
   const topThree = sortedDonators.slice(0, 3);
   const topDonator = sortedDonators[0];
+  const recentDonations = getRecentDonations(DONATORS, 3);
 
   const filteredDonators = sortedDonators.filter((d) => {
     const matchesTier = tierFilter === 'all' || d.tier === tierFilter;
@@ -127,35 +131,72 @@ const Donators = () => {
         });
       }
 
+      if (bgGridRef.current) {
+        gsap.to(bgGridRef.current, {
+          yPercent: -8,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: pageRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.8,
+          },
+        });
+      }
+
       const heroTl = gsap.timeline({
         defaults: { ease: 'power3.out', force3D: true },
       });
 
       heroTl
         .from('.donators-hero-badges > *', {
-          y: 12,
+          y: 10,
           opacity: 0,
-          duration: 0.36,
+          duration: 0.34,
           stagger: 0.05,
           clearProps: 'transform,opacity',
         })
         .from(
           ['.donators-title', '.donators-sub'],
           {
-            y: 18,
+            y: 16,
             opacity: 0,
-            duration: 0.44,
-            stagger: 0.07,
+            duration: 0.42,
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.2',
+        )
+        .from(
+          '.goal-showcase',
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.48,
             clearProps: 'transform,opacity',
           },
           '-=0.22',
         );
 
+      if (goalMeterRef.current) {
+        gsap.fromTo(
+          goalMeterRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: Math.max(goalPercent / 100, 0.02),
+            duration: 1.15,
+            ease: 'power3.out',
+            force3D: true,
+          },
+        );
+      }
+
       const counterState = { raised: 0, pct: 0 };
       gsap.to(counterState, {
         raised: totalRaised,
         pct: roundedPercent,
-        duration: 1.35,
+        duration: 1.25,
         ease: 'power3.out',
         onUpdate: () => {
           setAnimRaised(Math.round(counterState.raised));
@@ -163,28 +204,35 @@ const Donators = () => {
         },
       });
 
-      gsap.from('.goal-card', {
-        y: 24,
-        opacity: 0,
-        duration: 0.5,
-        ease: 'power3.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-      });
-
-      if (document.querySelector('.donators-stats-grid')) {
-        gsap.from('.donators-stat-card', {
-          y: 26,
-          scale: 0.97,
+      if (document.querySelector('.goal-milestones-rail')) {
+        gsap.from('.milestone-card', {
+          y: 18,
           opacity: 0,
-          duration: 0.45,
+          duration: 0.42,
           stagger: 0.07,
           ease: 'power2.out',
           force3D: true,
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.donators-stats-grid',
-            start: 'top 90%',
+            trigger: '.goal-milestones-rail',
+            start: 'top 92%',
+            once: true,
+          },
+        });
+      }
+
+      if (document.querySelector('.donators-kpi-strip')) {
+        gsap.from('.donators-kpi-cell', {
+          y: 16,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.06,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.donators-kpi-strip',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -192,17 +240,17 @@ const Donators = () => {
 
       if (document.querySelector('.donators-podium-grid')) {
         gsap.from('.podium-card', {
-          y: 22,
-          scale: 0.98,
-          opacity: 0.25,
-          duration: 0.46,
-          stagger: 0.07,
+          y: 28,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.52,
+          stagger: 0.09,
           ease: 'power3.out',
           force3D: true,
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '.donators-podium-grid',
-            start: 'top 96%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -212,15 +260,15 @@ const Donators = () => {
         .toArray(['.donators-list-card', '.donators-cta-card'])
         .forEach((sectionEl) => {
           gsap.from(sectionEl, {
-            y: 20,
-            opacity: 0.25,
-            duration: 0.44,
+            y: 22,
+            opacity: 0,
+            duration: 0.46,
             ease: 'power2.out',
             force3D: true,
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: sectionEl,
-              start: 'top 97%',
+              start: 'top 92%',
               once: true,
             },
           });
@@ -230,7 +278,7 @@ const Donators = () => {
     }, pageRef);
 
     return () => ctx.revert();
-  }, [totalRaised, roundedPercent]);
+  }, [totalRaised, roundedPercent, goalPercent]);
 
   useEffect(() => {
     if (isFirstFilterRender.current) {
@@ -268,7 +316,10 @@ const Donators = () => {
         <div className="donators-scroll-bar" ref={progressBarRef} />
       </div>
 
-      <div className="donators-ambient-bg" aria-hidden="true" />
+      <div className="donators-bg-stage" aria-hidden="true">
+        <div className="donators-bg-grid" ref={bgGridRef} />
+        <div className="donators-bg-horizon" />
+      </div>
 
       <div className="donators-container">
         {/* ════════ HERO HEADER ════════ */}
@@ -286,7 +337,7 @@ const Donators = () => {
           </div>
 
           <h1 className="donators-title">
-            Server <span>Donators</span>
+            Server Donators
           </h1>
 
           <p className="donators-sub">
@@ -295,155 +346,176 @@ const Donators = () => {
           </p>
         </header>
 
-        {/* ════════ MONTHLY SERVER GOAL ════════ */}
-        <Card className="goal-card">
-          <div className="goal-top-beam" aria-hidden="true" />
-          <CardHeader className="goal-header">
-            <div className="goal-title-row">
-              <div className="goal-flag-badge">
-                <MdFlag />
-              </div>
-              <div>
-                <CardTitle className="goal-title">
-                  Monthly Server <span>Goal</span>
-                </CardTitle>
-                <CardDescription>
-                  Supporting 24/7 India hosting, crate drops &amp; server upgrades
-                </CardDescription>
-              </div>
-            </div>
-
-            <div className="goal-amounts-box">
-              <div className="goal-amounts smp-mono">
-                <span className="goal-raised">₹{displayedRaised.toLocaleString('en-IN')}</span>
-                <span className="goal-separator">/</span>
-                <span className="goal-target">₹{DONATION_GOAL.toLocaleString('en-IN')}</span>
-              </div>
-              <Badge variant="gold">{displayedPercent}% Funded</Badge>
-            </div>
-          </CardHeader>
-
-          <CardContent className="goal-body">
-            <div className="goal-progress-wrap">
-              <Progress value={totalRaised} max={DONATION_GOAL} />
-              <div className="goal-ticks-row smp-mono">
-                <span>0%</span>
-                <span>25%</span>
-                <span>50%</span>
-                <span>75%</span>
-                <span>100%</span>
-              </div>
-            </div>
-
-            <div className="goal-actions-bar">
-              <div className="goal-stats-row">
-                <span className="goal-stat-chip">
-                  <MdTrendingUp /> <strong className="smp-mono">{displayedPercent}%</strong> Goal Reached
+        {/* ════════ MONTHLY SERVER GOAL (REDESIGNED) ════════ */}
+        <section className="goal-showcase" aria-label="Monthly Server Funding Goal">
+          <div className="goal-split">
+            <div className="goal-left-panel">
+              <div className="goal-eyebrow-row">
+                <span className="goal-live-pill">
+                  <MdFlag /> Monthly Infrastructure Target
                 </span>
-                <span className="goal-stat-chip remaining">
-                  <MdDiamond /> <strong className="smp-mono">₹{goalRemaining.toLocaleString('en-IN')}</strong> Remaining
+                <span className="goal-pct-pill smp-mono">{displayedPercent}% Funded</span>
+              </div>
+
+              <h2 className="goal-heading">Monthly Server Goal</h2>
+              <p className="goal-lead">
+                Every rank and key bundle goes directly toward 24/7 Mumbai hosting, DDoS protection,
+                and community crate events.
+              </p>
+
+              <div className="goal-amount-hero">
+                <span className="goal-raised smp-mono">
+                  ₹{displayedRaised.toLocaleString('en-IN')}
                 </span>
-                <span className="goal-stat-chip donors">
-                  <MdFavorite /> <strong className="smp-mono">{totalDonators}</strong> Patrons
+                <span className="goal-target smp-mono">
+                  of ₹{DONATION_GOAL.toLocaleString('en-IN')} goal
                 </span>
               </div>
 
-              <Button asChild variant="gold">
+              <div className="goal-meter-wrap">
+                <div
+                  className="goal-meter-track"
+                  role="progressbar"
+                  aria-valuenow={Math.round(totalRaised)}
+                  aria-valuemin={0}
+                  aria-valuemax={DONATION_GOAL}
+                  aria-label="Monthly Server Goal Progress"
+                >
+                  <div
+                    className="goal-meter-fill"
+                    ref={goalMeterRef}
+                    style={{ transform: `scaleX(${Math.max(goalPercent / 100, 0.02)})` }}
+                  />
+                </div>
+                <div className="goal-ticks-row smp-mono">
+                  <span>0%</span>
+                  <span>25%</span>
+                  <span>50%</span>
+                  <span>75%</span>
+                  <span>100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="goal-right-panel">
+              <div className="goal-telemetry-list">
+                <div className="goal-telemetry-row">
+                  <span className="gt-label">
+                    <MdTrendingUp /> Progress Reached
+                  </span>
+                  <strong className="gt-value emerald smp-mono">{displayedPercent}%</strong>
+                </div>
+                <div className="goal-telemetry-row">
+                  <span className="gt-label">
+                    <MdDiamond /> Remaining Target
+                  </span>
+                  <strong className="gt-value amber smp-mono">
+                    ₹{goalRemaining.toLocaleString('en-IN')}
+                  </strong>
+                </div>
+                <div className="goal-telemetry-row">
+                  <span className="gt-label">
+                    <MdFavorite /> Active Patrons
+                  </span>
+                  <strong className="gt-value sky smp-mono">{totalDonators}</strong>
+                </div>
+              </div>
+
+              <div className="goal-cta-stack">
                 <a
                   href="https://discord.gg/Ecf6UJq8MR"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="goal-btn-primary"
                 >
                   <MdBolt /> Boost Server Goal <MdOpenInNew />
                 </a>
-              </Button>
-            </div>
-
-            <div className="goal-milestones">
-              {GOAL_MILESTONES.map((m, idx, arr) => {
-                const reached = goalPercent >= m.pct;
-                const isNext = !reached && (idx === 0 || goalPercent >= arr[idx - 1].pct);
-
-                return (
-                  <div
-                    key={m.pct}
-                    className={`milestone-card ${reached ? 'reached' : ''} ${isNext ? 'next-target' : ''}`}
-                  >
-                    <div className="milestone-top">
-                      <div className="milestone-icon-box">{MILESTONE_ICONS[m.iconKey]}</div>
-                      {reached ? (
-                        <Badge variant="live">
-                          <MdCheckCircle /> Unlocked
-                        </Badge>
-                      ) : isNext ? (
-                        <Badge variant="gold">Next Target</Badge>
-                      ) : (
-                        <Badge variant="outline">{m.pct}%</Badge>
-                      )}
-                    </div>
-                    <span className="milestone-pct smp-mono">{m.pct}% Milestone</span>
-                    <div className="milestone-name">{m.title}</div>
-                    <p className="milestone-desc">{m.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* ════════ KPI STATS OVERVIEW ════════ */}
-        <div className="donators-stats-grid">
-          <Card interactive className="donators-stat-card stat-raised">
-            <CardContent className="dsc-inner">
-              <div className="donators-stat-icon gold">
-                <MdWorkspacePremium />
-              </div>
-              <div>
-                <span className="donators-stat-value smp-mono">₹{totalRaised.toLocaleString('en-IN')}</span>
-                <span className="donators-stat-label">Total Raised</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card interactive className="donators-stat-card stat-donators">
-            <CardContent className="dsc-inner">
-              <div className="donators-stat-icon green">
-                <MdFavorite />
-              </div>
-              <div>
-                <span className="donators-stat-value smp-mono">{totalDonators}</span>
-                <span className="donators-stat-label">Total Patrons</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card interactive className="donators-stat-card stat-items">
-            <CardContent className="dsc-inner">
-              <div className="donators-stat-icon sky">
-                <MdShoppingBag />
-              </div>
-              <div>
-                <span className="donators-stat-value smp-mono">{totalItems}</span>
-                <span className="donators-stat-label">Items Purchased</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card interactive className="donators-stat-card stat-top">
-            <CardContent className="dsc-inner">
-              <div className="donators-stat-icon violet">
-                <MdEmojiEvents />
-              </div>
-              <div className="dsc-top-info">
-                <Link to={`/profile/${topDonator?.username}`} className="stat-top-link">
-                  {topDonator?.username}
+                <Link to="/store" className="goal-btn-secondary">
+                  <MdShoppingBag /> Browse Store Ranks
                 </Link>
-                <span className="donators-stat-label">
-                  #1 Patron (₹{topDonator?.totalAmount})
-                </span>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+
+          <div className="goal-milestones-rail">
+            {GOAL_MILESTONES.map((m, idx, arr) => {
+              const reached = goalPercent >= m.pct;
+              const isNext = !reached && (idx === 0 || goalPercent >= arr[idx - 1].pct);
+
+              return (
+                <div
+                  key={m.pct}
+                  className={`milestone-card ${reached ? 'reached' : ''} ${isNext ? 'next-target' : ''}`}
+                >
+                  <div className="milestone-top">
+                    <div className="milestone-icon-box">{MILESTONE_ICONS[m.iconKey]}</div>
+                    {reached ? (
+                      <Badge variant="live">
+                        <MdCheckCircle /> Unlocked
+                      </Badge>
+                    ) : isNext ? (
+                      <Badge variant="gold">Next Target</Badge>
+                    ) : (
+                      <Badge variant="outline">{m.pct}%</Badge>
+                    )}
+                  </div>
+                  <span className="milestone-pct smp-mono">{m.pct}% Milestone</span>
+                  <div className="milestone-name">{m.title}</div>
+                  <p className="milestone-desc">{m.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ════════ LAST 3 DONATIONS (DYNAMIC) ════════ */}
+        <RecentDonations donations={recentDonations} />
+
+        {/* ════════ ARCHITECTURAL KPI STRIP ════════ */}
+        <div className="donators-kpi-strip" aria-label="Donation Summary Metrics">
+          <div className="donators-kpi-cell stat-raised">
+            <div className="donators-stat-icon gold">
+              <MdWorkspacePremium />
+            </div>
+            <div>
+              <span className="donators-stat-value smp-mono">₹{totalRaised.toLocaleString('en-IN')}</span>
+              <span className="donators-stat-label">Total Raised</span>
+            </div>
+          </div>
+
+          <div className="donators-kpi-cell stat-donators">
+            <div className="donators-stat-icon green">
+              <MdFavorite />
+            </div>
+            <div>
+              <span className="donators-stat-value smp-mono">{totalDonators}</span>
+              <span className="donators-stat-label">Total Patrons</span>
+            </div>
+          </div>
+
+          <div className="donators-kpi-cell stat-items">
+            <div className="donators-stat-icon sky">
+              <MdShoppingBag />
+            </div>
+            <div>
+              <span className="donators-stat-value smp-mono">{totalItems}</span>
+              <span className="donators-stat-label">Items Purchased</span>
+            </div>
+          </div>
+
+          <div className="donators-kpi-cell stat-top">
+            <div className="donators-stat-icon violet">
+              <MdEmojiEvents />
+            </div>
+            <div className="dsc-top-info">
+              <Link to={`/profile/${topDonator?.username}`} className="stat-top-link">
+                {topDonator?.username}
+              </Link>
+              <span className="donators-stat-label">
+                #1 Patron (₹{topDonator?.totalAmount})
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* ════════ TOP 3 PODIUM SHOWCASE ════════ */}

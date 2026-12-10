@@ -2,6 +2,16 @@ export const DONATION_GOAL = 5000;
 
 export const DONATORS = [
   {
+    id: 'donator-bhagadbilla',
+    username: 'bhagadbilla',
+    purchases: [
+      { item: 'Aloo Rank', amount: 299, date: '2026-12-10' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '👑 Aloo Rank',
+    badgeClass: 'badge-gold',
+  },
+  {
     id: 'donator-amitt',
     username: 'amitt',
     purchases: [
@@ -158,3 +168,38 @@ export const GOAL_MILESTONES = [
   { pct: 75, iconKey: 'party', title: 'Drop Party Event', desc: 'Server-wide key giveaways' },
   { pct: 100, iconKey: 'rocket', title: 'Mega Boost', desc: 'Next-tier CPU & RAM upgrade' },
 ];
+
+/**
+ * Returns the most recent individual donations derived dynamically from DONATORS.
+ * Newest date comes first; ties on the same date favor donators listed higher in DONATORS
+ * and later purchases appended to a donator's purchases array.
+ */
+export function getRecentDonations(donators = DONATORS, count = 3) {
+  const flattened = [];
+
+  donators.forEach((donator, donatorIndex) => {
+    (donator.purchases || []).forEach((purchase, purchaseIndex) => {
+      flattened.push({
+        id: `${donator.id}-${purchaseIndex}`,
+        donatorId: donator.id,
+        username: donator.username,
+        tier: donator.tier,
+        item: purchase.item,
+        amount: purchase.amount,
+        date: purchase.date,
+        donatorIndex,
+        purchaseIndex,
+      });
+    });
+  });
+
+  flattened.sort((a, b) => {
+    const timeA = Date.parse(a.date || '') || 0;
+    const timeB = Date.parse(b.date || '') || 0;
+    if (timeB !== timeA) return timeB - timeA;
+    if (a.donatorIndex !== b.donatorIndex) return a.donatorIndex - b.donatorIndex;
+    return b.purchaseIndex - a.purchaseIndex;
+  });
+
+  return flattened.slice(0, count);
+}
