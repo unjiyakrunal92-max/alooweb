@@ -74,6 +74,7 @@ export const DONATORS = [
     purchases: [
       { item: 'Aloo Rank', amount: 299, date: '2026-11-24' },
       { item: 'Crate Keys (16x)', amount: 360, date: '2026-11-28' },
+      { item: 'Crate Keys', amount: 700, date: '2026-12-11' },
     ],
     tier: 'Aloo Supporter',
     badge: '👑 Aloo Rank',
