@@ -27,6 +27,7 @@ export const DONATORS = [
     purchases: [
       { item: 'Spawner Keys (4x)', amount: 100, date: '2026-12-08' },
       { item: 'Banana Rank', amount: 59, date: '2026-12-08' },
+      { item: 'Crate Keys', amount: 150, date: '2026-12-11' },
     ],
     tier: 'Supporter',
     badge: '🗝️ Key Supporter',

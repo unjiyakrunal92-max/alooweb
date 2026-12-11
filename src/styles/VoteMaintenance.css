@@ -1,0 +1,323 @@
+/* ============================================================
+   VoteMaintenance.css — Maintenance View for /vote
+   Asymmetric Obsidian Command & Royal Cobalt Layout
+   ============================================================ */
+
+.vote-maintenance-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.vote-maintenance-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 112px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.vm-shell {
+  width: 100%;
+  max-width: 1140px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: center;
+}
+
+/* ── Left Editorial Column ── */
+.vm-hero-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+}
+
+.vm-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vm-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.vm-title {
+  margin: 0;
+  font-family: var(--smp-font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  text-wrap: balance;
+}
+
+.vm-subtitle {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--smp-text-base, 16px);
+  line-height: 1.65;
+  color: var(--smp-text-secondary, #a3b3c9);
+  text-wrap: pretty;
+}
+
+.vm-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ── Right Diagnostics & Quick Play Card ── */
+.vm-panel-card {
+  width: 100%;
+  background: #0c121e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.vm-top-accent {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #f59e0b 0%, #38bdf8 100%);
+}
+
+.vm-panel-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vm-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vm-panel-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.vm-panel-icon {
+  font-size: 22px;
+  color: #38bdf8;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.vm-panel-title {
+  margin: 0;
+  font-family: var(--smp-font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.vm-panel-desc {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--smp-text-muted, #8899b2);
+}
+
+.vm-eta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.vm-diagnostics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vm-diag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vm-diag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.vm-diag-ico {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.vm-diag-ico.amber,
+.vm-diag-state.amber {
+  color: #fbbf24;
+}
+
+.vm-diag-ico.sky,
+.vm-diag-state.sky {
+  color: #38bdf8;
+}
+
+.vm-diag-ico.green,
+.vm-diag-state.green {
+  color: #4ade80;
+}
+
+.vm-diag-state {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ── Quick Play IP Copy ── */
+.vm-connect-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vm-connect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vm-connect-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--smp-text-secondary, #a3b3c9);
+}
+
+.vm-connect-ports {
+  font-size: 11.5px;
+  color: var(--smp-text-muted, #8899b2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vm-copy-ip-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #080d16;
+  border: 1px solid rgba(24, 115, 211, 0.4);
+  color: #f8fafc;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.vm-copy-ip-btn:hover {
+  background: #0d1626;
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+.vm-copy-ip-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.vm-copy-ip-btn.copied {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.vm-ip-code {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.vm-copy-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.vm-copy-ip-btn.copied .vm-copy-action {
+  color: #4ade80;
+}
+
+@media (max-width: 920px) {
+  .vm-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .vm-hero-col {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .vote-maintenance-main {
+    padding: 96px 16px 56px;
+  }
+
+  .vm-panel-body {
+    padding: 20px 16px;
+  }
+
+  .vm-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vm-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-copy-ip-btn {
+    transition: none;
+  }
+}

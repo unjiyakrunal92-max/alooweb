@@ -36,9 +36,11 @@ import { fetchPlayers, getAvatarUrl } from '../utils/api';
 import {
   ACTIVE_AD,
   VOTE_LINKS,
+  VOTE_MAINTENANCE,
   TOP_VOTERS,
   VOTE_FAQS,
 } from '../data/voteData';
+import VoteMaintenance from '../components/VoteMaintenance';
 import {
   Badge,
   Button,
@@ -127,7 +129,9 @@ const Vote = () => {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (VOTE_MAINTENANCE.enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       const heroTl = gsap.timeline({
@@ -345,6 +349,10 @@ const Vote = () => {
     if (filterTab === 'voted') return Boolean(votedMap[link.id]);
     return true;
   });
+
+  if (VOTE_MAINTENANCE.enabled) {
+    return <VoteMaintenance config={VOTE_MAINTENANCE} onlineCount={onlineCount} />;
+  }
 
   return (
     <div ref={pageRef} className="landing-root vote-page">
