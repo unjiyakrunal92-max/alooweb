@@ -346,18 +346,18 @@ const Donators = () => {
           </p>
         </header>
 
-        {/* ════════ MONTHLY SERVER GOAL (REDESIGNED) ════════ */}
-        <section className="goal-showcase" aria-label="Monthly Server Funding Goal">
+        {/* ════════ TOTAL SERVER GOAL ════════ */}
+        <section className="goal-showcase" aria-label="Total Server Funding Goal">
           <div className="goal-split">
             <div className="goal-left-panel">
               <div className="goal-eyebrow-row">
                 <span className="goal-live-pill">
-                  <MdFlag /> Monthly Infrastructure Target
+                  <MdFlag /> Total Infrastructure Target
                 </span>
                 <span className="goal-pct-pill smp-mono">{displayedPercent}% Funded</span>
               </div>
 
-              <h2 className="goal-heading">Monthly Server Goal</h2>
+              <h2 className="goal-heading">Total Server Goal</h2>
               <p className="goal-lead">
                 Every rank and key bundle goes directly toward 24/7 Mumbai hosting, DDoS protection,
                 and community crate events.
@@ -368,7 +368,7 @@ const Donators = () => {
                   ₹{displayedRaised.toLocaleString('en-IN')}
                 </span>
                 <span className="goal-target smp-mono">
-                  of ₹{DONATION_GOAL.toLocaleString('en-IN')} goal
+                  of ₹{DONATION_GOAL.toLocaleString('en-IN')} total goal
                 </span>
               </div>
 
@@ -379,7 +379,7 @@ const Donators = () => {
                   aria-valuenow={Math.round(totalRaised)}
                   aria-valuemin={0}
                   aria-valuemax={DONATION_GOAL}
-                  aria-label="Monthly Server Goal Progress"
+                  aria-label="Total Server Goal Progress"
                 >
                   <div
                     className="goal-meter-fill"

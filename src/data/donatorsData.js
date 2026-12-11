@@ -1,4 +1,4 @@
-export const DONATION_GOAL = 5000;
+export const DONATION_GOAL = 10000;
 
 export const DONATORS = [
   {
@@ -6,6 +6,7 @@ export const DONATORS = [
     username: 'bhagadbilla',
     purchases: [
       { item: 'Aloo Rank', amount: 299, date: '2026-12-10' },
+      { item: 'Crate Keys', amount: 350, date: '2026-12-11' },
     ],
     tier: 'Aloo Supporter',
     badge: '👑 Aloo Rank',
