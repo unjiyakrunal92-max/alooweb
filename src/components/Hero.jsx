@@ -1,268 +1,111 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+﻿import { useEffect, useRef, useState } from 'react';
+import { FaDiscord } from 'react-icons/fa';
+import { MdCheck, MdContentCopy, MdDesktopWindows, MdPhoneAndroid, MdPlayArrow } from 'react-icons/md';
+import { fetchServerInfo } from '../utils/api';
 import '../styles/Hero.css';
-import {
-  MdContentCopy,
-  MdCheckCircle,
-  MdStorage,
-  MdGroups,
-  MdPersonPin,
-  MdPlayArrow,
-  MdLeaderboard,
-  MdDesktopWindows,
-  MdPhoneAndroid,
-  MdPublic,
-  MdEmojiEvents,
-  MdSatelliteAlt,
-  MdHowToVote,
-} from 'react-icons/md';
-import { fetchPlayers, fetchServerInfo } from '../utils/api';
-import CountUp from './CountUp';
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  Badge,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-} from './ui';
 
-const JAVA_IP = 'play.aloosmp.fun';
-const JAVA_PORT = '19140';
-const BEDROCK_IP = 'play.aloosmp.fun';
-const BEDROCK_PORT = '19132';
-const MAX_PLAYERS = 100;
+const address = 'play.aloosmp.fun';
+const editions = [
+  { name: 'Bedrock / PE', port: '19132', icon: <MdPhoneAndroid /> },
+  { name: 'Java Edition', port: '19140', icon: <MdDesktopWindows /> },
+];
 
-const Hero = () => {
-  const [copiedMode, setCopiedMode] = useState(null);
-  const [onlineCount, setOnlineCount] = useState(null);
-  const [totalPlayers, setTotalPlayers] = useState(null);
-  const [serverOnline, setServerOnline] = useState(null);
-  const [statsLoading, setStatsLoading] = useState(true);
+// Seven-row pixel lettering keeps the logo crisp at every size.
+const glyphs = {
+  A: '01110 11011 11011 11111 11011 11011 11011',
+  L: '11000 11000 11000 11000 11000 11111 11111',
+  O: '01110 11011 11011 11011 11011 11011 01110',
+  S: '01111 11000 11000 01110 00011 00011 11110',
+  M: '1100011 1110111 1111111 1101011 1100011 1100011 1100011',
+  P: '11110 11011 11011 11110 11000 11000 11000',
+};
+
+function pixelPath(word, offset) {
+  let path = '';
+  for (const letter of word) {
+    const rows = glyphs[letter].split(' ');
+    rows.forEach((row, y) => {
+      for (const run of row.matchAll(/1+/g)) {
+        path += 'M' + (offset + run.index) + ' ' + y + 'h' + run[0].length + 'v1H' + (offset + run.index) + 'Z';
+      }
+    });
+    offset += rows[0].length + 1;
+  }
+  return path;
+}
+
+const aloo = pixelPath('ALOO', 0);
+const smp = pixelPath('SMP', 25);
+
+function Wordmark() {
+  return (
+    <h1 aria-label="AlooSMP">
+      <svg viewBox="-1 -1 46 10" aria-hidden="true">
+        <path d={aloo+smp} stroke="#10170e" strokeWidth=".95" />
+        <g transform="translate(0 .52)" stroke="#10170e" strokeWidth=".9" paintOrder="stroke">
+          <path d={aloo} fill="#a96513" />
+          <path d={smp} fill="#859393" />
+        </g>
+        <path d={aloo} fill="#ffce48" />
+        <path d={smp} fill="#fffdf1" />
+      </svg>
+    </h1>
+  );
+}
+
+export default function Hero() {
+  const [edition, select] = useState(editions[0]);
+  const [feedback, report] = useState('');
+  const [online, setOnline] = useState(false);
+  const timer = useRef();
 
   useEffect(() => {
-    let cancelled = false;
-
-    Promise.allSettled([fetchPlayers(200), fetchServerInfo()])
-      .then(([playersResult, serverResult]) => {
-        if (cancelled) return;
-
-        if (playersResult.status === 'fulfilled') {
-          const players = playersResult.value;
-          setOnlineCount(players.filter((p) => p.is_online).length);
-          setTotalPlayers(players.length);
-        } else {
-          setOnlineCount(0);
-          setTotalPlayers(0);
-        }
-
-        if (serverResult.status === 'fulfilled') {
-          setServerOnline(serverResult.value.online === true);
-        } else {
-          setServerOnline(false);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setStatsLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    let active = true;
+    fetchServerInfo().then(info => { if (active) setOnline(info.online === true); });
+    return () => { active = false; clearTimeout(timer.current); };
   }, []);
 
-  const handleCopy = (text, mode) => {
-    navigator.clipboard.writeText(text);
-    setCopiedMode(mode);
-    setTimeout(() => setCopiedMode(null), 2200);
-  };
+  async function copy() {
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(address + ':' + edition.port);
+      report('Copied!');
+    } catch {
+      report('Select the address to copy it manually.');
+    }
+    timer.current = setTimeout(() => report(''), 3000);
+  }
 
   return (
-    <section className="hero-section">
-      <div className="hero-spotlight hero-spotlight-a" aria-hidden="true" />
-      <div className="hero-spotlight hero-spotlight-b" aria-hidden="true" />
-
-      <div className="smp-container hero-inner">
-        {/* ════ LEFT COLUMN ════ */}
-        <div className="hero-content">
-          <div className="hero-status-line">
-            <span className={`hero-live-dot ${serverOnline === false ? 'offline' : ''}`} />
-            <span>Season 5 — India&apos;s 24/7 Survival &amp; Cross-Play SMP</span>
+    <section className="valley">
+      <div className="valley-sparks" aria-hidden="true">
+        {Array.from({ length: 22 }, (_, i) => (
+          <i key={i} style={{ left: (i * 37 % 100) + '%', bottom: (i * 17 % 65) + '%', animationDelay: -i * .73 + 's' }} />
+        ))}
+      </div>
+      <div className="smp-container">
+        <div className="spawn">
+          <div className="season">Season 5 <span/> {online ? 'Server online' : 'Survival SMP'}</div>
+          <Wordmark />
+          <p>Build a base, trade with friends and survive together on India&apos;s 24/7 Minecraft server.</p>
+          <div className="edition" role="group" aria-label="Choose edition">
+            {editions.map(item => (
+              <button key={item.name} aria-pressed={edition === item} onClick={() => { select(item); report(''); }}>
+                {item.icon}{item.name}
+              </button>
+            ))}
           </div>
-
-          <h1 className="hero-title">
-            Survival Minecraft, built for India.
-          </h1>
-
-          <p className="hero-subtitle">
-            Play 24/7 on <strong className="smp-mono hero-inline-ip">play.aloosmp.fun</strong> across
-            Bedrock (Port 19132), Java (Port 19140), and PojavLauncher. Cracked and premium accounts
-            welcome with zero whitelist.
-          </p>
-
-          {/* Interactive @shadcn/tabs Quick-Connect Widget */}
-          <div className="hero-connect-panel">
-            <Tabs defaultValue="bedrock">
-              <TabsList aria-label="Minecraft Edition Connection">
-                <TabsTrigger value="bedrock">
-                  <MdPhoneAndroid /> Bedrock / PE (Main)
-                </TabsTrigger>
-                <TabsTrigger value="java">
-                  <MdDesktopWindows /> Java Edition
-                </TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="bedrock">
-                <div className="hero-ip-card">
-                  <div className="hero-ip-meta">
-                    <span className="hero-ip-label">Main Server · Bedrock / PE / Pojav (Recommended)</span>
-                    <div className="hero-ip-row">
-                      <code className="hero-ip-code smp-mono">{BEDROCK_IP}</code>
-                      <span className="hero-port-chip smp-mono">
-                        <MdStorage /> Port {BEDROCK_PORT}
-                      </span>
-                    </div>
-                  </div>
-                  <Button
-                    type="button"
-                    variant={copiedMode === 'bedrock' ? 'secondary' : 'primary'}
-                    size="md"
-                    onClick={() => handleCopy(`${BEDROCK_IP}:${BEDROCK_PORT}`, 'bedrock')}
-                  >
-                    {copiedMode === 'bedrock' ? <MdCheckCircle /> : <MdContentCopy />}
-                    {copiedMode === 'bedrock' ? 'Copied!' : 'Copy IP'}
-                  </Button>
-                </div>
-              </TabsContent>
-
-              <TabsContent value="java">
-                <div className="hero-ip-card">
-                  <div className="hero-ip-meta">
-                    <span className="hero-ip-label">Java Server Address</span>
-                    <div className="hero-ip-row">
-                      <code className="hero-ip-code smp-mono">{JAVA_IP}</code>
-                      <span className="hero-port-chip smp-mono">
-                        <MdStorage /> Port {JAVA_PORT}
-                      </span>
-                    </div>
-                  </div>
-                  <Button
-                    type="button"
-                    variant={copiedMode === 'java' ? 'secondary' : 'primary'}
-                    size="md"
-                    onClick={() => handleCopy(`${JAVA_IP}:${JAVA_PORT}`, 'java')}
-                  >
-                    {copiedMode === 'java' ? <MdCheckCircle /> : <MdContentCopy />}
-                    {copiedMode === 'java' ? 'Copied!' : 'Copy IP'}
-                  </Button>
-                </div>
-              </TabsContent>
-            </Tabs>
+          <div className="connect">
+            <code>{address}<span>:{edition.port}</span></code>
+            <button onClick={copy}>{feedback === 'Copied!' ? <><MdCheck/> Copied!</> : <><MdContentCopy/> Copy IP</>}</button>
           </div>
-
-          {/* Primary CTAs */}
-          <div className="hero-actions">
-            <Button variant="primary" size="lg" asChild>
-              <a href="#join">
-                <MdPlayArrow /> How to Join
-              </a>
-            </Button>
-            <Button variant="gold" size="lg" asChild>
-              <Link to="/vote">
-                <MdHowToVote /> Vote for Keys
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link to="/leaderboard">
-                <MdLeaderboard /> Leaderboard
-              </Link>
-            </Button>
+          <div role="status" className={feedback === 'Copied!' ? 'copy-success' : ''}>{feedback}</div>
+          <div className="spawn-actions">
+            <a href="#join"><MdPlayArrow/> How to join</a>
+            <a href="https://discord.gg/Ecf6UJq8MR" target="_blank" rel="noreferrer"><FaDiscord/> Join Discord</a>
           </div>
         </div>
-
-        {/* ════ RIGHT COLUMN — Live Telemetry Card ════ */}
-        <Card className="hero-telemetry-card">
-          <CardHeader className="hero-telemetry-header">
-            <div className="hero-telemetry-top">
-              <CardTitle as="h2">Live Server Status</CardTitle>
-              {statsLoading ? (
-                <Badge variant="default">Checking...</Badge>
-              ) : (
-                <Badge variant={serverOnline ? 'live' : 'default'}>
-                  <span className={`hero-live-dot ${serverOnline ? '' : 'offline'}`} />
-                  {serverOnline ? 'Online' : 'Offline'}
-                </Badge>
-              )}
-            </div>
-          </CardHeader>
-
-          <CardContent className="hero-telemetry-body">
-            <div className="hero-stat-list">
-              <div className="hero-stat-row">
-                <span className="hero-stat-label">
-                  <MdGroups /> Players Online
-                </span>
-                <span className="hero-stat-value live smp-mono">
-                  {statsLoading ? '...' : (
-                    <>
-                      <CountUp value={onlineCount} format={false} /> / {MAX_PLAYERS}
-                    </>
-                  )}
-                </span>
-              </div>
-
-              <div className="hero-stat-row">
-                <span className="hero-stat-label">
-                  <MdPersonPin /> Total Players
-                </span>
-                <span className="hero-stat-value accent smp-mono">
-                  {statsLoading ? '...' : <CountUp value={totalPlayers} suffix="+" />}
-                </span>
-              </div>
-
-              <div className="hero-stat-row">
-                <span className="hero-stat-label">
-                  <MdEmojiEvents /> Active Season
-                </span>
-                <span className="hero-stat-value">Season 5</span>
-              </div>
-
-              <div className="hero-stat-row">
-                <span className="hero-stat-label">
-                  <MdSatelliteAlt /> Network Node
-                </span>
-                <span className="hero-stat-value">Mumbai, India</span>
-              </div>
-            </div>
-
-            <div className="hero-platform-badges">
-              <Badge variant="live">
-                <MdPhoneAndroid /> Bedrock {BEDROCK_PORT} (Main)
-              </Badge>
-              <Badge variant="outline">
-                <MdDesktopWindows /> Java {JAVA_PORT}
-              </Badge>
-              <Badge variant="blue">
-                <MdPublic /> 1.16 – 26.x
-              </Badge>
-            </div>
-
-            <div className="hero-dev-strip">
-              <span className="hero-dev-tag">DEV</span>
-              <div className="hero-dev-copy">
-                <strong>Website by Krunal Patel</strong>
-                <span>AlooSMP Co-Owner &amp; Dev • Discord: ITZ_KRUNAL</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

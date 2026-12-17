@@ -11,8 +11,8 @@
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(6, 9, 17, 0.56);
-  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  background: color-mix(in srgb, var(--mc-obsidian) 56%, transparent);
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
 }
 
 .ht-popup-card {
@@ -20,9 +20,9 @@
   width: 100%;
   max-width: 400px;
   background:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(24, 115, 211, 0.22) 0%, transparent 70%),
-    linear-gradient(160deg, #151c2c 0%, #0d121d 100%);
-  border: 1px solid rgba(56, 189, 248, 0.42);
+    radial-gradient(ellipse 90% 50% at 50% 0%, color-mix(in srgb, var(--mc-pine) 22%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, var(--mc-stone) 0%, var(--mc-stone) 100%);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 42%, transparent);
   border-radius: 18px;
   padding: 20px 22px 22px;
   color: #ffffff;
@@ -30,7 +30,7 @@
   overflow: hidden;
   box-shadow:
     0 24px 56px rgba(0, 0, 0, 0.72),
-    0 0 32px rgba(24, 115, 211, 0.24);
+    0 0 32px color-mix(in srgb, var(--mc-pine) 24%, transparent);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
   outline: none;
   will-change: transform, opacity;
@@ -38,12 +38,12 @@
 
 .ht-popup-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.75);
+  border-color: color-mix(in srgb, var(--mc-grass) 75%, transparent);
 }
 
 .ht-popup-card:focus-visible {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+  border-color: var(--mc-grass);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mc-grass) 45%, transparent);
 }
 
 .ht-popup-beam {
@@ -52,7 +52,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #38bdf8, #fbbf24, transparent);
+  background: linear-gradient(90deg, transparent, var(--mc-grass), var(--mc-gold), transparent);
 }
 
 .ht-popup-close {
@@ -64,19 +64,19 @@
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
+  color: var(--mc-paper);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   z-index: 2;
 }
 
 .ht-popup-close:hover {
-  background: #1873d3;
-  border-color: #38bdf8;
+  background: var(--mc-pine);
+  border-color: var(--mc-grass);
   color: #ffffff;
   transform: scale(1.08);
 }
@@ -102,14 +102,14 @@
 }
 
 .ht-popup-brand span {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   font-style: italic;
   color: #ffffff;
 }
 
 .ht-popup-brand strong {
-  color: #38bdf8;
+  color: var(--mc-grass);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -118,9 +118,9 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  color: #fbbf24;
+  color: var(--mc-gold);
   background: rgba(251, 191, 36, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.32);
   padding: 2px 8px;
@@ -129,9 +129,9 @@
 
 .ht-popup-timer-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--mc-muted);
   background: rgba(255, 255, 255, 0.06);
   padding: 2px 8px;
   border-radius: 999px;
@@ -139,10 +139,10 @@
 
 .ht-popup-title {
   margin: 0 0 10px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 17px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.0625rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--mc-paper);
   line-height: 1.28;
   padding-right: 16px;
 }
@@ -153,21 +153,21 @@
   gap: 9px;
   padding: 10px 12px;
   border-radius: 11px;
-  background: rgba(24, 115, 211, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  font-size: 13px;
-  color: #e2e8f0;
+  background: color-mix(in srgb, var(--mc-pine) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 34%, transparent);
+  font-size: 0.8125rem;
+  color: var(--mc-paper);
   line-height: 1.38;
   margin-bottom: 14px;
 }
 
 .ht-popup-reward strong {
-  color: #fbbf24;
+  color: var(--mc-gold);
   font-weight: 700;
 }
 
 .ht-popup-reward-ic {
-  color: #38bdf8;
+  color: var(--mc-grass);
   font-size: 20px;
   flex-shrink: 0;
 }
@@ -181,9 +181,9 @@
 
 .ht-popup-code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--mc-paper);
   border: 1px dashed rgba(255, 255, 255, 0.38);
   background: rgba(255, 255, 255, 0.04);
   border-radius: 8px;
@@ -194,22 +194,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #1873d3 0%, #2589ff 100%);
+  background: linear-gradient(135deg, var(--mc-pine) 0%, var(--mc-grass) 100%);
   color: #ffffff;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 700;
   padding: 7px 15px;
   border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(24, 115, 211, 0.38);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--mc-pine) 38%, transparent);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ht-popup-card:hover .ht-popup-cta {
-  box-shadow: 0 8px 22px rgba(24, 115, 211, 0.55);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--mc-pine) 55%, transparent);
 }
 
 .ht-popup-arrow {
-  font-size: 15px;
+  font-size: 0.9375rem;
   transition: transform 0.2s ease;
 }
 
@@ -230,7 +230,7 @@
   height: 100%;
   width: 100%;
   transform-origin: left center;
-  background: linear-gradient(90deg, #1873d3, #38bdf8, #fbbf24);
+  background: linear-gradient(90deg, var(--mc-pine), var(--mc-grass), var(--mc-gold));
   will-change: transform;
 }
 
@@ -245,6 +245,6 @@
   }
 
   .ht-popup-title {
-    font-size: 15.5px;
+    font-size: 0.96875rem;
   }
 }

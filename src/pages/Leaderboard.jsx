@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
 import '../styles/LandingTheme.css';
 import '../styles/Leaderboard.css';
 import Footer from '../components/Footer';
@@ -89,9 +88,7 @@ const Leaderboard = () => {
   const [page, setPage] = useState(1);
   const [demoMode, setDemoMode] = useState(false);
 
-  const pageRef = useRef(null);
   const tableRef = useRef(null);
-  const rowsRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -115,58 +112,7 @@ const Leaderboard = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (loading || error || !pageRef.current) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const ctx = gsap.context(() => {
-      gsap.from('.lb-header', {
-        y: 16,
-        opacity: 0,
-        duration: 0.42,
-        ease: 'power3.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-      });
-
-      if (document.querySelector('.lb-podium')) {
-        gsap.from('.podium-card', {
-          y: 26,
-          scale: 0.97,
-          opacity: 0,
-          duration: 0.46,
-          stagger: 0.08,
-          ease: 'power3.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-        });
-      }
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, [loading, error]);
-
-  useEffect(() => {
-    if (loading || !rowsRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const rows = rowsRef.current.querySelectorAll('.lb-row');
-    if (!rows.length) return;
-
-    gsap.fromTo(
-      rows,
-      { y: 10, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.24,
-        stagger: 0.025,
-        ease: 'power2.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-      },
-    );
-  }, [loading, tab, page, search]);
 
   const onlineCount = players.filter((p) => p.is_online).length;
   const activeTabMeta = TABS.find((t) => t.id === tab) || TABS[0];
@@ -191,7 +137,7 @@ const Leaderboard = () => {
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
-    setTimeout(() => tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+    setTimeout(() => tableRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' }), 40);
   };
 
   const handleSearch = (e) => {
@@ -216,7 +162,7 @@ const Leaderboard = () => {
   }
 
   return (
-    <div ref={pageRef} className="landing-root lb-page">
+    <div className="landing-root lb-page">
       <div className="lb-inner">
         {demoMode && <DemoBanner />}
 
@@ -262,7 +208,6 @@ const Leaderboard = () => {
                     interactive
                     className={`podium-card rank-${r}`}
                   >
-                    <div className="podium-top-beam" aria-hidden="true" />
                     <CardContent className="podium-body">
                       <div className="podium-top-row">
                         <Badge variant={r === 1 ? 'gold' : r === 2 ? 'blue' : 'outline'}>
@@ -273,7 +218,7 @@ const Leaderboard = () => {
 
                       <Link to={`/profile/${p.username}`} className="podium-identity-link">
                         <div className={`podium-avatar-ring rank-${r}`}>
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getAvatarUrl(skin)}
                             alt={p.username}
                             className="podium-avatar-img"
@@ -375,7 +320,7 @@ const Leaderboard = () => {
               <span><MdAccessTime /> Playtime</span>
             </div>
 
-            <div className="lb-rows" ref={rowsRef}>
+            <div className="lb-rows">
               {loading ? (
                 Array.from({ length: PAGE_SIZE }).map((_, i) => (
                   <SkeletonRow key={i} index={i} />
@@ -396,7 +341,7 @@ const Leaderboard = () => {
 
                       <div className="lb-player">
                         <div className="lb-avatar-wrap">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getAvatarUrl(safeSkinKey(p.username))}
                             alt={p.username}
                             className="lb-avatar-img"

@@ -32,28 +32,28 @@
 }
 
 .landing-root {
-  --smp-bg-base: #0b0e14;
-  --smp-bg-elevated: #111622;
-  --smp-surface-card: #151b28;
-  --smp-surface-hover: #1b2334;
+  --smp-bg-base: var(--mc-obsidian);
+  --smp-bg-elevated: var(--mc-stone);
+  --smp-surface-card: var(--mc-stone);
+  --smp-surface-hover: var(--mc-stone);
   --smp-border-subtle: rgba(255, 255, 255, 0.08);
   --smp-border-strong: rgba(255, 255, 255, 0.14);
-  --smp-border-accent: rgba(24, 115, 211, 0.45);
+  --smp-border-accent: color-mix(in srgb, var(--mc-pine) 45%, transparent);
 
-  --smp-brand-primary: #1873d3;
-  --smp-brand-bright: #2589ff;
-  --smp-brand-sky: #38bdf8;
-  --smp-status-live: #22c55e;
+  --smp-brand-primary: var(--mc-pine);
+  --smp-brand-bright: var(--mc-grass);
+  --smp-brand-sky: var(--mc-grass);
+  --smp-status-live: var(--mc-grass);
   --smp-accent-gold: #f59e0b;
   --smp-accent-anarchy: #ff6b1a;
 
   /* WCAG AA Compliant Text Palette */
-  --smp-text-primary: #f8fafc;
-  --smp-text-secondary: #a3b3c9;
-  --smp-text-muted: #8899b2;
+  --smp-text-primary: var(--mc-paper);
+  --smp-text-secondary: var(--mc-muted);
+  --smp-text-muted: var(--mc-muted);
 
   /* Font Pairing + Metric-Matched Fallbacks */
-  --smp-font-display: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  --smp-font-display: 'Plus Jakarta Sans', 'Space Grotesk Fallback', system-ui, sans-serif;
   --smp-font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   --smp-font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 
@@ -143,7 +143,7 @@
 }
 
 .smp-section-title span {
-  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
+  background: linear-gradient(115deg, var(--mc-grass), var(--mc-gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -170,4 +170,62 @@
   .smp-section-header {
     margin-bottom: 32px;
   }
+}
+/* Shared woodland palette */
+body .landing-root {
+  --smp-bg-base: var(--mc-obsidian);
+  --smp-bg-elevated: #10201b;
+  --smp-surface-card: #152822;
+  --smp-surface-hover: #20392e;
+  --smp-brand-primary: var(--mc-forest);
+  --smp-brand-bright: #71da89;
+  --smp-brand-sky: var(--mc-grass);
+  --smp-accent-gold: var(--mc-gold);
+  --smp-text-secondary: #bfd0c7;
+  --smp-text-muted: #9db5a8;
+  --smp-border-accent: #8bc85880;
+  --smp-font-display: var(--mc-body), system-ui, sans-serif;
+  background-color: var(--mc-obsidian);
+}
+#main-content > .landing-root:not(.home-world) {
+  background-image: linear-gradient(#071510bc,var(--mc-obsidian) 440px),url('/valley.webp');
+  background-position: top center;
+  background-size: 100% 100%, max(1100px,100%) auto;
+  background-repeat: no-repeat;
+
+}
+.home-world > section:not(.valley) { background-color: #0c1916; }
+.home-world > section:nth-child(even):not(.valley) { background-color: #10211b; }
+
+/* The trail from spawn to the community */
+.home-world .join-cta-box {
+  background:linear-gradient(95deg,#06170ef7,#09151190),url('/valley.webp') center 65% / cover;
+  border:1px solid #b8ed6359;
+  box-shadow:var(--shadow-card);
+}
+.home-world .join-step-num { font:700 2rem var(--mc-pixel); color:var(--mc-gold) }
+.home-world .join-step-card {
+  background:linear-gradient(135deg,#203b29,#0d1915);
+
+}
+.home-world .feature-card { overflow:hidden; background:#12231d; border:1px solid var(--mc-edge) }
+.home-world .feature-card::before {
+  content:"";
+  display:block;
+  height:clamp(100px,10vw,155px);
+  background:linear-gradient(transparent 45%,#12231d),var(--tile,url('/valley.webp')) center / cover;
+}
+.home-world .feature-card:nth-child(2) { --tile:url('/rank-shop.webp') }
+.home-world .feature-card:nth-child(3) { --tile:url('/worlds.webp') }
+.home-world .feature-card:nth-child(4) { --tile:url('/worlds.webp'); }
+.home-world .feature-card:nth-child(4)::before { background-position:center bottom }
+.home-world .feature-card:nth-child(5) { --tile:url('/vote-workshop.webp') }
+.home-world .feature-card:nth-child(6) { --tile:url('/worlds.webp') }
+.home-world .feature-card:nth-child(6)::before { background-position:center top }
+.home-world .feature-card-inner { position:relative; margin-top:-42px }
+.home-world .feature-icon-wrap { background:var(--mc-obsidian); box-shadow:var(--shadow-key) }
+.home-world .feature-card-top .ui-badge { background:var(--mc-obsidian); color:var(--mc-gold) }
+.home-world > .discord-section {
+  background:linear-gradient(90deg,#071710f7,#07171093),url('/valley.webp') center 47% / cover;
+
 }

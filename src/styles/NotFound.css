@@ -1,0 +1,22 @@
+.lost-block {
+  min-height: 74vh;
+  padding: 64px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  background: linear-gradient(#03130dd1,#091511f5),url('/valley.webp') center/cover;
+}
+.lost-code {
+  display: flex;
+  align-items: center;
+  color: var(--mc-gold);
+  font: 700 clamp(5rem,16vw,11rem)/1 var(--mc-pixel);
+  text-shadow: 0 7px var(--mc-dirt);
+}
+.lost-code svg { width: .85em; filter: drop-shadow(0 6px 0 #0006); }
+#main-content .lost-block h1 { font-size: clamp(1.65rem,4vw,3rem); }
+.lost-block h1 span { position: absolute; clip-path: inset(50%); }
+.lost-block p { max-width: 44ch; color: var(--mc-muted); line-height: 1.65; }

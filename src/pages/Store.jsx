@@ -1,6 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState } from 'react';
 import '../styles/LandingTheme.css';
 import '../styles/Store.css';
 import Footer from '../components/Footer';
@@ -12,18 +10,6 @@ import {
   MdLocalOffer,
   MdAttachMoney,
   MdAcUnit,
-  MdEdit,
-  MdRestaurant,
-  MdDeleteOutline,
-  MdHome,
-  MdCardGiftcard,
-  MdHealing,
-  MdBuild,
-  MdFlightTakeoff,
-  MdRadar,
-  MdInventory2,
-  MdWbSunny,
-  MdStar,
   MdPublic,
   MdAutoAwesome,
   MdWorkspacePremium,
@@ -69,7 +55,6 @@ import {
   PixelCoin,
 } from '../components/ui/PixelIcons';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const RANK_ICON_MAP = {
   banana: <PixelBanana />,
@@ -83,23 +68,6 @@ const KEY_ICON_MAP = {
   gem: <PixelGem />,
   chest: <PixelChest />,
   spark: <PixelSpark />,
-};
-
-const PERK_ICON_MAP = {
-  check: <MdCheckCircle />,
-  edit: <MdEdit />,
-  feed: <MdRestaurant />,
-  disposal: <MdDeleteOutline />,
-  home: <MdHome />,
-  kit: <MdCardGiftcard />,
-  heal: <MdHealing />,
-  craft: <MdBuild />,
-  fly: <MdFlightTakeoff />,
-  near: <MdRadar />,
-  echest: <MdInventory2 />,
-  ptime: <MdWbSunny />,
-  auto: <MdAutoAwesome />,
-  star: <MdStar />,
 };
 
 const BENEFIT_ICON_MAP = {
@@ -117,183 +85,15 @@ const Store = () => {
     fortune: 0,
   });
 
-  const pageRef = useRef(null);
-  const progressBarRef = useRef(null);
-  const keyCtaRefs = useRef({});
-  const isFirstTabSwitch = useRef(true);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const ctx = gsap.context(() => {
-      if (progressBarRef.current) {
-        gsap.to(progressBarRef.current, {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pageRef.current,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.2,
-          },
-        });
-      }
-
-      const heroTl = gsap.timeline({
-        defaults: { ease: 'power3.out', force3D: true },
-      });
-
-      heroTl
-        .from('.store-hero-badges > *', {
-          y: 12,
-          opacity: 0,
-          duration: 0.36,
-          stagger: 0.05,
-          clearProps: 'transform,opacity',
-        })
-        .from(
-          ['.store-title', '.store-sub', '.store-pixel-showcase', '.store-tabs-wrap'],
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.44,
-            stagger: 0.06,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.22',
-        );
-
-      gsap.to('.store-pixel-float', {
-        y: -5,
-        duration: 2.4,
-        stagger: { each: 0.22, from: 'center' },
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        force3D: true,
-      });
-
-      gsap.utils.toArray('.store-sec-header').forEach((header) => {
-        gsap.from(header, {
-          y: 18,
-          opacity: 0,
-          duration: 0.44,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: header,
-            start: 'top 90%',
-            once: true,
-          },
-        });
-      });
-
-      if (document.querySelector('.ranks-grid')) {
-        gsap.from('.rank-card', {
-          y: 24,
-          scale: 0.98,
-          opacity: 0.25,
-          duration: 0.48,
-          stagger: 0.06,
-          ease: 'power3.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.ranks-grid',
-            start: 'top 96%',
-            once: true,
-          },
-        });
-      }
-
-      if (document.querySelector('.keys-grid')) {
-        gsap.from('.key-card', {
-          y: 24,
-          scale: 0.98,
-          opacity: 0.25,
-          duration: 0.46,
-          stagger: 0.06,
-          ease: 'power3.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.keys-grid',
-            start: 'top 96%',
-            once: true,
-          },
-        });
-      }
-
-      gsap.utils
-        .toArray(['.store-compare-card', '.global-perks-card', '.store-faq-card'])
-        .forEach((block) => {
-          gsap.from(block, {
-            y: 20,
-            opacity: 0.25,
-            duration: 0.44,
-            ease: 'power2.out',
-            force3D: true,
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: block,
-              start: 'top 97%',
-              once: true,
-            },
-          });
-        });
-
-      ScrollTrigger.refresh();
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    if (isFirstTabSwitch.current) {
-      isFirstTabSwitch.current = false;
-      return;
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !pageRef.current) {
-      return;
-    }
-
-    const targets = pageRef.current.querySelectorAll('.rank-card, .key-card');
-    if (!targets.length) return;
-
-    gsap.fromTo(
-      targets,
-      { y: 18, scale: 0.98, opacity: 0 },
-      {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.34,
-        stagger: 0.045,
-        ease: 'power2.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-      },
-    );
-  }, [activeTab]);
-
   const handleSelectBundle = (tierId, bIdx) => {
     setSelectedBundles((prev) => ({ ...prev, [tierId]: bIdx }));
-    const btn = keyCtaRefs.current[tierId];
-    if (btn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.fromTo(
-        btn,
-        { scale: 0.96 },
-        { scale: 1, duration: 0.3, ease: 'back.out(2)', force3D: true, clearProps: 'transform' },
-      );
-    }
   };
 
   return (
-    <div className="landing-root store-page" ref={pageRef}>
+    <div className="landing-root store-page">
       {/* Smooth Scrubbed Top Scroll Progress Bar */}
       <div className="store-scroll-track" aria-hidden="true">
-        <div className="store-scroll-bar" ref={progressBarRef} />
+        <div className="store-scroll-bar" />
       </div>
 
       <div className="store-ambient-bg" aria-hidden="true" />
@@ -306,7 +106,7 @@ const Store = () => {
               <MdStorefront /> AlooSMP Official Store
             </Badge>
             <Badge variant="blue">
-              <RiDiscordFill /> Instant Discord Ticket Delivery
+              <RiDiscordFill /> Discord checkout
             </Badge>
             <Badge variant="live">
               <PixelCoin /> Java 19140 · Bedrock 19132
@@ -318,29 +118,8 @@ const Store = () => {
           </h1>
 
           <p className="store-sub">
-            Unlock flight, extra homes, starting cash, shards, and crate keys on{' '}
-            <strong>AlooSMP</strong>. Clicking any purchase button opens our official{' '}
-            <strong>Discord</strong> to complete your order safely.
+            Compare monthly perks or pick a key bundle. Choose Buy to open a store ticket on Discord.
           </p>
-
-          {/* Pixel Icon Showcase Strip */}
-          <div className="store-pixel-showcase" aria-hidden="true">
-            <span className="sps-chip yellow store-pixel-float">
-              <PixelBanana /> Banana
-            </span>
-            <span className="sps-chip rose store-pixel-float">
-              <PixelSword /> Warrior
-            </span>
-            <span className="sps-chip sky store-pixel-float">
-              <PixelCrown /> Champion
-            </span>
-            <span className="sps-chip gold store-pixel-float">
-              <PixelStarCrown /> Aloo VIP
-            </span>
-            <span className="sps-chip emerald store-pixel-float">
-              <PixelKey /> Crates
-            </span>
-          </div>
 
           <div className="store-tabs-wrap">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -385,10 +164,9 @@ const Store = () => {
                   className={`rank-card ${rank.featured ? 'featured' : ''}`}
                   style={{ '--rank-accent': rank.accent }}
                 >
-                  <div className="rank-top-beam" aria-hidden="true" />
                   {rank.featured && (
                     <Badge variant="gold" className="rank-popular-ribbon">
-                      <PixelSpark /> Best Value
+                      <PixelSpark /> Most Popular
                     </Badge>
                   )}
 
@@ -432,7 +210,7 @@ const Store = () => {
                           key={perk.text}
                           className={`rank-perk-item ${perk.inherited ? 'inherited' : ''}`}
                         >
-                          <span className="rank-perk-icon">{PERK_ICON_MAP[perk.iconKey]}</span>
+                          <span className="rank-perk-icon"><MdCheckCircle aria-hidden="true" /></span>
                           <span>{perk.text}</span>
                         </li>
                       ))}
@@ -445,7 +223,7 @@ const Store = () => {
                     >
                       <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
                         <RiDiscordFill />
-                        Buy {rank.name} — ₹{rank.price}
+                        Buy {rank.name.replace(' Rank', '')} · ₹{rank.price}
                         <MdOpenInNew />
                       </a>
                     </Button>
@@ -573,7 +351,6 @@ const Store = () => {
                     className="key-card"
                     style={{ '--key-accent': keyTier.accent }}
                   >
-                    <div className="key-top-beam" aria-hidden="true" />
                     <CardHeader className="key-header">
                       <div className="key-icon-box">{KEY_ICON_MAP[keyTier.iconKey]}</div>
                       <div>
@@ -588,6 +365,7 @@ const Store = () => {
                           <button
                             key={bundle.count}
                             type="button"
+                            aria-pressed={activeBundleIdx === bIdx}
                             className={`key-bundle-row ${activeBundleIdx === bIdx ? 'selected' : ''}`}
                             onClick={() => handleSelectBundle(keyTier.id, bIdx)}
                           >
@@ -600,9 +378,6 @@ const Store = () => {
                       </div>
 
                       <div
-                        ref={(el) => {
-                          keyCtaRefs.current[keyTier.id] = el;
-                        }}
                       >
                         <Button asChild variant="primary" className="key-buy-btn">
                           <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
@@ -626,8 +401,8 @@ const Store = () => {
             <div className="scc-title-row">
               <MdHelpOutline className="scc-icon" />
               <div>
-                <CardTitle>Store Questions &amp; Delivery Info</CardTitle>
-                <CardDescription>Everything you need to know before ordering</CardDescription>
+                <CardTitle>Store FAQ</CardTitle>
+                <CardDescription>Ordering, delivery and cross-play</CardDescription>
               </div>
             </div>
           </CardHeader>
@@ -642,6 +417,18 @@ const Store = () => {
             </Accordion>
           </CardContent>
         </Card>
+        <section className="shop-support">
+          <PixelChest />
+          <div>
+            <h2>Need help?</h2>
+            <p>Ask about a rank or check an order with the AlooSMP team.</p>
+          </div>
+          <Button asChild size="lg">
+            <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">
+              <RiDiscordFill /> Join Discord <MdOpenInNew />
+            </a>
+          </Button>
+        </section>
       </div>
 
       <Footer />

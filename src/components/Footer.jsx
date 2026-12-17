@@ -1,3 +1,4 @@
+import CopyButton from './CopyButton';
 import { Link } from 'react-router-dom';
 import '../styles/Footer.css';
 import {
@@ -38,10 +39,7 @@ const Footer = () => {
             &amp; Bedrock cross-play with live leaderboards and zero whitelist.
           </p>
 
-          <div className="footer-ip-pill">
-            <MdDns />
-            <span>play.aloosmp.fun</span>
-          </div>
+          <CopyButton label="play.aloosmp.fun" />
 
           <div className="footer-socials">
             <a
@@ -134,7 +132,7 @@ const Footer = () => {
       {/* ── Bottom Bar ── */}
       <div className="footer-bottom">
         <p className="footer-copy">
-          © 2026 <span>AlooSMP</span> · Not affiliated with Mojang or Microsoft · Made in India
+          © 2026 <span>AlooSMP</span> · Not affiliated with Mojang or Microsoft · Made in India by Krunal Patel (ITZ_KRUNAL)
         </p>
         <ul className="footer-bottom-links">
           <li><Link to="/rules">Rules</Link></li>

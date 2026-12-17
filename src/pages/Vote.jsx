@@ -1,18 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/LandingTheme.css';
 import '../styles/Vote.css';
 import Footer from '../components/Footer';
-import voteCharImg from '../assets/vote-character.png';
-import voteProImg from '../assets/vote-pro-character.png';
+import VoteClock from '../components/VoteClock';
+import { voteDay } from '../utils/voteDay';
+import { PixelCoin, PixelKey, PixelGem } from '../components/ui/PixelIcons';
 import {
   MdHowToVote,
   MdOpenInNew,
   MdContentCopy,
   MdCheckCircle,
-  MdStar,
   MdCardGiftcard,
   MdStorefront,
   MdLeaderboard,
@@ -62,23 +60,18 @@ import {
 } from '../components/ui';
 
 const VOTE_REWARDS = [
-  { icon: <MdAttachMoney />, label: '5k Server Money', desc: 'Instant in-game cash deposited per vote' },
-  { icon: <MdKey />, label: '1x Vote Crate Key', desc: 'Open vote crates at spawn for rare loot' },
-  { icon: <MdBolt />, label: '+250 Level XP', desc: 'Level up faster & unlock server perks' },
-  { icon: <MdDiamond />, label: 'Rank Voucher Chance', desc: 'Bonus rare drop roll for active voters' },
+  { icon: <PixelCoin />, label: '5k Server Money', desc: 'Instant in-game cash deposited per vote' },
+  { icon: <PixelKey />, label: '1x Vote Crate Key', desc: 'Open vote crates at spawn for rare loot' },
+  { icon: <PixelGem />, label: 'Rank Voucher Chance', desc: 'Bonus rare drop roll for active voters' },
 ];
 
 const SERVER_HOST = 'play.aloosmp.fun';
 const JAVA_PORT = '19140';
 const BEDROCK_PORT = '19132';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const Vote = () => {
-  const pageRef = useRef(null);
   const trackerRef = useRef(null);
-  const voteGridRef = useRef(null);
-  const isFirstFilterRender = useRef(true);
 
   const [copiedId, setCopiedId] = useState(null);
   const [promoCopied, setPromoCopied] = useState(false);
@@ -87,7 +80,7 @@ const Vote = () => {
   const [toastMessage, setToastMessage] = useState('');
   const [showToast, setShowToast] = useState(false);
   const [filterTab, setFilterTab] = useState('all');
-  const [onlineCount, setOnlineCount] = useState(38);
+  const [onlineCount, setOnlineCount] = useState(null);
 
   const [username, setUsername] = useState(() => {
     try {
@@ -106,13 +99,26 @@ const Vote = () => {
     }
   });
 
-  const [votedMap, setVotedMap] = useState(() => {
+  const [day, setDay] = useState(() => voteDay().day);
+  const [checklist, setChecklist] = useState(() => {
     try {
-      return JSON.parse(sessionStorage.getItem('aloosmp_voted_map') || '{}');
+      return JSON.parse(localStorage.getItem('aloosmp_vote_checklist')) || {};
     } catch {
       return {};
     }
   });
+  const votedMap = checklist.day === day ? checklist.opened || {} : {};
+
+  function saveChecklist(opened) {
+    const next = { day: voteDay().day, opened };
+    setDay(next.day);
+    setChecklist(next);
+    try {
+      localStorage.setItem('aloosmp_vote_checklist', JSON.stringify(next));
+    } catch {
+      // Keep tracking in memory when storage is blocked.
+    }
+  }
 
   useEffect(() => {
     let mounted = true;
@@ -120,125 +126,13 @@ const Vote = () => {
       .then((players) => {
         if (!mounted) return;
         const count = players.filter((p) => p.is_online).length;
-        if (count > 0) setOnlineCount(count);
+        setOnlineCount(count);
       })
       .catch(() => {});
     return () => {
       mounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (VOTE_MAINTENANCE.enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined;
-    }
-
-    const ctx = gsap.context(() => {
-      const heroTl = gsap.timeline({
-        defaults: { ease: 'power3.out', force3D: true },
-      });
-
-      heroTl
-        .from('.vhb-badges > *', {
-          y: 12,
-          opacity: 0,
-          duration: 0.36,
-          stagger: 0.05,
-          clearProps: 'transform,opacity',
-        })
-        .from(
-          ['.vote-title', '.vote-desc', '.vote-ign-prep-card'],
-          {
-            y: 16,
-            opacity: 0,
-            duration: 0.42,
-            stagger: 0.06,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.22',
-        )
-        .from(
-          ['.vhb-character-stage', '.vhb-tracker-card'],
-          {
-            y: 18,
-            scale: 0.97,
-            opacity: 0,
-            duration: 0.48,
-            stagger: 0.08,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.35',
-        );
-
-      gsap.to('.vhb-char-img', {
-        y: -7,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        force3D: true,
-      });
-
-      gsap.to('.vpro-char-img', {
-        y: -5,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        force3D: true,
-      });
-
-      gsap.utils
-        .toArray(['.vote-partner-card', '.vote-hub-card', '.vote-rewards-section', '.vote-sidebar-card'])
-        .forEach((sectionEl) => {
-          gsap.from(sectionEl, {
-            y: 18,
-            opacity: 0.25,
-            duration: 0.42,
-            ease: 'power2.out',
-            force3D: true,
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionEl,
-              start: 'top 97%',
-              once: true,
-            },
-          });
-        });
-
-      ScrollTrigger.refresh();
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    if (isFirstFilterRender.current) {
-      isFirstFilterRender.current = false;
-      return;
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !voteGridRef.current) {
-      return;
-    }
-
-    const cards = voteGridRef.current.querySelectorAll('.vote-site-card');
-    if (!cards.length) return;
-
-    gsap.fromTo(
-      cards,
-      { y: 12, scale: 0.985, opacity: 0 },
-      {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.28,
-        stagger: 0.022,
-        ease: 'power2.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-      },
-    );
-  }, [filterTab]);
 
   const triggerToast = (msg) => {
     setToastMessage(msg);
@@ -310,39 +204,43 @@ const Vote = () => {
     setTimeout(() => setPromoCopied(false), 2400);
   };
 
-  const handleVoteClick = (id) => {
-    const updated = { ...votedMap, [id]: true };
-    setVotedMap(updated);
-    try {
-      sessionStorage.setItem('aloosmp_voted_map', JSON.stringify(updated));
-    } catch {
-      // ignore
+  const handleVoteClick = (id, event) => {
+    const opened = voteDay().day === day ? votedMap : {};
+    saveChecklist({ ...opened, [id]: true });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const box = event.currentTarget.getBoundingClientRect();
+      const burst = document.createElement('div');
+      burst.className = 'vote-burst';
+      burst.setAttribute('aria-hidden', 'true');
+      burst.style.left = (box.left + box.width / 2) + 'px';
+      burst.style.top = (box.top + box.height / 2) + 'px';
+      document.body.append(burst);
+      for (let i = 0; i < 32; i++) {
+        const bit = document.createElement('i');
+        bit.style.setProperty('--dx', (Math.random() - .5) * 320 + 'px');
+        bit.style.setProperty('--dy', -(40 + Math.random() * 135) + 'px');
+        burst.append(bit);
+      }
+      setTimeout(() => burst.remove(), 1200);
     }
     if (trackerRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.fromTo(
-        trackerRef.current,
-        { scale: 0.98 },
-        { scale: 1, duration: 0.34, ease: 'back.out(2)', force3D: true, clearProps: 'transform' },
+      trackerRef.current.animate?.(
+        [{ transform: 'scale(.99)' }, { transform: 'scale(1)' }],
+        { duration: 180, easing: 'ease-out' },
       );
     }
   };
 
   const handleResetProgress = () => {
-    setVotedMap({});
+    saveChecklist({});
     setFilterTab('all');
-    try {
-      sessionStorage.removeItem('aloosmp_voted_map');
-    } catch {
-      // ignore
-    }
-    triggerToast('Session vote checkmarks cleared.');
+    triggerToast('Daily checklist cleared.');
   };
 
   const votedCount = VOTE_LINKS.filter((link) => Boolean(votedMap[link.id])).length;
   const remainingCount = VOTE_LINKS.length - votedCount;
   const progressPct = Math.round((votedCount / VOTE_LINKS.length) * 100);
   const earnedCashK = votedCount * 5;
-  const earnedXp = votedCount * 250;
 
   const filteredLinks = VOTE_LINKS.filter((link) => {
     if (filterTab === 'remaining') return !votedMap[link.id];
@@ -355,50 +253,45 @@ const Vote = () => {
   }
 
   return (
-    <div ref={pageRef} className="landing-root vote-page">
-      <div className="vote-ambient-bg" aria-hidden="true" />
+    <div className="landing-root vote-page voting-open">
+      <section className="loot-hero" aria-labelledby="loot-title">
+        <img src="/vote-workshop.webp" alt="" fetchPriority="high" className="loot-scene" />
+        <div className="loot-glints" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <i key={i} style={{ left: (i * 37 % 100) + '%', animationDelay: -i * .57 + 's' }} />
+          ))}
+        </div>
+        <div className="loot-copy">
+          <div className="loot-label"><PixelKey /> Daily vote rewards</div>
+          <h1 id="loot-title">Vote for <span>AlooSMP</span></h1>
+          <p>Earn 5k cash and a crate key for every vote. Vote on all {VOTE_LINKS.length} sites for the full haul.</p>
+          <div className="loot-total">
+            <span><PixelCoin /> 55k cash</span>
+            <span><PixelKey /> 11 vote keys</span>
+          </div>
+          <div className="loot-actions">
+            <Button asChild size="lg">
+              <a href="#vote-sites"><MdHowToVote /> Vote now <MdArrowForward /></a>
+            </Button>
+            <a href="#vote-setup">Set up username</a>
+          </div>
+        </div>
+      </section>
 
       <div className="vote-inner">
-        {/* ════════ COMMAND HERO + IGN PREP + LIVE TRACKER ════════ */}
-        <section className="vote-hero-card">
+        <section className="vote-hero-card" id="vote-setup" aria-label="Username and daily checklist">
           <div className="vhb-left">
-            <div className="vhb-badges">
-              <Badge variant="gold">
-                <MdStar /> Vote &amp; Earn Daily
-              </Badge>
-              <Badge variant="live">
-                <span className="vhb-live-dot" />
-                {onlineCount} Online Now
-              </Badge>
-              <Badge variant="blue">
-                <MdDns /> Bedrock {BEDROCK_PORT} (Main) · Java {JAVA_PORT}
-              </Badge>
-            </div>
-
-            <h1 className="vote-title">
-              Vote for <span>AlooSMP</span> &amp; Claim Daily Crate Keys
-            </h1>
-
-            <p className="vote-desc">
-              Complete all <strong className="smp-mono">{VOTE_LINKS.length}</strong> verified vote sites
-              every day to unlock <strong className="vote-gold-text">55k Cash</strong>,{' '}
-              <strong className="vote-gold-text">11 Vote Keys</strong>, and{' '}
-              <strong className="vote-sky-text">+2,750 Level XP</strong> — credited automatically
-              in-game within 60 seconds.
-            </p>
-
-            {/* Interactive IGN & Edition Prep Box */}
             <Card className="vote-ign-prep-card">
               <CardContent className="vote-ign-prep-body">
                 <div className="vip-top-row">
                   <div className="vip-identity">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getAvatarUrl(avatarLookup)}
                       alt={avatarLookup}
                       className="vip-avatar"
                     />
                     <div>
-                      <span className="vip-label">Step 1 · Prepare Your Username</span>
+                      <span className="vip-label">Step 1 · Your Minecraft name</span>
                       <div className="vip-formatted-row">
                         <code className="vip-formatted-code smp-mono">{formattedIgn}</code>
                         {edition === 'bedrock' && (
@@ -446,15 +339,6 @@ const Vote = () => {
           </div>
 
           <div className="vhb-right">
-            <div className="vhb-character-stage">
-              <div className="vhb-halo" aria-hidden="true" />
-              <img
-                src={voteCharImg}
-                alt="AlooSMP Vote Champion"
-                className="vhb-char-img"
-              />
-            </div>
-
             <div ref={trackerRef}>
               <Card className="vhb-tracker-card">
               <CardContent className="vhb-tracker-body">
@@ -462,7 +346,7 @@ const Vote = () => {
                   <div className="vtc-title-wrap">
                     <MdHowToVote className="vtc-icon" />
                     <div>
-                      <span className="vtc-label">Daily Sweep Progress</span>
+                      <span className="vtc-label">Sites opened today</span>
                       <div className="vtc-count smp-mono">
                         {votedCount} <span>/ {VOTE_LINKS.length} sites</span>
                       </div>
@@ -475,6 +359,7 @@ const Vote = () => {
 
                 <Progress value={votedCount} max={VOTE_LINKS.length} />
 
+                <small>Potential rewards from opened sites</small>
                 <div className="vtc-earnings">
                   <div className="vtc-earn-pill">
                     <MdAttachMoney />
@@ -484,11 +369,8 @@ const Vote = () => {
                     <MdKey />
                     <span className="smp-mono">{votedCount} / 11 Keys</span>
                   </div>
-                  <div className="vtc-earn-pill">
-                    <MdBolt />
-                    <span className="smp-mono">+{earnedXp} XP</span>
-                  </div>
                 </div>
+                <VoteClock onDayChange={setDay} />
               </CardContent>
             </Card>
             </div>
@@ -498,6 +380,157 @@ const Vote = () => {
         {/* ════════ MAIN WORKSPACE (Vote Links + Sticky Sidebar) ════════ */}
         <div className="vote-layout">
           <div className="vote-main-col">
+            <Card id="vote-sites" className="vote-hub-card">
+              <CardHeader className="vhc-header">
+                <div className="vhc-header-top">
+                  <div>
+                    <CardTitle>Step 2 · Choose a site</CardTitle>
+                    <CardDescription>
+                      Finish your vote on the site that opens. This checklist tracks visits, not confirmed votes.
+                    </CardDescription>
+                  </div>
+                  {votedCount > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleResetProgress}
+                    >
+                      <MdRestartAlt /> Clear checklist
+                    </Button>
+                  )}
+                </div>
+
+                <Tabs value={filterTab} onValueChange={setFilterTab} className="vhc-filter-tabs">
+                  <TabsList>
+                    <TabsTrigger value="all">
+                      All Sites ({VOTE_LINKS.length})
+                    </TabsTrigger>
+                    <TabsTrigger value="remaining">
+                      Remaining ({remainingCount})
+                    </TabsTrigger>
+                    <TabsTrigger value="voted">
+                      <MdDoneAll /> Opened ({votedCount})
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value={filterTab} className="vhc-tabs-content">
+                    {filteredLinks.length > 0 ? (
+                      <div className="vote-links-grid">
+                        {filteredLinks.map((link) => {
+                          const isVoted = Boolean(votedMap[link.id]);
+                          const isCopied = copiedId === link.id;
+
+                          return (
+                            <div
+                              key={link.id}
+                              className={`vote-site-card ${isVoted ? 'voted' : ''}`}
+                            >
+                              <div className="vsite-top">
+                                <div className="vsite-identity">
+
+                                  <span className="vsite-num">{String(link.id).padStart(2, '0')}</span>
+                                  <div>
+                                    <div className="vsite-name-row">
+                                      <h3 className="vsite-name">{link.site}</h3>
+                                      {isVoted && (
+                                        <Badge variant="live">
+                                          <MdCheckCircle /> Opened
+                                        </Badge>
+                                      )}
+                                    </div>
+                                    <span className="vsite-domain smp-mono">{link.domain}</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="vsite-reward-bar">
+                                <span><PixelCoin /> 5k cash</span>
+                                <span><PixelKey /> 1 key</span>
+                              </div>
+
+                              <div className="vsite-actions">
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => handleCopyLink(link.url, link.id)}
+                                  title="Copy vote page URL"
+                                >
+                                  {isCopied ? <MdCheckCircle /> : <MdContentCopy />}
+                                  {isCopied ? 'Copied' : 'Copy'}
+                                </Button>
+
+                                <Button
+                                  asChild
+                                  variant={isVoted ? 'secondary' : 'primary'}
+                                  size="sm"
+                                  className="vsite-vote-cta"
+                                >
+                                  <a
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={event => handleVoteClick(link.id, event)}
+                                  >
+                                    {isVoted ? 'Open Again' : 'Vote Now'}
+                                    <MdOpenInNew />
+                                  </a>
+                                </Button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="vhc-empty-state">
+                        <MdCheckCircle className="vhc-empty-icon" />
+                        <h4>
+                          {filterTab === 'remaining'
+                            ? 'All 11 sites opened today'
+                            : 'No sites opened today'}
+                        </h4>
+                        <p>
+                          {filterTab === 'remaining'
+                            ? 'Finish each vote on its listing page, then run /vote claim in game.'
+                            : 'Choose All Sites to start your checklist.'}
+                        </p>
+                        <Button type="button" variant="outline" size="sm" onClick={() => setFilterTab('all')}>
+                          Show All {VOTE_LINKS.length} Sites
+                        </Button>
+                      </div>
+                    )}
+                  </TabsContent>
+                </Tabs>
+              </CardHeader>
+            </Card>
+
+            {/* Rewards Summary Grid */}
+            <section className="vote-rewards-section">
+              <div className="vrs-header">
+                <div className="vrs-title-group">
+                  <MdWorkspacePremium className="vrs-icon" />
+                  <div>
+                    <h3>Rewards per vote</h3>
+                    <p>Full daily sweep across {VOTE_LINKS.length} sites = 55k Cash + 11 Vote Crate Keys</p>
+                  </div>
+                </div>
+                <Badge variant="gold">Auto-Delivered</Badge>
+              </div>
+
+              <div className="vrs-grid">
+                {VOTE_REWARDS.map((rew) => (
+                  <Card interactive className="vrs-card" key={rew.label}>
+                    <CardContent className="vrs-card-inner">
+                      <div className="vrs-card-icon">{rew.icon}</div>
+                      <div>
+                        <h4 className="vrs-card-title">{rew.label}</h4>
+                        <p className="vrs-card-desc">{rew.desc}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </section>
             {/* Compact Partner / Sponsor Banner */}
             {ACTIVE_AD.enabled && ACTIVE_AD.mediaSrc ? (
               <Card className="vote-partner-card">
@@ -604,157 +637,6 @@ const Vote = () => {
             )}
 
             {/* Filterable 11 Vote Sites Hub */}
-            <Card className="vote-hub-card">
-              <CardHeader className="vhc-header">
-                <div className="vhc-header-top">
-                  <div>
-                    <CardTitle>Step 2 · Vote on All {VOTE_LINKS.length} Verified Server Lists</CardTitle>
-                    <CardDescription>
-                      Each site grants <strong>5k Money + 1x Vote Key</strong>. Click Vote Now to open the listing and mark it done.
-                    </CardDescription>
-                  </div>
-                  {votedCount > 0 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={handleResetProgress}
-                    >
-                      <MdRestartAlt /> Reset Checkmarks
-                    </Button>
-                  )}
-                </div>
-
-                <Tabs value={filterTab} onValueChange={setFilterTab} className="vhc-filter-tabs">
-                  <TabsList>
-                    <TabsTrigger value="all">
-                      All Sites ({VOTE_LINKS.length})
-                    </TabsTrigger>
-                    <TabsTrigger value="remaining">
-                      Remaining ({remainingCount})
-                    </TabsTrigger>
-                    <TabsTrigger value="voted">
-                      <MdDoneAll /> Completed ({votedCount})
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value={filterTab} className="vhc-tabs-content">
-                    {filteredLinks.length > 0 ? (
-                      <div ref={voteGridRef} className="vote-links-grid">
-                        {filteredLinks.map((link) => {
-                          const isVoted = Boolean(votedMap[link.id]);
-                          const isCopied = copiedId === link.id;
-
-                          return (
-                            <div
-                              key={link.id}
-                              className={`vote-site-card ${isVoted ? 'voted' : ''}`}
-                              style={{ '--site-accent': link.badgeColor }}
-                            >
-                              <div className="vsite-top">
-                                <div className="vsite-identity">
-                                  <span className="vsite-num smp-mono">{link.number}</span>
-                                  <div>
-                                    <div className="vsite-name-row">
-                                      <h3 className="vsite-name">{link.site}</h3>
-                                      {isVoted && (
-                                        <Badge variant="live">
-                                          <MdCheckCircle /> Voted
-                                        </Badge>
-                                      )}
-                                    </div>
-                                    <span className="vsite-domain smp-mono">{link.domain}</span>
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div className="vsite-reward-bar">
-                                <MdCardGiftcard />
-                                <span>{link.reward}</span>
-                              </div>
-
-                              <div className="vsite-actions">
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => handleCopyLink(link.url, link.id)}
-                                  title="Copy vote page URL"
-                                >
-                                  {isCopied ? <MdCheckCircle /> : <MdContentCopy />}
-                                  {isCopied ? 'Copied' : 'Copy'}
-                                </Button>
-
-                                <Button
-                                  asChild
-                                  variant={isVoted ? 'secondary' : 'primary'}
-                                  size="sm"
-                                  className="vsite-vote-cta"
-                                >
-                                  <a
-                                    href={link.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => handleVoteClick(link.id)}
-                                  >
-                                    {isVoted ? 'Vote Again' : 'Vote Now'}
-                                    <MdOpenInNew />
-                                  </a>
-                                </Button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="vhc-empty-state">
-                        <MdCheckCircle className="vhc-empty-icon" />
-                        <h4>
-                          {filterTab === 'remaining'
-                            ? 'All 11 vote sites completed!'
-                            : 'No completed votes yet in this session'}
-                        </h4>
-                        <p>
-                          {filterTab === 'remaining'
-                            ? 'Awesome job supporting AlooSMP today. Join play.aloosmp.fun (Bedrock Port 19132 / Java Port 19140) or run /vote claim!'
-                            : 'Switch to All Sites and click Vote Now on any listing above to track your daily sweep.'}
-                        </p>
-                        <Button type="button" variant="outline" size="sm" onClick={() => setFilterTab('all')}>
-                          Show All {VOTE_LINKS.length} Sites
-                        </Button>
-                      </div>
-                    )}
-                  </TabsContent>
-                </Tabs>
-              </CardHeader>
-            </Card>
-
-            {/* Rewards Summary Grid */}
-            <section className="vote-rewards-section">
-              <div className="vrs-header">
-                <div className="vrs-title-group">
-                  <MdWorkspacePremium className="vrs-icon" />
-                  <div>
-                    <h3>Every Vote Counts · Guaranteed Rewards</h3>
-                    <p>Full daily sweep across {VOTE_LINKS.length} sites = 55k Cash + 11 Vote Crate Keys + 2,750 XP</p>
-                  </div>
-                </div>
-                <Badge variant="gold">Auto-Delivered</Badge>
-              </div>
-
-              <div className="vrs-grid">
-                {VOTE_REWARDS.map((rew) => (
-                  <Card interactive className="vrs-card" key={rew.label}>
-                    <CardContent className="vrs-card-inner">
-                      <div className="vrs-card-icon">{rew.icon}</div>
-                      <div>
-                        <h4 className="vrs-card-title">{rew.label}</h4>
-                        <p className="vrs-card-desc">{rew.desc}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </section>
           </div>
 
           {/* ── RIGHT STICKY SIDEBAR ── */}
@@ -767,7 +649,7 @@ const Vote = () => {
                   <CardTitle className="vsc-card-title">Claim In-Game Now</CardTitle>
                 </div>
                 <Badge variant="live">
-                  <MdPeople /> {onlineCount} On
+                  <MdPeople /> {onlineCount ?? '...'} On
                 </Badge>
               </CardHeader>
               <CardContent className="vsc-ip-content">
@@ -843,9 +725,9 @@ const Vote = () => {
               <CardHeader className="vsc-card-head">
                 <div className="vsc-title-row">
                   <MdWorkspacePremium className="vsc-head-icon gold" />
-                  <CardTitle className="vsc-card-title">Monthly Voter Champion</CardTitle>
+                  <CardTitle className="vsc-card-title">Top voters</CardTitle>
                 </div>
-                <Badge variant="gold">PRO Perks</Badge>
+                <Badge variant="gold">Monthly</Badge>
               </CardHeader>
               <CardContent className="vsc-champ-body">
                 {TOP_VOTERS.length > 0 && (
@@ -853,7 +735,7 @@ const Vote = () => {
                     {TOP_VOTERS.map((voter) => (
                       <div className="vsc-voter-row" key={voter.name}>
                         <span className="vsc-voter-rank smp-mono">#{voter.rank}</span>
-                        <img src={getAvatarUrl(voter.name)} alt={voter.name} className="vsc-voter-avatar" />
+                        <img loading="lazy" decoding="async" src={getAvatarUrl(voter.name)} alt={voter.name} className="vsc-voter-avatar" />
                         <span className="vsc-voter-name">{voter.name}</span>
                         <span className="vsc-voter-badge smp-mono">{voter.votes}</span>
                       </div>
@@ -861,19 +743,9 @@ const Vote = () => {
                   </div>
                 )}
 
-                <div className="vpro-visual">
-                  <div className="vpro-halo" aria-hidden="true" />
-                  <img
-                    src={voteProImg}
-                    alt="AlooSMP Pro Voter Champion"
-                    className="vpro-char-img"
-                  />
-                </div>
-
-                <p className="vpro-caption">
-                  Rankings reset monthly. Vote across all {VOTE_LINKS.length} sites daily to unlock{' '}
-                  <strong>exclusive Rank Vouchers</strong> &amp; bonus crate keys!
-                </p>
+                {!TOP_VOTERS.length && (
+                  <p className="voter-empty">No verified vote totals yet. Monthly rankings will appear here when available.</p>
+                )}
 
                 <Button asChild variant="gold" size="sm" className="vsc-full-btn">
                   <Link to="/store">

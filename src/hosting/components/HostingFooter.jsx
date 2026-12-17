@@ -1,4 +1,3 @@
-import React from 'react';
 import { HOSTING_ASSETS, PRIMENODES_LINKS } from '../data/hostingData';
 
 const HostingFooter = ({ onScrollTo }) => {
@@ -116,9 +115,9 @@ const HostingFooter = ({ onScrollTo }) => {
                   Prime<span>Nodes</span>
                 </h2>
               </div>
-              <p style={{ color: '#e6e8e9', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>
+              <p style={{ color: 'var(--mc-paper)', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>
                 High-performance Minecraft and VPS Game Hosting across India &amp; Singapore. Use
-                promo code <strong style={{ color: '#60a5fa' }}>{PRIMENODES_LINKS.promoCode}</strong>{' '}
+                promo code <strong style={{ color: 'var(--mc-grass)' }}>{PRIMENODES_LINKS.promoCode}</strong>{' '}
                 for 10% OFF your first month!
               </p>
             </div>

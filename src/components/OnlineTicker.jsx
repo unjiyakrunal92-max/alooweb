@@ -89,6 +89,8 @@ const OnlineTicker = () => {
                 key={`${player.username}-${index}`}
                 to={`/profile/${player.username}`}
                 className="ticker-item"
+                tabIndex={index < onlinePlayers.length ? 0 : -1}
+                aria-hidden={index >= onlinePlayers.length}
                 title={`View ${player.username}'s profile`}
               >
                 <span className="ticker-green-dot" />

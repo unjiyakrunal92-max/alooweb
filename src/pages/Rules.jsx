@@ -1,7 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import '../styles/Rules.css';
-import bg2Img from '../assets/bg-2.jpg';
 import Footer from '../components/Footer';
 import {
   MdGavel,
@@ -20,7 +18,6 @@ import {
   MdSearch,
   MdApps,
   MdExpandMore,
-  MdLocalFireDepartment,
   MdVerified,
   MdClose,
 } from 'react-icons/md';
@@ -244,54 +241,28 @@ const Rules = () => {
   const [severityFilter, setSeverityFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState(null);
-  const [checkedRules, setCheckedRules] = useState({});
-  const [agreed, setAgreed] = useState(false);
+  const [checkedRules, setCheckedRules] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(READ_RULES_STORAGE_KEY)) || {}; }
+    catch { return {}; }
+  });
+  const [agreed, setAgreed] = useState(() => {
+    try { return localStorage.getItem(AGREEMENT_STORAGE_KEY) === 'true'; }
+    catch { return false; }
+  });
 
-  const pageRef = useRef(null);
-
-  useEffect(() => {
-    try {
-      const savedChecks = JSON.parse(localStorage.getItem(READ_RULES_STORAGE_KEY) || '{}');
-      setCheckedRules(savedChecks);
-      setAgreed(localStorage.getItem(AGREEMENT_STORAGE_KEY) === 'true');
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const toggleRuleChecked = (e, ruleId) => {
-    e.stopPropagation();
-    const updated = { ...checkedRules, [ruleId]: !checkedRules[ruleId] };
+  const saveChecks = updated => {
     setCheckedRules(updated);
-    try {
-      localStorage.setItem(READ_RULES_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem(READ_RULES_STORAGE_KEY, JSON.stringify(updated)); }
+    catch { /* Reading progress still works in memory. */ }
   };
 
+  const markAll = () => saveChecks(Object.fromEntries(ALL_RULES.map(rule => [rule.id, true])));
+
   const handleAgreeToggle = () => {
-    const next = !agreed;
-    setAgreed(next);
-    if (next) {
-      const allMap = {};
-      ALL_RULES.forEach((r) => {
-        allMap[r.id] = true;
-      });
-      setCheckedRules(allMap);
-      try {
-        localStorage.setItem(READ_RULES_STORAGE_KEY, JSON.stringify(allMap));
-        localStorage.setItem(AGREEMENT_STORAGE_KEY, 'true');
-      } catch {
-        // ignore
-      }
-    } else {
-      try {
-        localStorage.setItem(AGREEMENT_STORAGE_KEY, 'false');
-      } catch {
-        // ignore
-      }
-    }
+    setAgreed(!agreed);
+    if (!agreed) markAll();
+    try { localStorage.setItem(AGREEMENT_STORAGE_KEY, String(!agreed)); }
+    catch { /* Storage may be disabled. */ }
   };
 
   // Filtered rules
@@ -310,59 +281,16 @@ const Rules = () => {
   const readCount = ALL_RULES.filter((r) => checkedRules[r.id]).length;
   const readPercent = Math.round((readCount / ALL_RULES.length) * 100);
 
-  // Curved left-to-right scroll reveal observer
-  useEffect(() => {
-    const root = pageRef.current;
-    if (!root) return;
-    const elements = Array.from(root.querySelectorAll('.rp-reveal-curve'));
-    if (elements.length === 0) return;
-
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -15px 0px' }
-    );
-
-    elements.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
-        el.classList.add('is-visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [filteredRules.length, category, severityFilter, searchQuery]);
-
   return (
-    <div className="rulespage" ref={pageRef}>
-      {/* Rich Visible Atmospheric Background */}
-      <div className="rp-bg-wrap">
-        <img src={bg2Img} alt="AlooSMP Background" className="rp-bg-img" />
-        <div className="rp-bg-overlay" />
-      </div>
-
+    <div className="rulespage">
       <div className="rulespage-inner">
         {/* ════════ HEADER ════════ */}
-        <div className="rp-header rp-reveal-curve" style={{ '--reveal-delay': '0ms' }}>
+        <div className="rp-header">
           <div className="rp-tag">
             <MdGavel /> Interactive Rulebook • {ALL_RULES.length} Guidelines
           </div>
           <h1 className="rp-title">
-            The <span>AlooSMP</span> Code
+            Server <span>Rules</span>
           </h1>
           <p className="rp-desc">
             Fair, transparent rules to keep Survival fun for everyone. Click any rule to view tips, search across categories, or check off rules as you read!
@@ -370,7 +298,7 @@ const Rules = () => {
         </div>
 
         {/* ════════ NOTICE ════════ */}
-        <div className="rp-banners-grid rp-reveal-curve" style={{ '--reveal-delay': '60ms' }}>
+        <div className="rp-banners-grid">
           <div className="rp-warning">
             <div className="rp-warning-icon">
               <MdWarning />
@@ -385,7 +313,7 @@ const Rules = () => {
         </div>
 
         {/* ════════ INTERACTIVE PROGRESS & SEARCH TOOLBAR ════════ */}
-        <div className="rp-controls-panel rp-reveal-curve" style={{ '--reveal-delay': '100ms' }}>
+        <div className="rp-controls-panel">
           {/* Read Progress Strip */}
           <div className="rp-progress-row">
             <div className="rp-progress-info">
@@ -400,7 +328,7 @@ const Rules = () => {
                 <button
                   type="button"
                   className="rp-mark-all-btn"
-                  onClick={handleAgreeToggle}
+                  onClick={markAll}
                 >
                   Mark All Read
                 </button>
@@ -416,8 +344,8 @@ const Rules = () => {
             <div className="rp-search-box">
               <MdSearch className="rp-search-icon" />
               <input
-                type="text"
-                placeholder="Search rules (e.g. claim, lag, xray, pvp, discord)..."
+                type="text" aria-label="Search rules"
+                placeholder="Search rules by keyword"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -442,7 +370,7 @@ const Rules = () => {
                 { id: 'low', label: 'Minor' },
               ].map((sev) => (
                 <button
-                  key={sev.id}
+                  key={sev.id} aria-pressed={severityFilter === sev.id}
                   type="button"
                   className={`rp-sev-chip ${sev.id} ${severityFilter === sev.id ? 'active' : ''}`}
                   onClick={() => setSeverityFilter(sev.id)}
@@ -460,7 +388,7 @@ const Rules = () => {
                 cat.id === 'all' ? ALL_RULES.length : (RULES_DATA[cat.id]?.length || 0);
               return (
                 <button
-                  key={cat.id}
+                  key={cat.id} aria-pressed={category === cat.id}
                   type="button"
                   className={`rp-tab-btn ${category === cat.id ? 'active' : ''}`}
                   onClick={() => {
@@ -480,64 +408,34 @@ const Rules = () => {
         {/* ════════ INTERACTIVE RULES LIST ════════ */}
         <div className="rp-rules-list">
           {filteredRules.length > 0 ? (
-            filteredRules.map((rule, i) => {
-              const isExpanded = expandedId === rule.id;
-              const isChecked = !!checkedRules[rule.id];
-
+            filteredRules.map(rule => {
+              const open = expandedId === rule.id;
+              const checked = !!checkedRules[rule.id];
+              const tier = SEVERITY_LABEL[rule.severity];
               return (
-                <div
-                  key={rule.id}
-                  className={`rp-rule-card severity-${rule.severity} ${isExpanded ? 'expanded' : ''} ${isChecked ? 'checked' : ''} rp-reveal-curve`}
-                  style={{ '--reveal-delay': `${Math.min(i, 6) * 55}ms` }}
-                  onClick={() => setExpandedId(isExpanded ? null : rule.id)}
-                >
-                  <div className="rp-rule-main">
-                    <button
-                      type="button"
-                      className={`rp-rule-check ${isChecked ? 'active' : ''}`}
-                      onClick={(e) => toggleRuleChecked(e, rule.id)}
-                      title={isChecked ? 'Marked as read' : 'Mark rule as read'}
-                      aria-label={`Mark ${rule.title} as read`}
-                    >
-                      {isChecked ? <MdCheckCircle /> : <span>{i + 1}</span>}
+                <article key={rule.id} className="rp-rule-card">
+                  <h3>
+                    <button className="rp-summary" aria-expanded={open} aria-controls={'rule-' + rule.id}
+                      onClick={() => setExpandedId(open ? null : rule.id)}>
+                      <span className="rp-number">{String(ALL_RULES.indexOf(rule) + 1).padStart(2, '0')}</span>
+                      <span className="rp-topic">{CATEGORIES.find(cat => cat.id === rule.category)?.icon}{rule.title}</span>
+                      <span className={'rp-tier ' + rule.severity}>{tier.icon}{tier.label}</span>
+                      {checked && <MdCheckCircle aria-label="Read" />}
+                      <MdExpandMore className="rp-caret" />
                     </button>
-
-                    <div className="rp-rule-body">
-                      <div className="rp-rule-top">
-                        <div className="rp-rule-title-group">
-                          <h3 className="rp-rule-title">{rule.title}</h3>
-                          {category === 'all' && (
-                            <span className="rp-rule-cat-pill">{rule.category}</span>
-                          )}
-                        </div>
-                        <div className="rp-rule-meta">
-                          <span className={`rp-severity ${rule.severity}`}>
-                            {SEVERITY_LABEL[rule.severity].icon}
-                            {SEVERITY_LABEL[rule.severity].label}
-                          </span>
-                          <MdExpandMore className={`rp-expand-icon ${isExpanded ? 'rotated' : ''}`} />
-                        </div>
-                      </div>
-                      <p className="rp-rule-desc">{rule.desc}</p>
-                    </div>
+                  </h3>
+                  <div className="rp-detail" id={'rule-' + rule.id} hidden={!open}>
+                    <p>{rule.desc}</p>
+                    <p className="rp-tip"><MdInfo /> {rule.tip}</p>
+                    <button aria-pressed={checked} onClick={() => saveChecks({...checkedRules, [rule.id]: !checked})}>
+                      <MdCheckCircle /> {checked ? 'Read' : 'Mark as read'}
+                    </button>
                   </div>
-
-                  {/* Expandable Pro-Tip Drawer */}
-                  <div className="rp-rule-tip-collapse">
-                    <div className="rp-rule-tip-inner">
-                      <div className="rp-rule-tip-box">
-                        <MdInfo className="rp-tip-icon" />
-                        <div>
-                          <strong>Player Tip &amp; Clarification:</strong> {rule.tip}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                </article>
               );
             })
           ) : (
-            <div className="rp-empty-state rp-reveal-curve">
+            <div className="rp-empty-state">
               <MdSearch className="rp-empty-icon" />
               <h3>No matching rules found</h3>
               <p>Try clearing your search or selecting &ldquo;All Rules&rdquo; and &ldquo;All Tiers&rdquo;.</p>
@@ -558,14 +456,13 @@ const Rules = () => {
 
         {/* ════════ PUNISHMENT ESCALATION ════════ */}
         <div className="rp-punish-section">
-          <p className="rp-section-title rp-reveal-curve">
+          <p className="rp-section-title">
             <MdGavel /> Punishment Escalation
           </p>
           <div className="rp-punish-grid">
-            {PUNISHMENTS.map((p, idx) => (
+            {PUNISHMENTS.map((p) => (
               <div
-                className={`rp-punish-card ${p.id} rp-reveal-curve`}
-                style={{ '--reveal-delay': `${idx * 90}ms` }}
+                className={`rp-punish-card ${p.id}`}
                 key={p.id}
               >
                 <span className="rp-punish-step">{p.step}</span>
@@ -578,7 +475,7 @@ const Rules = () => {
         </div>
 
         {/* ════════ INTERACTIVE AGREEMENT BANNER ════════ */}
-        <div className="rp-agreement rp-reveal-curve" style={{ '--reveal-delay': '60ms' }}>
+        <div className="rp-agreement">
           <div className="rp-agreement-icon">
             {agreed ? <MdVerified /> : <MdShield />}
           </div>

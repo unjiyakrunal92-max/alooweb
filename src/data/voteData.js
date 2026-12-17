@@ -3,11 +3,9 @@ import primenodeBannerImg from '../assets/primenode-banner.jpg';
 // Toggle Vote page maintenance mode ON/OFF here (no code removal needed)
 export const VOTE_MAINTENANCE = {
   enabled: true,
-  badgeText: 'Maintenance · Fixing Soon',
-  title: 'Voting Is Temporarily Under Maintenance',
-  subtitle:
-    'None of the vote links are working right now while we fix and reconfigure our voting providers. Your rewards and vote streaks will return as soon as maintenance is complete.',
-  eta: 'Fixing Soon',
+  badgeText: 'Vote maintenance',
+  title: 'Voting is paused',
+  subtitle: "We're fixing the vote links. Join our Discord for an update when voting reopens.",
   discordUrl: 'https://discord.gg/Ecf6UJq8MR',
 };
 
@@ -32,7 +30,7 @@ export const VOTE_LINKS = [
     domain: 'minecraft-mp.com',
     url: 'https://minecraft-mp.com/server/362586/vote',
     reward: '5k Money + Vote Key',
-    badgeColor: '#8b5cf6',
+    badgeColor: 'var(--mc-gold)',
   },
   {
     id: 2,
@@ -42,7 +40,7 @@ export const VOTE_LINKS = [
     domain: 'minecraft-serverlist.com',
     url: 'https://minecraft-serverlist.com/server/6140/vote',
     reward: '5k Money + Vote Key',
-    badgeColor: '#6366f1',
+    badgeColor: 'var(--mc-gold)',
   },
   {
     id: 3,
@@ -52,7 +50,7 @@ export const VOTE_LINKS = [
     domain: 'minecraft.buzz',
     url: 'https://minecraft.buzz/vote/aloo-smp',
     reward: '5k Money + Vote Key',
-    badgeColor: '#3b82f6',
+    badgeColor: 'var(--mc-grass)',
   },
   {
     id: 4,
@@ -62,7 +60,7 @@ export const VOTE_LINKS = [
     domain: 'topg.org',
     url: 'https://topg.org/minecraft-servers/server-685238',
     reward: '5k Money + Vote Key',
-    badgeColor: '#0ea5e9',
+    badgeColor: 'var(--mc-pine)',
   },
   {
     id: 5,
@@ -122,7 +120,7 @@ export const VOTE_LINKS = [
     domain: 'minecraft.menu',
     url: 'https://minecraft.menu/server-aloo-smp.6968/vote',
     reward: '5k Money + Vote Key',
-    badgeColor: '#14b8a6',
+    badgeColor: 'var(--mc-pine)',
   },
   {
     id: 11,
@@ -132,7 +130,7 @@ export const VOTE_LINKS = [
     domain: 'minetier.com',
     url: 'https://minetier.com/server/aloo-smp#vote',
     reward: '5k Money + Vote Key',
-    badgeColor: '#38bdf8',
+    badgeColor: 'var(--mc-grass)',
   },
 ];
 
@@ -142,7 +140,7 @@ export const VOTE_FAQS = [
   {
     id: 'freq',
     question: 'How often can I vote across all 11 links?',
-    answer: `Most server lists allow 1 vote every 24 hours (a few reset every 12h). Voting on all ${VOTE_LINKS.length} links daily earns 55k Money, 11 Vote Crate Keys, and +2,750 Level XP.`,
+    answer: `Most server lists allow 1 vote every 24 hours (a few reset every 12h). Voting on all ${VOTE_LINKS.length} links daily earns 55k Money and 11 Vote Crate Keys.`,
   },
   {
     id: 'bedrock',

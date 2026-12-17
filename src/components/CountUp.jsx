@@ -59,6 +59,10 @@ const CountUp = ({
 
   const animate = () => {
     const target = Number(value) || 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('lite-world')) {
+      setDisplay(target);
+      return;
+    }
     const start = 0;
     const startTime = performance.now();
 

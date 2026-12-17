@@ -6,6 +6,9 @@ import { HOSTING_ASSETS, PRIMENODES_LINKS } from '../data/hostingData';
 import '../styles/HostingPopup.css';
 
 const AUTO_CLOSE_SEC = 5;
+const skipPopup = path =>
+  ['/', '/vote', '/store', '/ranks', '/donators', '/maps', '/rules', '/contact'].includes(path.replace(/\/$/, '') || '/') ||
+  path.startsWith('/hosting');
 
 const HostingPopup = () => {
   const [visible, setVisible] = useState(false);
@@ -56,11 +59,12 @@ const HostingPopup = () => {
   }, []);
 
   useEffect(() => {
-    if (window.location.pathname.startsWith('/hosting')) {
+    if (skipPopup(window.location.pathname)) {
       return undefined;
     }
 
     const entranceTimer = setTimeout(() => {
+      if (skipPopup(window.location.pathname)) return;
       isClosingRef.current = false;
       setSecondsLeft(AUTO_CLOSE_SEC);
       setVisible(true);
@@ -125,7 +129,7 @@ const HostingPopup = () => {
   }, [visible, closePopup]);
 
   useEffect(() => {
-    if (visible && location.pathname.startsWith('/hosting')) {
+    if (visible && skipPopup(location.pathname)) {
       closePopup();
     }
   }, [location.pathname, visible, closePopup]);

@@ -44,7 +44,7 @@ const SERVER_SPECS = [
     value: 'play.aloosmp.fun',
     sub: 'Port: 19140',
     icon: <MdDesktopWindows />,
-    accent: '#38bdf8',
+    accent: 'var(--mc-grass)',
     copyText: 'play.aloosmp.fun:19140',
   },
   {
@@ -52,7 +52,7 @@ const SERVER_SPECS = [
     value: '1.16 – 26.x',
     sub: 'Native 1.21.10 World',
     icon: <MdLayers />,
-    accent: '#818cf8',
+    accent: 'var(--mc-grass)',
   },
   {
     label: 'Account Access',

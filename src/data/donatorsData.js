@@ -191,6 +191,7 @@ export function getRecentDonations(donators = DONATORS, count = 3) {
         donatorId: donator.id,
         username: donator.username,
         tier: donator.tier,
+        badgeClass: donator.badgeClass,
         item: purchase.item,
         amount: purchase.amount,
         date: purchase.date,

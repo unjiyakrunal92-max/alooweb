@@ -62,15 +62,15 @@
   gap: 7px;
   font-size: var(--smp-text-base);
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--mc-paper);
 }
 
 .ov-live-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+  background: var(--mc-grass);
+  box-shadow: 0 0 8px var(--mc-grass);
 }
 
 .ov-spec-sub {
@@ -112,9 +112,9 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(24, 115, 211, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #38bdf8;
+  background: color-mix(in srgb, var(--mc-pine) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 25%, transparent);
+  color: var(--mc-grass);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,14 +123,14 @@
 
 .ov-pillar-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--mc-paper);
 }
 
 .ov-pillar-desc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   color: var(--smp-text-secondary);
   line-height: 1.55;
 }
@@ -154,14 +154,14 @@
   align-items: center;
   gap: 8px;
   font-family: var(--smp-font-display);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--mc-paper);
 }
 
 .directories-label svg {
-  color: #38bdf8;
-  font-size: 18px;
+  color: var(--mc-grass);
+  font-size: 1.125rem;
 }
 
 .directories-pills {

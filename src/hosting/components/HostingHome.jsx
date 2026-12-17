@@ -77,7 +77,7 @@ const HostingHome = ({ onScrollTo }) => {
                 onClick={() => onScrollTo('ht-plans')}
               >
                 View Minecraft &amp; VPS Plans{' '}
-                <img src={HOSTING_ASSETS.arrowRightSvg} alt="" />
+                <img loading="lazy" decoding="async" src={HOSTING_ASSETS.arrowRightSvg} alt="" />
               </button>
               <a
                 href={PRIMENODES_LINKS.panel}
@@ -263,7 +263,7 @@ const HostingHome = ({ onScrollTo }) => {
                 <div className="ht-distro-grid">
                   {VPS_DISTROS.map((distro) => (
                     <div key={distro.name}>
-                      <img src={distro.img} alt={distro.name} />
+                      <img loading="lazy" decoding="async" src={distro.img} alt={distro.name} />
                       <h4>{distro.name}</h4>
                     </div>
                   ))}
@@ -408,7 +408,7 @@ const HostingHome = ({ onScrollTo }) => {
           <div className="ht-features-grid">
             {HOSTING_FEATURES.map((feat) => (
               <div className="ht-feature-box" key={feat.title}>
-                <img src={feat.icon} alt={feat.title} />
+                <img loading="lazy" decoding="async" src={feat.icon} alt={feat.title} />
                 <h5>{feat.title}</h5>
                 <p>{feat.desc}</p>
               </div>
@@ -426,7 +426,7 @@ const HostingHome = ({ onScrollTo }) => {
       >
         <div className="ht-container ht-two-col">
           <div style={{ textAlign: 'center' }}>
-            <img
+            <img loading="lazy" decoding="async"
               src={HOSTING_ASSETS.cpusWebp}
               alt="PrimeNodes High Performance Processors"
               style={{ maxWidth: '100%', height: 'auto' }}
@@ -459,7 +459,7 @@ const HostingHome = ({ onScrollTo }) => {
       <div className="ht-locations" id="ht-locations">
         <div className="ht-container ht-locations-grid">
           <div className="ht-map-content">
-            <img src={HOSTING_ASSETS.worldMapPng} alt="India and Singapore Server Locations" />
+            <img loading="lazy" decoding="async" src={HOSTING_ASSETS.worldMapPng} alt="India and Singapore Server Locations" />
             {MAP_LOCATIONS.map((loc) => (
               <span key={loc.id} className={`ht-loc-mark ${loc.className}`}>
                 <span>{loc.label}</span>
@@ -489,16 +489,16 @@ const HostingHome = ({ onScrollTo }) => {
             </p>
             <ul className="ht-panel-ul" style={{ marginBottom: '22px' }}>
               <li>
-                <img src={HOSTING_ASSETS.webConsoleSvg} alt="" /> Web Console
+                <img loading="lazy" decoding="async" src={HOSTING_ASSETS.webConsoleSvg} alt="" /> Web Console
               </li>
               <li>
-                <img src={HOSTING_ASSETS.ftpSvg} alt="" /> File Management
+                <img loading="lazy" decoding="async" src={HOSTING_ASSETS.ftpSvg} alt="" /> File Management
               </li>
               <li>
-                <img src={HOSTING_ASSETS.modSvg} alt="" /> Auto Mod Installations
+                <img loading="lazy" decoding="async" src={HOSTING_ASSETS.modSvg} alt="" /> Auto Mod Installations
               </li>
               <li>
-                <img src={HOSTING_ASSETS.subUsersSvg} alt="" /> Sub User Creation
+                <img loading="lazy" decoding="async" src={HOSTING_ASSETS.subUsersSvg} alt="" /> Sub User Creation
               </li>
             </ul>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -508,7 +508,7 @@ const HostingHome = ({ onScrollTo }) => {
                 rel="noopener noreferrer"
                 className="ht-primary-btn"
               >
-                Open Game Panel <img src={HOSTING_ASSETS.arrowRightSvg} alt="" />
+                Open Game Panel <img loading="lazy" decoding="async" src={HOSTING_ASSETS.arrowRightSvg} alt="" />
               </a>
               <button
                 type="button"
@@ -559,7 +559,7 @@ const HostingHome = ({ onScrollTo }) => {
                 <div>
                   <div className="ht-review-stars">
                     {Array.from({ length: rev.stars }).map((_, idx) => (
-                      <img key={idx} src={HOSTING_ASSETS.starSvg} alt="Star" />
+                      <img loading="lazy" decoding="async" key={idx} src={HOSTING_ASSETS.starSvg} alt="Star" />
                     ))}
                   </div>
                   <h3>{rev.title}</h3>
@@ -580,7 +580,7 @@ const HostingHome = ({ onScrollTo }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={HOSTING_ASSETS.trustpilotSvg} alt="Trustpilot" />
+              <img loading="lazy" decoding="async" src={HOSTING_ASSETS.trustpilotSvg} alt="Trustpilot" />
             </a>
           </div>
         </div>

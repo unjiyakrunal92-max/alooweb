@@ -52,7 +52,7 @@ export const RANKS = [
     shards: '500',
     homes: '10 Homes',
     fly: '3h / day',
-    accent: '#38bdf8',
+    accent: 'var(--mc-grass)',
     featured: false,
     perks: [
       { text: 'Includes all Warrior Rank perks', iconKey: 'check', inherited: true },
@@ -106,7 +106,7 @@ export const CRATE_KEYS = [
     iconKey: 'gem',
     name: 'Rare Keys',
     sub: 'Upgraded gear & crate loot',
-    accent: '#38bdf8',
+    accent: 'var(--mc-grass)',
     bundles: [
       { count: 2, price: 65 },
       { count: 4, price: 120 },
@@ -157,13 +157,13 @@ export const RANK_COMPARE_ROWS = [
 export const GLOBAL_BENEFITS = [
   {
     iconKey: 'spawn',
-    color: '#38bdf8',
+    color: 'var(--mc-grass)',
     title: 'Spawn Recognition',
     desc: 'Your customized Ranked Player NPC is showcased right at the main server spawn.',
   },
   {
     iconKey: 'discord',
-    color: '#818cf8',
+    color: 'var(--mc-grass)',
     title: 'Discord VIP Role',
     desc: 'Exclusive VIP Role & supporter badge automatically assigned in our Discord community.',
   },

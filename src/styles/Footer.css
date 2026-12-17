@@ -4,11 +4,11 @@
    ============================================================ */
 
 .footer {
-  background: #080b10;
+  background: var(--mc-obsidian);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 58px 24px 28px;
-  color: #f8fafc;
-  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+  color: var(--mc-paper);
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
 }
 
 .footer-inner {
@@ -30,8 +30,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  border: 1.5px solid rgba(24, 115, 211, 0.45);
-  background: #101521;
+  border: 1.5px solid color-mix(in srgb, var(--mc-pine) 45%, transparent);
+  background: var(--mc-stone);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -45,21 +45,21 @@
 }
 
 .footer-logo-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 20px;
   font-weight: 700;
   color: #ffffff;
 }
 
 .footer-logo-name span {
-  color: #38bdf8;
+  color: var(--mc-grass);
 }
 
 .footer-brand-desc {
   margin: 0 0 16px;
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   line-height: 1.65;
-  color: #94a3b8;
+  color: var(--mc-muted);
   max-width: 320px;
 }
 
@@ -69,11 +69,11 @@
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(24, 115, 211, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #7dd3fc;
+  background: color-mix(in srgb, var(--mc-pine) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 35%, transparent);
+  color: var(--mc-grass);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -88,28 +88,28 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #131823;
+  background: var(--mc-stone);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #cbd5e1;
+  color: var(--mc-paper);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 1.0625rem;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-social-btn:hover {
-  background: #1873d3;
-  border-color: #38bdf8;
+  background: var(--mc-pine);
+  border-color: var(--mc-grass);
   color: #ffffff;
   transform: translateY(-2px);
 }
 
 .footer-col-title {
   margin: 0 0 14px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -124,8 +124,8 @@
   border-radius: 999px;
   background: rgba(34, 197, 94, 0.12);
   border: 1px solid rgba(34, 197, 94, 0.35);
-  color: #4ade80;
-  font-size: 12px;
+  color: var(--mc-grass);
+  font-size: 0.75rem;
   font-weight: 700;
   margin-bottom: 14px;
 }
@@ -134,8 +134,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+  background: var(--mc-grass);
+  box-shadow: 0 0 8px var(--mc-grass);
 }
 
 .footer-links {
@@ -151,8 +151,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
-  color: #94a3b8;
+  font-size: 0.84375rem;
+  color: var(--mc-muted);
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -163,8 +163,8 @@
 }
 
 .footer-links a svg {
-  font-size: 14px;
-  color: #38bdf8;
+  font-size: 0.875rem;
+  color: var(--mc-grass);
 }
 
 .footer-bottom {
@@ -181,12 +181,12 @@
 
 .footer-copy {
   margin: 0;
-  font-size: 13px;
-  color: #64748b;
+  font-size: 0.8125rem;
+  color: var(--mc-muted);
 }
 
 .footer-copy span {
-  color: #cbd5e1;
+  color: var(--mc-paper);
   font-weight: 600;
 }
 
@@ -200,8 +200,8 @@
 }
 
 .footer-bottom-links a {
-  font-size: 13px;
-  color: #94a3b8;
+  font-size: 0.8125rem;
+  color: var(--mc-muted);
   text-decoration: none;
 }
 

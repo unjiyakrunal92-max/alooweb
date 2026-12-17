@@ -4,7 +4,7 @@
 
 .join-section {
   padding: 78px 0;
-  background: rgba(12, 17, 28, 0.52);
+  background: color-mix(in srgb, var(--mc-stone) 52%, transparent);
   border-bottom: 1px solid var(--smp-border-subtle);
 }
 
@@ -32,9 +32,9 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(24, 115, 211, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: #38bdf8;
+  background: color-mix(in srgb, var(--mc-pine) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 28%, transparent);
+  color: var(--mc-grass);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,12 +42,12 @@
 }
 
 .join-step-num {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: #60a5fa;
+  color: var(--mc-grass);
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(24, 115, 211, 0.12);
+  background: color-mix(in srgb, var(--mc-pine) 12%, transparent);
 }
 
 .join-step-title {
@@ -55,7 +55,7 @@
   font-size: var(--smp-text-h3);
   line-height: var(--smp-leading-snug);
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--mc-paper);
 }
 
 .join-step-desc {
@@ -66,14 +66,14 @@
 }
 
 .join-step-desc strong {
-  color: #f8fafc;
+  color: var(--mc-paper);
 }
 
 /* CTA Banner */
 .join-cta-box {
   margin-top: 24px;
-  background: linear-gradient(135deg, rgba(24, 115, 211, 0.14) 0%, #131926 100%);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mc-pine) 14%, transparent) 0%, var(--mc-stone) 100%);
+  border: 1px solid color-mix(in srgb, var(--mc-grass) 30%, transparent);
 }
 
 .join-cta-inner {
@@ -92,7 +92,7 @@
 }
 
 .join-cta-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;

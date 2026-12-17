@@ -22,6 +22,7 @@ const Gallery = () => {
   const total = SLIDES.length;
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setInterval(() => {
       setCurrent((c) => (c + 1) % total);
     }, 4500);
@@ -77,7 +78,7 @@ const Gallery = () => {
             >
               {SLIDES.map((slide) => (
                 <div className="gallery-slide" key={slide.id}>
-                  <img src={slide.src} alt={`AlooSMP ${slide.location}`} draggable={false} />
+                  <img loading="lazy" decoding="async" src={slide.src} alt={`AlooSMP ${slide.location}`} draggable={false} />
                 </div>
               ))}
             </div>
