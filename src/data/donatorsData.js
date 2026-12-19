@@ -2,6 +2,16 @@ export const DONATION_GOAL = 10000;
 
 export const DONATORS = [
   {
+    id: 'donator-ddeparture-mc',
+    username: 'DDEPARTURE_MC',
+    purchases: [
+      { item: 'Crate Keys', amount: 50, date: '2026-12-19' },
+    ],
+    tier: 'Supporter',
+    badge: '🗝️ Key Supporter',
+    badgeClass: 'badge-diamond',
+  },
+  {
     id: 'donator-bhagadbilla',
     username: 'bhagadbilla',
     purchases: [
@@ -11,6 +21,7 @@ export const DONATORS = [
       { item: 'Crate Keys', amount: 200, date: '2026-12-15' },
       { item: 'Crate Keys', amount: 50, date: '2026-12-15' },
       { item: 'Crate Keys', amount: 150, date: '2026-12-15' },
+      { item: 'Crate Keys', amount: 100, date: '2026-12-19' },
     ],
     tier: 'Aloo Supporter',
     badge: '👑 Aloo Rank',
