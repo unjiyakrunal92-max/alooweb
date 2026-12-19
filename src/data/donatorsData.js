@@ -5,10 +5,10 @@ export const DONATORS = [
     id: 'donator-ddeparture-mc',
     username: 'DDEPARTURE_MC',
     purchases: [
-      { item: 'Crate Keys', amount: 50, date: '2026-12-19' },
+      { item: 'Banana Rank', amount: 59, date: '2026-12-19' },
     ],
     tier: 'Supporter',
-    badge: '🗝️ Key Supporter',
+    badge: '🍌 Banana Rank',
     badgeClass: 'badge-diamond',
   },
   {
