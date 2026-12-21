@@ -155,6 +155,6 @@ export const VOTE_FAQS = [
   {
     id: 'ip',
     question: 'What is the Java & Bedrock Server IP and Port?',
-    answer: 'Connect on Java Edition using play.aloosmp.fun (Port: 19140) or Bedrock / Pocket Edition using play.aloosmp.fun (Port: 19132). Both Cracked & Premium accounts are welcome.',
+    answer: 'Connect on Java Edition using play.aloosmp.fun (Port: 25800) or Bedrock / Pocket Edition using play.aloosmp.fun (Port: 19132). Both Cracked & Premium accounts are welcome.',
   },
 ];

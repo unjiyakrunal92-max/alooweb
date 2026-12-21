@@ -28,7 +28,7 @@ const STEPS = [
       <>
         Add server <strong className="smp-mono">play.aloosmp.fun</strong> — Bedrock Port{' '}
         <strong className="smp-mono">19132</strong> (Main) · Java Port{' '}
-        <strong className="smp-mono">19140</strong>.
+        <strong className="smp-mono">25800</strong>.
       </>
     ),
   },
@@ -90,7 +90,7 @@ export const HowToJoin = () => {
           <CardContent className="join-cta-inner">
             <div className="join-cta-left">
               <span className="join-cta-label">
-                Server IP (Bedrock Port 19132 Main • Java Port 19140)
+                Server IP (Bedrock Port 19132 Main • Java Port 25800)
               </span>
               <div className="join-cta-ip-row">
                 <code className="join-cta-ip smp-mono">play.aloosmp.fun</code>

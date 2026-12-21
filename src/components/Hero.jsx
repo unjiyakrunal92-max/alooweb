@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaDiscord } from 'react-icons/fa';
 import { MdCheck, MdContentCopy, MdDesktopWindows, MdPhoneAndroid, MdPlayArrow } from 'react-icons/md';
 import { fetchServerInfo } from '../utils/api';
@@ -7,7 +7,7 @@ import '../styles/Hero.css';
 const address = 'play.aloosmp.fun';
 const editions = [
   { name: 'Bedrock / PE', port: '19132', icon: <MdPhoneAndroid /> },
-  { name: 'Java Edition', port: '19140', icon: <MdDesktopWindows /> },
+  { name: 'Java Edition', port: '25800', icon: <MdDesktopWindows /> },
 ];
 
 // Seven-row pixel lettering keeps the logo crisp at every size.

@@ -184,7 +184,7 @@ export const STORE_FAQS = [
   {
     id: 'bedrock',
     question: 'Do Ranks & Crate Keys work on Bedrock Edition?',
-    answer: 'Yes! Connect via Java (play.aloosmp.fun Port 19140) or Bedrock / PE (play.aloosmp.fun Port 19132) — all ranks, tags, homes, and crate keys work identically across both editions.',
+    answer: 'Yes! Connect via Java (play.aloosmp.fun Port 25800) or Bedrock / PE (play.aloosmp.fun Port 19132) — all ranks, tags, homes, and crate keys work identically across both editions.',
   },
   {
     id: 'support',

@@ -42,10 +42,10 @@ const SERVER_SPECS = [
   {
     label: 'Java Edition IP',
     value: 'play.aloosmp.fun',
-    sub: 'Port: 19140',
+    sub: 'Port: 25800',
     icon: <MdDesktopWindows />,
     accent: 'var(--mc-grass)',
-    copyText: 'play.aloosmp.fun:19140',
+    copyText: 'play.aloosmp.fun:25800',
   },
   {
     label: 'Supported Versions',

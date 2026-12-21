@@ -2,6 +2,16 @@ export const DONATION_GOAL = 10000;
 
 export const DONATORS = [
   {
+    id: 'donator-iammrugesh',
+    username: 'Iammrugesh',
+    purchases: [
+      { item: 'Aloo Rank', amount: 299, date: '2026-12-21' },
+    ],
+    tier: 'Aloo Supporter',
+    badge: '👑 Aloo Rank',
+    badgeClass: 'badge-gold',
+  },
+  {
     id: 'donator-ddeparture-mc',
     username: 'DDEPARTURE_MC',
     purchases: [

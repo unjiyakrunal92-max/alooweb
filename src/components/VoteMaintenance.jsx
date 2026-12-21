@@ -30,7 +30,7 @@ export default function VoteMaintenance({ config, onlineCount }) {
       <section className="workshop-play" aria-label="Server information">
         <div>
           <strong>Play while you wait</strong>
-          <small>Bedrock 19132 &middot; Java 19140</small>
+          <small>Bedrock 19132 &middot; Java 25800</small>
         </div>
         <CopyButton label="play.aloosmp.fun" />
         {onlineCount !== null && <span><MdPeople /> {onlineCount} online</span>}

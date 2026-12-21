@@ -2,7 +2,7 @@ export const ROUTE_SEO = {
   '/': {
     title: 'AlooSMP | India\'s 24/7 Survival Minecraft Server (play.aloosmp.fun)',
     description:
-      'Welcome to AlooSMP — India\'s premier 24/7 public Minecraft Survival SMP network! Cross-play for Bedrock (Port 19132) & Java (Port 19140), cracked & premium, custom economy & lag-free PvP. Server IP: play.aloosmp.fun',
+      'Welcome to AlooSMP — India\'s premier 24/7 public Minecraft Survival SMP network! Cross-play for Bedrock (Port 19132) & Java (Port 25800), cracked & premium, custom economy & lag-free PvP. Server IP: play.aloosmp.fun',
   },
   '/vote': {
     title: 'Vote for AlooSMP | Free Daily In-Game Rewards, Keys & Currency',

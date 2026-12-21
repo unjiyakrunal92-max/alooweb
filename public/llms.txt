@@ -1,11 +1,11 @@
 # AlooSMP Official Website
 
-> India's 24/7 public Survival Minecraft SMP network supporting Bedrock Edition (Port 19132) and Java Edition (Port 19140) on `play.aloosmp.fun`.
+> India's 24/7 public Survival Minecraft SMP network supporting Bedrock Edition (Port 19132) and Java Edition (Port 25800) on `play.aloosmp.fun`.
 
 ## Server Connection
 - Server IP: `play.aloosmp.fun`
 - Bedrock / PE / Pojav Port (Main): `19132`
-- Java Edition Port: `19140`
+- Java Edition Port: `25800`
 - Versions: `1.16 – 26.x` (Cracked & Premium, No Whitelist)
 
 ## Key Pages

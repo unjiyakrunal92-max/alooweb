@@ -23,7 +23,7 @@ const FAQS = [
     icon: <MdDnsIcon />,
     question: 'What is the server IP and port for AlooSMP?',
     answer:
-      'The main server IP for Bedrock Edition (Pocket Edition / MCPE, Windows, Consoles, and PojavLauncher) is play.aloosmp.fun with Port 19132 (Recommended). For Java Edition, connect using play.aloosmp.fun with Port 19140.',
+      'The main server IP for Bedrock Edition (Pocket Edition / MCPE, Windows, Consoles, and PojavLauncher) is play.aloosmp.fun with Port 19132 (Recommended). For Java Edition, connect using play.aloosmp.fun with Port 25800.',
   },
   {
     id: 'crossplay',

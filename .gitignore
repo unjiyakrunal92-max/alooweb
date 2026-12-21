@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Private AI handoff for this checkout only
+/AGENTS.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -38,7 +38,7 @@
 
 - **Display Font (`--smp-font-display`):** `'Space Grotesk', sans-serif` — geometric precision, `font-weight: 700`, tight display tracking (`-0.03em`) on `h1`/`h2`.
 - **Body & UI Font (`--smp-font-body`):** `'Plus Jakarta Sans', sans-serif` — crisp readability at `14px`–`17px` (`line-height: 1.6`).
-- **Mono / Server IP Font (`--smp-font-mono`):** `'JetBrains Mono', monospace` — crisp tabular numerals (`tabular-nums`), IP addresses (`play.aloosmp.fun`), ports (`19140`, `19132`), and commands (`/server 2b2t`, `/claim`).
+- **Mono / Server IP Font (`--smp-font-mono`):** `'JetBrains Mono', monospace` — crisp tabular numerals (`tabular-nums`), IP addresses (`play.aloosmp.fun`), ports (`25800`, `19132`), and commands (`/server 2b2t`, `/claim`).
 
 ### Type Scale
 - Hero `H1`: `clamp(2.5rem, 5vw, 4.1rem)`, line-height `1.05`
@@ -81,7 +81,7 @@ No Tailwind utilities anywhere. All primitives implement `@shadcn` composition p
 
 ## 6. Preserved Real Server Data & Links
 
-- **Java IP:** `play.aloosmp.fun` (`Port: 19140`)
+- **Java IP:** `play.aloosmp.fun` (`Port: 25800`)
 - **Bedrock / PE / Pojav:** `play.aloosmp.fun` (`Port: 19132`)
 - **Anarchy Switch Command:** `/server 2b2t` (`/2b2t-india`)
 - **Discord (AlooSMP):** `https://discord.gg/Ecf6UJq8MR` + Discord Invite API widget

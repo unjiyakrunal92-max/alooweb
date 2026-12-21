@@ -117,7 +117,7 @@ const Footer = () => {
 
           <ul className="footer-links">
             <li><a href="/#about-server"><MdChevronRight /> Bedrock Port 19132 (Main)</a></li>
-            <li><a href="/#about-server"><MdChevronRight /> Java Port 19140</a></li>
+            <li><a href="/#about-server"><MdChevronRight /> Java Port 25800</a></li>
             <li><a href="/#about-server"><MdChevronRight /> India Hosted</a></li>
             <li><a href="/#about-server"><MdChevronRight /> 99.9% Uptime</a></li>
             <li>

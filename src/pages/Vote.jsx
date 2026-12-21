@@ -66,7 +66,7 @@ const VOTE_REWARDS = [
 ];
 
 const SERVER_HOST = 'play.aloosmp.fun';
-const JAVA_PORT = '19140';
+const JAVA_PORT = '25800';
 const BEDROCK_PORT = '19132';
 
 

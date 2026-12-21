@@ -109,7 +109,7 @@ const Store = () => {
               <RiDiscordFill /> Discord checkout
             </Badge>
             <Badge variant="live">
-              <PixelCoin /> Java 19140 · Bedrock 19132
+              <PixelCoin /> Java 25800 · Bedrock 19132
             </Badge>
           </div>
 
