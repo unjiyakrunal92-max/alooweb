@@ -58,4 +58,10 @@
     <priority>0.60</priority>
   </url>
   <url><loc>https://www.aloosmp.fun/maps</loc><lastmod>2026-12-17</lastmod></url>
+  <url>
+    <loc>https://www.aloosmp.fun/auction</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

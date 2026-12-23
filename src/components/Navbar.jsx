@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   MdHome, MdHowToVote, MdStorefront, MdLeaderboard, MdRule, MdEmail,
-  MdFavorite, MdMap, MdDns, MdMenu, MdClose, MdOpenInNew,
+  MdFavorite, MdDns, MdGavel, MdMenu, MdClose, MdOpenInNew,
 } from 'react-icons/md';
 import { fetchPlayers } from '../utils/api';
 import CopyButton from './CopyButton';
@@ -15,7 +15,7 @@ const primary = [
   ['/store', 'Store', MdStorefront],
   ['/leaderboard', 'Leaderboard', MdLeaderboard],
   ['/donators', 'Donators', MdFavorite],
-  ['/maps', 'Maps', MdMap],
+  ['/auction', 'Auction', MdGavel],
   ['/rules', 'Rules', MdRule],
   ['/contact', 'Contact', MdEmail],
   ['/hosting', 'Hosting', MdDns],

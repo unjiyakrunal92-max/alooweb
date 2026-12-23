@@ -18,6 +18,7 @@ const routeChunks = {
   rules: () => import('./pages/Rules'),
   contact: () => import('./pages/Contact'),
   store: () => import('./pages/Store'),
+  auction: () => import('./pages/Auction'),
   hosting: () => import('./hosting/HostingPage'),
 };
 
@@ -30,6 +31,7 @@ const Vote = lazy(routeChunks.vote);
 const Rules = lazy(routeChunks.rules);
 const Contact = lazy(routeChunks.contact);
 const Store = lazy(routeChunks.store);
+const Auction = lazy(routeChunks.auction);
 const HostingPage = lazy(routeChunks.hosting);
 
 const warmed = new Set();
@@ -59,6 +61,7 @@ function PageContent() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/store" element={<Store />} />
           <Route path="/ranks" element={<Store />} />
+          <Route path="/auction" element={<Auction />} />
           <Route path="/hosting/*" element={<HostingPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

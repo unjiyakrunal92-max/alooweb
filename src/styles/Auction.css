@@ -1,0 +1,287 @@
+/* ============================================================
+   Auction.css — AlooSMP Build Auction Page (Pure CSS, Theme-Matched)
+   ============================================================ */
+
+.auction-page {
+  min-height: 100vh;
+  padding-top: 92px;
+}
+
+.auction-container {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: 20px;
+  padding-bottom: 84px;
+}
+
+/* ════════ HERO ════════ */
+.auction-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.auction-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.auction-hero-badge {
+  width: fit-content;
+}
+
+.auction-title {
+  margin: 0;
+  font-size: var(--smp-text-hero);
+  font-weight: 700;
+  line-height: var(--smp-leading-tight);
+  letter-spacing: var(--smp-tracking-hero);
+  color: var(--smp-text-primary);
+}
+
+.auction-title span {
+  color: #fbbf24;
+}
+
+.auction-subtitle {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--smp-text-lg);
+  line-height: var(--smp-leading-relaxed);
+  color: var(--smp-text-secondary);
+}
+
+.auction-subtitle strong {
+  color: var(--smp-text-primary);
+}
+
+.auction-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Right Portal Card */
+.auction-portal-card {
+  background: linear-gradient(165deg, rgba(22, 29, 44, 0.96) 0%, rgba(13, 18, 29, 0.98) 100%);
+  border: 1px solid var(--smp-border-strong);
+  border-top: 2px solid #f59e0b;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+}
+
+.auction-portal-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--smp-border-subtle);
+}
+
+.auction-portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auction-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.auction-portal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auction-url-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--smp-radius-md);
+  background: #0b0e14;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.auction-url-label {
+  font-size: var(--smp-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--smp-tracking-ui);
+  color: var(--smp-text-muted);
+}
+
+.auction-url-code {
+  font-size: var(--smp-text-lg);
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.auction-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auction-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: var(--smp-text-sm);
+  color: var(--smp-text-secondary);
+  line-height: 1.5;
+}
+
+.auction-checklist li svg {
+  color: #4ade80;
+  font-size: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.auction-portal-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ════════ WHAT IS BUILD AUCTION ════════ */
+.auction-explainer {
+  padding-top: 12px;
+}
+
+.auction-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auction-pillar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+}
+
+.auction-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.auction-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: rgba(24, 115, 211, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+}
+
+.auction-pillar-icon.tone-gold {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.auction-pillar-icon.tone-live {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.auction-pillar-step {
+  font-size: var(--smp-text-xs);
+  font-weight: 700;
+  color: #60a5fa;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 115, 211, 0.12);
+}
+
+.auction-pillar-title {
+  margin: 2px 0 0;
+  font-size: var(--smp-text-h3);
+  line-height: var(--smp-leading-snug);
+  font-weight: 700;
+  color: var(--smp-text-primary);
+}
+
+.auction-pillar-desc {
+  margin: 0;
+  font-size: var(--smp-text-sm);
+  line-height: var(--smp-leading-normal);
+  color: var(--smp-text-secondary);
+}
+
+/* ════════ BOTTOM CTA BANNER ════════ */
+.auction-cta-card {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, #131926 100%);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.auction-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px !important;
+  flex-wrap: wrap;
+}
+
+.auction-cta-copy h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  color: var(--smp-text-primary);
+}
+
+.auction-cta-copy p {
+  margin: 6px 0 0;
+  font-size: var(--smp-text-sm);
+  color: var(--smp-text-secondary);
+}
+
+.auction-cta-copy strong {
+  color: #fbbf24;
+}
+
+@media (max-width: 1024px) {
+  .auction-hero {
+    grid-template-columns: 1fr;
+  }
+  .auction-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .auction-page {
+    padding-top: 78px;
+  }
+  .auction-container {
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+  .auction-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .auction-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

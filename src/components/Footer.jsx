@@ -90,6 +90,7 @@ const Footer = () => {
             <li><Link to="/leaderboard"><MdChevronRight /><MdLeaderboard /> Leaderboard</Link></li>
             <li><Link to="/vote"><MdChevronRight /><MdHowToVote /> Vote</Link></li>
             <li><Link to="/store"><MdChevronRight /><MdStorefront /> Store &amp; Ranks</Link></li>
+            <li><Link to="/auction"><MdChevronRight /><MdDns /> Build Auction</Link></li>
             <li><Link to="/hosting"><MdChevronRight /><MdDns /> Hosting</Link></li>
           </ul>
         </div>

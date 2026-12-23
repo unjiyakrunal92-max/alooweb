@@ -48,4 +48,9 @@ export const ROUTE_SEO = {
     description:
       'Get in touch with the AlooSMP team. Report bugs, report rule breakers, ask questions, or partner with India\'s top Minecraft SMP network.',
   },
+  '/auction': {
+    title: 'AlooSMP Build Auction | Showcase Builds & Bid Live (auction.aloosmp.fun)',
+    description:
+      'Explore the AlooSMP Build Auction! Learn how Build Auction works, showcase your survival builds, and jump straight to https://auction.aloosmp.fun.',
+  },
 };
