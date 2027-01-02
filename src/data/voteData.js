@@ -2,7 +2,7 @@ import primenodeBannerImg from '../assets/primenode-banner.jpg';
 
 // Toggle Vote page maintenance mode ON/OFF here (no code removal needed)
 export const VOTE_MAINTENANCE = {
-  enabled: true,
+  enabled: false,
   badgeText: 'Vote maintenance',
   title: 'Voting is paused',
   subtitle: "We're fixing the vote links. Join our Discord for an update when voting reopens.",
